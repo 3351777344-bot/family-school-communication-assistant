@@ -1,9 +1,10 @@
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState, type MouseEventHandler } from "react";
 import { AgentHome } from "./components/AgentHome";
 import { agentPages, pageFromHash, pageHref, type Page } from "./navigation";
 import { initialState, isStale, reducer } from "./state";
 import { prepare } from "./api";
-import type { Health, Preparation } from "./types";
+import type { Health } from "./types";
+import { currentAssistanceStatus, type AssistanceContext, type AssistanceStatus } from "./referral";
 import { AnalysisWorkbench } from "./components/AnalysisWorkbench";
 import { PracticeWorkbench } from "./components/PracticeWorkbench";
 import { InputPanel } from "./components/InputPanel";
@@ -17,6 +18,7 @@ import {
 } from "./components/UsageNotice";
 
 const steps = ["填写情况", "生成沟通准备", "核对并复制底稿"];
+const referralPreviewEnabled = import.meta.env.VITE_REFERRAL_PREVIEW !== "0";
 
 export function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -26,15 +28,15 @@ export function App() {
   const [healthError, setHealthError] = useState(false);
   const [acknowledged, setAcknowledged] = useState(hasAcknowledgedUsage);
   const [scope, setScope] = useState(false);
-  const [assistance, setAssistance] = useState<Preparation["status"] | null>(
-    null,
-  );
+  const [assistance, setAssistance] = useState<AssistanceContext | null>(null);
+  const [analysisAssistanceStatus, setAnalysisAssistanceStatus] = useState<AssistanceStatus>("ready");
   const [replace, setReplace] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const sequence = useRef(0);
   const inputHeading = useRef<HTMLHeadingElement>(null);
   const factsInput = useRef<HTMLTextAreaElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
+  const assistanceTrigger = useRef<HTMLButtonElement>(null);
   const allowedScenes = health?.allowedScenes;
   useEffect(() => {
     if (allowedScenes?.length && !allowedScenes.includes(state.form.scene)) {
@@ -131,11 +133,15 @@ export function App() {
       : state.form.situation.trim()
         ? 1
         : 0;
-  function openAssistance(status?: Preparation["status"]) {
+  const openAssistance: MouseEventHandler<HTMLButtonElement> = event => {
+    assistanceTrigger.current = event.currentTarget;
     setAssistanceRevision(value => value + 1);
     if (controller.current) cancel();
-    setAssistance(status || (stale ? "ready" : (state.result?.status ?? "ready")));
-  }
+    if (entry === "home") setAssistance({ source: "home" });
+    else if (entry === "form") setAssistance({ source: "record", status: currentAssistanceStatus(state) });
+    else if (entry === "analysis") setAssistance({ source: "record", status: analysisAssistanceStatus });
+    else setAssistance({ source: "general" });
+  };
   function closeUsage() {
     setScope(false);
     if (acknowledged) return;
@@ -171,7 +177,7 @@ export function App() {
             <button
               className="text-button"
               aria-haspopup="dialog"
-              onClick={() => openAssistance()}
+              onClick={openAssistance}
             >
               人工协助
             </button>
@@ -179,7 +185,7 @@ export function App() {
         </div>
       </header>
       <main id="main-content" tabIndex={-1} className={`page ${entry === "home" ? "home-page" : "agent-page"}`}>
-        {entry === "home" ? <AgentHome health={health} healthError={healthError} /> : <>
+        {entry === "home" ? <AgentHome health={health} healthError={healthError} onReferral={referralPreviewEnabled ? openAssistance : undefined} /> : <>
           <nav className="breadcrumb" aria-label="当前位置"><a href={pageHref("home")}>全部助手</a><span aria-hidden="true">/</span><span>{agentPages[entry].title}</span></nav>
           <div className="workbench-intro">
             <p className="eyebrow">{agentPages[entry].label}</p>
@@ -191,7 +197,7 @@ export function App() {
           </div>
           {!available && <section className="card unavailable-state"><h2>{health ? "这位助手暂未开放" : healthError ? "暂时无法连接服务" : "正在连接助手…"}</h2><p>{healthError ? "请稍后刷新页面重试。" : "你可以先回到首页，选择其他助手。"}</p><a className="button-link" href={pageHref("home")}>返回首页</a></section>}
         </>}
-        {health?.analysisEnabled === true && <div hidden={entry !== "analysis"}><AnalysisWorkbench assistanceRevision={assistanceRevision} acknowledged={acknowledged} allowedScenes={allowedScenes} onAssistance={openAssistance} /></div>}
+        {health?.analysisEnabled === true && <div hidden={entry !== "analysis"}><AnalysisWorkbench assistanceRevision={assistanceRevision} acknowledged={acknowledged} allowedScenes={allowedScenes} onAssistance={openAssistance} onAssistanceStatusChange={setAnalysisAssistanceStatus} /></div>}
         {health?.practiceEnabled === true && <div hidden={!practicing}><PracticeWorkbench active={practicing} view={entry === "review" ? "review" : "practice"} onNavigate={page => { window.location.hash = pageHref(page); }} acknowledged={acknowledged} assistanceRevision={assistanceRevision} /></div>}
         <div className="workbench" hidden={entry !== "form"}>
           <InputPanel
@@ -226,7 +232,7 @@ export function App() {
                 <strong>本次未更新结果</strong>
                 <p>{state.error}</p>
                 {state.result && <p>下方仍是上一次结果，你的编辑已保留。</p>}
-                <button className="text-button" onClick={() => openAssistance()}>
+                <button className="text-button" aria-haspopup="dialog" onClick={openAssistance}>
                   查看人工协助
                 </button>
               </div>
@@ -272,11 +278,11 @@ export function App() {
             )}
           </div>
         </div>
-        {entry !== "home" && <footer>
+        <footer>
           <span>家校沟通助手</span><span>{practicing ? "在练习中找到更好的表达。" : "好好沟通，从理解彼此开始。"}</span>
-        </footer>}
+        </footer>
       </main>
-      {((!acknowledged && entry !== "home" && Boolean(available)) || scope) && (
+      {!assistance && ((!acknowledged && entry !== "home" && Boolean(available)) || scope) && (
         <UsageNotice
           firstVisit={!acknowledged}
           health={health}
@@ -285,7 +291,7 @@ export function App() {
         />
       )}
       {assistance && (
-        <Assistance status={assistance} onClose={() => setAssistance(null)} />
+        <Assistance context={assistance} previewEnabled={referralPreviewEnabled} returnFocusTo={assistanceTrigger} onClose={() => setAssistance(null)} />
       )}
       {replace && (
         <Dialog title="重新生成沟通准备？" onClose={() => setReplace(false)}>

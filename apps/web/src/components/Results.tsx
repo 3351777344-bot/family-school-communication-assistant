@@ -3,6 +3,7 @@ import {
   useState,
   type Dispatch,
   type KeyboardEvent,
+  type MouseEventHandler,
   type ReactNode,
 } from "react";
 import {
@@ -15,6 +16,7 @@ import {
   type State,
   type Action,
 } from "../state";
+import { currentAssistanceStatus } from "../referral";
 import type { Point } from "../types";
 import { Dialog } from "./Dialog";
 import { FactList } from "./FactList";
@@ -92,7 +94,7 @@ export function Results({
 }: {
   state: State;
   dispatch: Dispatch<Action>;
-  onAssistance: () => void;
+  onAssistance: MouseEventHandler<HTMLButtonElement>;
   onSupplement: () => void;
 }) {
   const [view, setView] = useState<View>("points");
@@ -351,6 +353,9 @@ export function Results({
           {data.notices.map((notice, i) => (
             <p key={i}>{notice}</p>
           ))}
+          {currentAssistanceStatus(state) === "disclosure_pending" && (
+            <button className="text-button" aria-haspopup="dialog" onClick={onAssistance}>查看人工协助</button>
+          )}
         </div>
       )}
       {draftable ? (
@@ -459,7 +464,7 @@ export function Results({
                   ))}
                 </div>
                 {!stale && (
-                  <button className="text-button" onClick={onAssistance}>
+                  <button className="text-button" aria-haspopup="dialog" onClick={onAssistance}>
                     查看人工协助
                   </button>
                 )}
@@ -488,7 +493,7 @@ export function Results({
               )}
               {!stale && (
                 <div className="status-actions">
-                  <button className="primary" onClick={onAssistance}>
+                  <button className="primary" aria-haspopup="dialog" onClick={onAssistance}>
                     查看人工协助
                   </button>
                   <button disabled={reviewing} onClick={onSupplement}>

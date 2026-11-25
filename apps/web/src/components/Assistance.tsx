@@ -1,5 +1,7 @@
-import type { Preparation } from "../types";
+import type { RefObject } from "react";
+import { referralChannels, type AssistanceContext } from "../referral";
 import { Dialog } from "./Dialog";
+import { ReferralAssessment } from "./ReferralAssessment";
 
 const guidance = {
   manual_review: {
@@ -32,18 +34,32 @@ const guidance = {
   },
 };
 
-export function Assistance({ status, onClose }: {
-  status: Preparation["status"];
+export function Assistance({ context, previewEnabled, returnFocusTo, onClose }: {
+  context: AssistanceContext;
+  previewEnabled: boolean;
+  returnFocusTo: RefObject<HTMLElement | null>;
   onClose: () => void;
 }) {
+  const status = context.source === "record" ? context.status : "ready";
   const { title, steps } = guidance[status];
   return (
-    <Dialog title="人工协助" onClose={onClose}>
-      <div className="detail-body">
+    <Dialog title={previewEnabled ? "人工转介" : "人工协助"} onClose={onClose} wide={previewEnabled} returnFocusTo={returnFocusTo}>
+      {previewEnabled && (
+        <section className="referral-paths" aria-label="现在需要人工协助">
+          <h3>现在需要人工协助</h3>
+          <dl>
+            <div><dt>当前需要立即协助</dt><dd>{referralChannels.urgent}</dd></div>
+            <div><dt>心理健康或安全核实</dt><dd>{referralChannels.professional}</dd></div>
+            <div><dt>院系协助与沟通核对</dt><dd>{referralChannels.department}</dd></div>
+          </dl>
+          <p>具体联系方式、服务时间及备用入口待校方核验。请通过学校现行渠道联系，并由人工确认接收。</p>
+        </section>
+      )}
+      {(!previewEnabled || status !== "ready") && <div className="detail-body">
         <h3>{title}</h3>
         <ol className="assistance-steps">{steps.map(step => <li key={step}>{step}</li>)}</ol>
-      </div>
-      <p>请通过学校现有渠道联系相关人员。</p>
+      </div>}
+      {previewEnabled ? <ReferralAssessment /> : <p>请通过学校现有渠道联系相关人员。</p>}
       <div className="dialog-actions">
         <button className="primary" onClick={onClose}>返回工作台</button>
       </div>

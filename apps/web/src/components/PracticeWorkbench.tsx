@@ -144,7 +144,7 @@ export function PracticeWorkbench({ active, acknowledged, assistanceRevision, vi
           <section className="card practice-card practice-conversation" hidden={view === "review"} aria-labelledby="practice-conversation-heading" aria-busy={pending && operation?.stage !== "review"}>
             <div className="output-heading"><h2 id="practice-conversation-heading" ref={conversationHeading} tabIndex={-1}>家长角色演练</h2>{session && <span className="result-badge">{session.status === "active" ? `已练习 ${counselorTurns} / 20 回合` : "本次演练已结束"}</span>}</div>
             {!session ? <div className="practice-empty"><span aria-hidden>「 」</span><h3>先选一个情境，试着回应家长</h3><p>由家长开场，你来回应。按照自己的节奏练习，结束后可以查看复盘。</p></div> : <>
-              {session.flags.length > 0 && <div className="practice-flags">{session.flags.map(flag => <p className="notice" key={flag}>{flag}</p>)}</div>}
+              {session.flags.length > 0 && <div className="practice-flags">{session.flags.map(flag => <p className="notice subtle-notice" key={flag}>{flag}</p>)}</div>}
               {session.replyUnavailable && <p className="notice" role="status">本轮家长回复未能生成，你的练习发言已记录，可以继续练习或结束后复盘。</p>}
               <ol className="practice-turns" aria-label="本次演练对话" aria-live="polite" aria-relevant="additions">
                 {session.turns.map((turn, index) => <li key={turn.id} id={turnAnchor(turn.id)} tabIndex={-1} className={`practice-turn ${turn.role}`}><div className="practice-turn-meta"><strong>{turn.role === "parent" ? selected?.roleCard.name || "家长" : "我（辅导员）"}</strong><span>第 {index + 1} 条</span></div><p>{turn.content}</p></li>)}

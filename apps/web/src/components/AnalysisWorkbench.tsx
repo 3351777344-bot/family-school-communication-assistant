@@ -1,8 +1,9 @@
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, useState, type MouseEventHandler } from "react";
 import { initialState, isStale, reducer } from "../state";
 import { approvedReviews, initialReviews, validateAnalysis, type Analysis, type ItemReview } from "../analysis";
 import { validatePreparation } from "../api";
-import type { Scene, Preparation } from "../types";
+import { currentAssistanceStatus, type AssistanceStatus } from "../referral";
+import type { Scene } from "../types";
 import { RecordImport } from "./RecordImport";
 import { Results } from "./Results";
 
@@ -14,8 +15,12 @@ async function post(path: string, input: unknown, signal: AbortSignal) {
   if (!response.ok || !body?.ok) throw new Error(body?.error || "服务暂时不可用，请重试。");
   return body.data;
 }
-export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, assistanceRevision }: {
-  acknowledged: boolean; allowedScenes?: Scene[]; onAssistance: (status?: Preparation["status"]) => void; assistanceRevision: number;
+export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, onAssistanceStatusChange, assistanceRevision }: {
+  acknowledged: boolean;
+  allowedScenes?: Scene[];
+  onAssistance: MouseEventHandler<HTMLButtonElement>;
+  onAssistanceStatusChange: (status: AssistanceStatus) => void;
+  assistanceRevision: number;
 }) {
   const [text, setText] = useState("");
   const [scene, setScene] = useState<Scene>(allowedScenes?.[0] || "xueye");
@@ -35,6 +40,8 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, a
   const current = analysis !== null && analysis.inputRevision === revision;
   const permitted = !allowedScenes || allowedScenes.includes(scene);
   const approved = approvedReviews(reviews);
+  const assistanceStatus = current && analysis.status === "manual_review" ? "manual_review" : currentAssistanceStatus(resultState);
+  useLayoutEffect(() => { onAssistanceStatusChange(assistanceStatus); }, [assistanceStatus, onAssistanceStatusChange]);
   useEffect(() => () => active.current?.abort(), []);
   useEffect(() => { cancel(); }, [assistanceRevision]);
   useEffect(() => {
@@ -111,13 +118,13 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, a
         {pending && <button onClick={cancel}>取消本次请求</button>}
       </div>
     </section>
-    {error && <div className="error-banner" role="alert"><strong>本次未更新结果</strong><p>{error}</p><p>内容已保留，请重试。</p></div>}
+    {error && <div className="error-banner" role="alert"><strong>本次未更新结果</strong><p>{error}</p><p>内容已保留，请重试。</p><button className="text-button" aria-haspopup="dialog" onClick={onAssistance}>查看人工协助</button></div>}
     {pending && <p className="loading-banner" role="status"><span className="spinner" />{pending === "analyze" ? "正在分析记录…" : "正在根据获准条目准备底稿…"}</p>}
     {analysis && <section className="card analysis-review" aria-labelledby="analysis-review-heading">
       <div className="output-heading"><h2 id="analysis-review-heading" ref={reviewHeading} tabIndex={-1}>核对记录与可告知范围</h2>{!current && <span className="result-badge old">旧分析</span>}</div>
       {!current && <p className="notice" role="status">输入已修改，以下分析已过期。请重新分析当前记录。</p>}
-      {analysis.flags.map(flag => <p className="notice" key={flag}>{flag}</p>)}
-      {analysis.status === "manual_review" ? <div className="notice" role="status"><strong>转由人工核实</strong><p>{analysis.notes || "这份记录需要进一步核实，请联系校内专业人员后再准备沟通。"}</p><button onClick={() => { cancel(); onAssistance("manual_review"); }}>查看人工协助</button></div> : <>
+      {analysis.flags.length > 0 && <div className="inline-flags">{analysis.flags.map(flag => <p className="notice subtle-notice" key={flag}>{flag}</p>)}</div>}
+      {analysis.status === "manual_review" ? <div className="notice" role="status"><strong>转由人工核实</strong><p>{analysis.notes || "这份记录需要进一步核实，请联系校内专业人员后再准备沟通。"}</p><button aria-haspopup="dialog" onClick={onAssistance}>查看人工协助</button></div> : <>
         <p className="muted">核对每条来源，再选择可用于家长沟通的内容。</p>
         {analysis.items.length === 0 && <p className="notice">暂无可核对条目，请补充具体记录再分析。</p>}
         <fieldset disabled={!current || pending !== null}>
@@ -125,7 +132,7 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, a
             const review = reviews[index];
             if (!review) return null;
             return <li key={item.id} className="analysis-item">
-              <div className="analysis-item-meta"><strong>条目 {index + 1}</strong><span>{kinds[item.kind] || item.kind}</span><span>{item.source}</span>{item.uncertain && <span className="result-badge old">待确认</span>}</div>
+              <div className="analysis-item-meta"><strong>条目 {index + 1}</strong><span className="analysis-kind">{kinds[item.kind] || item.kind}</span><span>{item.source}</span>{item.uncertain && <span className="result-badge old">待确认</span>}</div>
               <p className="compact">编号：{item.id} · 原文位置 {item.start + 1}–{item.end}</p>
               <blockquote>{item.quote}</blockquote>
               <div className="analysis-checks">
@@ -145,7 +152,7 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, a
     {resultState.result && <section className="output-panel" aria-label="基于核对记录的沟通准备">
       <div className="output-heading"><h2 ref={resultHeading} tabIndex={-1}>沟通准备结果</h2>{isStale(resultState) && <span className="result-badge old">旧底稿</span>}</div>
       {isStale(resultState) && <p className="notice" role="status">记录已更新，请重新生成底稿。</p>}
-      <Results key={resultState.generation} state={resultState} dispatch={dispatch} onAssistance={() => { cancel(); onAssistance(resultState.result?.status); }} onSupplement={() => input.current?.focus()} />
+      <Results key={resultState.generation} state={resultState} dispatch={dispatch} onAssistance={onAssistance} onSupplement={() => input.current?.focus()} />
     </section>}
   </div>;
 }
