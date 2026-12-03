@@ -2,12 +2,17 @@ const { validatePrepareInput, WORKFLOW_STEPS, CONTEXT_PRESETS } = require('./con
 const { findReferences, findGrounding, sourcesForMove } = require('./knowledge');
 const { findMoves, inputEvidence } = require('./communication-moves');
 const { MISSING_FACTS, parsePlan, OutputError } = require('./prepare-output');
-const { redactInput, SAFETY_SIGNAL_RE } = require('./communication-safety');
+const { redact, redactInput, SAFETY_SIGNAL_RE } = require('./communication-safety');
 const { disclosureNotes, obviousMissingFacts } = require('./preparation-gates');
 const { factCandidates } = require('./facts');
 const { readSourceOptions } = require('./config');
+const { Annotation, StateGraph, START, END } = require('@langchain/langgraph');
+const { invokeGraph, generateValidated } = require('./graph-runtime');
+const { revisionMessages, applyRevision } = require('./draft-revision');
 
 const PROMPT_VERSION = 'draft-writer-v7';
+const REVIEWED_PROMPT_VERSION = 'draft-writer-reviewed-v13';
+const REVIEWED_SCENES = { xueye: '学业沟通', xinli: '心理相关沟通' };
 const FOLLOW_UP = {
   xueye: [
     '确认家长是否理解已说明的学习情况和待核实记录',
@@ -56,6 +61,9 @@ function messagesFor(input, moves, evidence, references, approvedItems) {
     ...(approvedItems ? [
       '本次为人工核对后的严格入稿模式：只使用 approvedItems 中的材料。draft 必须完整逐字保留每条 quote（含原说话人、否定、不确定语气），只在原文段陈述个案。不得在首尾再次概括或改写个案；即使同义复述也不允许。不要添加「今天联系」「本周情况」等时间前缀。',
       'options.sources 是通用方法资料，其中的情境示例、次数、原因和家长反应不是本次个案事实。不得借用其案例补写个案，不要假设家长已表达某种观点。points、reply、faq 同样不能补入获准材料以外的事实或反应。',
+      '要点、示范回复与问答须保留获准事实的原时间范围和说话人。不要假设首次联系、之前没有观察、已取得同意或约定联系期限。避免引入获准材料中没有的负面归因，即使作为话题示例。用中性问题邀请家长补充。',
+      'why 解释本步骤为何有帮助，避免猜测家长的反应或学生的动机。遇到原因未知时，用「暂不判断原因，先核对手头记录」。禁止把资料中出现的贪玩、懒散等评价当作本次话术示例。未有家长原话时，用开放提问，避免以「您说的……」开场。',
+      'faq 每项固定为 {"q":"问题","a":"回应"}。问题可以是假设，回应只说本次已知内容。对学校如何处理的提问，只说先核对、商量或向校内核实，避免断言“目前没有需要处理的事项”或“这不用处理”。若无法安全回答就省略整项，允许 faq 为 []。',
       'approvedItems.id 是清单追溯编号，不能当作 factIds 或 usedEvidence.id；后两者只能使用 evidence 中的编号。'
     ] : [])
   ].join('\n');
@@ -67,7 +75,8 @@ function messagesFor(input, moves, evidence, references, approvedItems) {
   return [
     { role: 'system', content: instructions },
     { role: 'user', content: JSON.stringify({
-      scene: input.sceneName, stage: input.stage, tags: input.chips,
+      scene: approvedItems ? (REVIEWED_SCENES[input.scene] ?? input.sceneName) : input.sceneName,
+      stage: input.stage, tags: input.chips,
       context: {
         parentReaction: CONTEXT_PRESETS.parentReactionPreset[input.parentReactionPreset],
         studentWish: CONTEXT_PRESETS.studentWishPreset[input.studentWishPreset]
@@ -173,75 +182,107 @@ function mockPlan(moves, references, input) {
   };
 }
 
-async function prepareCommunication(rawInput, { mock, complete, approvedItems }) {
+function inspectInput({ rawInput }) {
   const { input, hit } = redactInput(validatePrepareInput(rawInput));
-  const notices = disclosureNotes(input);
-  const versioned = result => ({ ...result, redacted: hit, inputRevision: input.inputRevision });
-
   const safetyText = [input.situation, input.parentReaction, input.studentWish, input.extra].join(' ');
-  if (input.scene === 'weiji' || SAFETY_SIGNAL_RE.test(safetyText)) {
-    return versioned(manualResult(input));
+  return { input, hit, manual: input.scene === 'weiji' || SAFETY_SIGNAL_RE.test(safetyText) };
+}
+
+function retrieveReferences({ input }, { context: { mock } }) {
+  return {
+    evidence: inputEvidence(input),
+    moves: findMoves(input.scene),
+    references: findReferences(input, { forModel: !mock }),
+    forced: obviousMissingFacts(input)
+  };
+}
+
+function offlineDraft({ input, moves, references, approvedItems }) {
+  const plan = mockPlan(moves, references, input);
+  if (approvedItems) {
+    plan.draft = '家长您好。想和您核对一下本次沟通的情况。\n\n本次获准核对的记录写道：\n' + approvedItems.map(item => item.quote).join('\n') + '\n\n这些表述仍保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再共同商量下一步支持方式。';
   }
+  return { plan };
+}
 
-  const evidence = inputEvidence(input);
-  const moves = findMoves(input.scene);
-  const references = findReferences(input, { forModel: !mock });
-  const forced = obviousMissingFacts(input);
-
-  if (mock) {
-    const plan = mockPlan(moves, references, input);
-    if (approvedItems) plan.draft = '家长您好。想和您核对一下本次沟通的情况。\n\n本次获准核对的记录写道：\n' + approvedItems.map(item => item.quote).join('\n') + '\n\n这些表述仍保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再共同商量下一步支持方式。';
-    if (forced.length) plan.missingFacts = forced.map(id => MISSING_FACTS[id]);
-    return versioned(formatResult(plan, input, moves, evidence, { mock: true, notices }));
+function validateApprovedDraft(plan, approvedItems) {
+  for (const item of approvedItems) {
+    if (!plan.draft.includes(item.quote)) {
+      throw new OutputError('draft', '须逐字保留本次获准条目的原文、归属与限定语', 'APPROVED_TEXT_MISSING');
+    }
   }
+  const remainder = approvedItems.reduce((value, item) => value.split(item.quote).join(''), plan.draft);
+  const unsupported = remainder.match(/(\d|[一二三四五六七八九十两]+(?:次|天|周|月|年|门|节)|昨天|今天|明天|本周|上周|因为|由于|导致|所以|贪玩|旷课|请假|缺课|学生(?:说|称|已|没有|未)|家长(?:说|称|认为))/);
+  if (unsupported) {
+    throw new OutputError('draft', '获准原文以外不得补充个案次数、日期、原因或归属；请移除原文段外的相关表述，首尾沿用 draftTemplate', 'UNAPPROVED_FACT');
+  }
+}
 
+async function writeDraft({ input, moves, evidence, references, approvedItems }, { context: { complete, reviewer } }) {
   const inputText = [input.situation, input.parentReaction, input.studentWish, input.extra, input.stage].join(' ');
-  const messages = messagesFor(input, moves, evidence, references, approvedItems);
-  const usage = [];
-  const validation = [];
-  let lastContent;
-  async function generate(prompt) {
-    const result = await complete(prompt);
-    lastContent = result.content;
-    usage.push(result.usage);
-    const plan = parsePlan(result.content, { moves, evidence, references, inputText });
-    if (approvedItems) {
-      for (const item of approvedItems) {
-        if (!plan.draft.includes(item.quote)) throw new OutputError('draft', '须逐字保留本次获准条目的原文、归属与限定语', 'APPROVED_TEXT_MISSING');
-      }
-      const remainder = approvedItems.reduce((value, item) => value.split(item.quote).join(''), plan.draft);
-      const unsupported = remainder.match(/(\d|[一二三四五六七八九十两]+(?:次|天|周|月|年|门|节)|昨天|今天|明天|本周|上周|因为|由于|导致|所以|贪玩|旷课|请假|缺课|学生(?:说|称|已|没有|未)|家长(?:说|称|认为))/);
-      if (unsupported) {
-        throw new OutputError('draft', '获准原文以外不得补充个案次数、日期、原因或归属；请移除原文段外的相关表述，首尾沿用 draftTemplate', 'UNAPPROVED_FACT');
-      }
-    }
-    return plan;
-  }
-  let plan;
-  try {
-    plan = await generate(messages);
-  } catch (error) {
-    if (!(error instanceof OutputError)) throw error;
-    validation.push(error.message);
-    try {
-      plan = await generate([
-        ...messages,
-        ...(lastContent ? [{ role: 'assistant', content: lastContent }] : []),
+  const promptVersion = approvedItems ? REVIEWED_PROMPT_VERSION : PROMPT_VERSION;
+  const { value, usage, failures } = await generateValidated(messagesFor(input, moves, evidence, references, approvedItems), {
+    complete,
+    reviewCandidate: reviewer?.reviewCandidate,
+    revision: reviewer && {
+      messages: (plan, issues) => revisionMessages(plan, issues, approvedItems),
+      apply: applyRevision
+    },
+    readUsage: response => response.usage,
+    validate(content) {
+      const plan = parsePlan(content, { moves, evidence, references, inputText });
+      if (approvedItems) validateApprovedDraft(plan, approvedItems);
+      return plan;
+    },
+    repair(error, previous) {
+      return [
+        ...(previous ? [{ role: 'assistant', content: approvedItems ? redact(previous).text : previous }] : []),
         { role: 'user', content: '上次未通过校验：' + error.message + '。请重新返回完整 JSON，并修正这一处。' }
-      ]);
-    } catch (repairError) {
-      if (repairError instanceof OutputError) validation.push(repairError.message);
-      repairError.validation = validation;
-      repairError.generation = { promptVersion: PROMPT_VERSION, attempts: usage.length, usage };
-      throw repairError;
+      ];
+    },
+    recordFailure(error, { usage, failures }) {
+      error.validation = failures.map(failure => failure.message);
+      error.generation = { promptVersion, attempts: usage.length, usage,
+        ...(reviewer ? { teamReview: reviewer.metadata() } : {}) };
     }
-  }
-  if (forced.length && !plan.missingFacts.length) plan.missingFacts = forced.map(id => MISSING_FACTS[id]);
-  return versioned({
-    ...formatResult(plan, input, moves, evidence, { mock: false, notices }),
-    kbUsed: references.size,
-    generation: { promptVersion: PROMPT_VERSION, attempts: usage.length, usage, validation }
   });
+  return { plan: value, generation: { promptVersion, attempts: usage.length, usage,
+    validation: failures.map(failure => failure.message),
+    ...(reviewer ? { teamReview: reviewer.metadata() } : {}) } };
+}
+
+function publishDraft({ plan, input, moves, evidence, forced, references, generation }, { context: { mock } }) {
+  const effectivePlan = forced.length && !plan.missingFacts.length
+    ? { ...plan, missingFacts: forced.map(id => MISSING_FACTS[id]) } : plan;
+  const result = formatResult(effectivePlan, input, moves, evidence, { mock, notices: disclosureNotes(input) });
+  return { result: generation ? { ...result, kbUsed: references.size, generation } : result };
+}
+
+const draftingAgent = new StateGraph(Annotation.Root({
+  rawInput: Annotation(), approvedItems: Annotation(), input: Annotation(), hit: Annotation(),
+  manual: Annotation(), evidence: Annotation(), moves: Annotation(), references: Annotation(),
+  forced: Annotation(), plan: Annotation(), generation: Annotation(), result: Annotation()
+}))
+  .addNode('inspect_input', inspectInput)
+  .addNode('manual_review', ({ input }) => ({ result: manualResult(input) }))
+  .addNode('retrieve_references', retrieveReferences)
+  .addNode('offline_draft', offlineDraft)
+  .addNode('write_draft', writeDraft)
+  .addNode('publish_draft', publishDraft)
+  .addEdge(START, 'inspect_input')
+  .addConditionalEdges('inspect_input', ({ manual }) => manual ? 'manual_review' : 'retrieve_references',
+    ['manual_review', 'retrieve_references'])
+  .addConditionalEdges('retrieve_references', (_state, { context }) => context.mock ? 'offline_draft' : 'write_draft',
+    ['offline_draft', 'write_draft'])
+  .addEdge('manual_review', END)
+  .addEdge('offline_draft', 'publish_draft')
+  .addEdge('write_draft', 'publish_draft')
+  .addEdge('publish_draft', END)
+  .compile({ name: 'communication_drafting' });
+
+async function prepareCommunication(rawInput, { mock, complete, approvedItems, reviewer }) {
+  const { result, hit, input } = await invokeGraph(draftingAgent, { rawInput, approvedItems }, { mock, complete, reviewer });
+  return { ...result, redacted: hit, inputRevision: input.inputRevision };
 }
 
 module.exports = { prepareCommunication };

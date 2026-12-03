@@ -151,7 +151,7 @@ async function main() {
     suite: manifest.id,
     inputSha256: manifest.sha256,
     sourceSha256: Object.fromEntries([
-      'app/prepare.js', 'app/prepare-output.js', 'app/contracts.js', 'app/workflow-steps.json', 'app/preparation-gates.js',
+      'app/prepare.js', 'app/graph-runtime.js', 'package-lock.json', 'app/prepare-output.js', 'app/contracts.js', 'app/workflow-steps.json', 'app/preparation-gates.js',
       'app/communication-safety.js', 'app/communication-moves.js', 'app/facts.js', 'app/knowledge.js',
       'app/kb_v3.json', 'app/reference-cards.json', 'scripts/evaluate-frozen.js',
       'evals/cases/communication-frozen-v2.manifest.json', 'apps/tests/fixtures/prepare-output.js',

@@ -277,6 +277,60 @@ test('文本梳理通过HttpOnly会话绑定分析，旧版本及其他会话不
   });
 });
 
+test('分析拟稿 API 经独立审查后才发布，审查响应不可核验时可用原核准清单重试', async () => {
+  const calls = [];
+  let rejectReview = true;
+  const fake = http.createServer(async (req, res) => {
+    let raw = '';
+    for await (const chunk of req) raw += chunk;
+    const context = JSON.parse(JSON.parse(raw).messages[1].content);
+    let result;
+    if (context.candidates) {
+      calls.push('analyze');
+      result = { items: [], questions: [], conflicts: [] };
+    } else if (context.task === 'review_approved_draft') {
+      calls.push('review');
+      result = rejectReview
+        ? { decision: 'revise', issues: [{ field: 'draft', rule: 'unapproved_claim', excerpt: '不存在的原文' }] }
+        : { decision: 'accept' };
+    } else {
+      calls.push('write');
+      result = { ...outputFixture(), draft: context.draftTemplate };
+    }
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(result) } }] }));
+  });
+  const port = await listen(fake);
+  try {
+    await app({ AI_PROVIDER: 'deepseek', DEEPSEEK_API_KEY: 'synthetic-key', ANALYSIS_ENABLED: '1',
+      API_BASE: `http://127.0.0.1:${port}` }, async base => {
+      const post = (route, payload, cookie) => fetch(base + route, { method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) },
+        body: JSON.stringify(payload) });
+      const analysis = await post('/api/analyze', {
+        scene: 'xueye', text: '课程平台显示本周缺课两次。学生说其中一次请过假。', inputRevision: 1
+      });
+      assert.equal(analysis.status, 200);
+      const { data } = await analysis.json();
+      const cookie = analysis.headers.get('set-cookie').split(';')[0];
+      const payload = { scene: 'xueye', analysisId: data.analysisId, inputRevision: 1,
+        reviews: [{ id: data.items[0].id, reviewStatus: 'confirmed', disclosable: true }] };
+      const failed = await post('/api/prepare-from-analysis', payload, cookie);
+      assert.equal(failed.status, 502);
+      const failure = await failed.json();
+      assert.equal(failure.rule, 'DRAFT_TEAM_REVIEW_INVALID');
+      assert(!JSON.stringify(failure).includes('不存在的原文'));
+      assert.deepEqual(calls, ['analyze', 'write', 'review']);
+      rejectReview = false;
+      const retried = await post('/api/prepare-from-analysis', payload, cookie);
+      assert.equal(retried.status, 200);
+      const { data: draft } = await retried.json();
+      assert(draft.draft.includes(data.items[0].quote));
+      assert.equal(draft.generation.teamReview.attempts, 1);
+      assert.deepEqual(calls, ['analyze', 'write', 'review', 'write', 'review']);
+    });
+  } finally { await new Promise(resolve => fake.close(resolve)); }
+});
+
 test('关闭分析开关同时隐藏能力并停用两个新路由，保留原表单', async () => {
   await app({ MOCK: '1', ANALYSIS_ENABLED: 'false' }, async base => {
     const health = await (await fetch(base + '/api/health')).json();

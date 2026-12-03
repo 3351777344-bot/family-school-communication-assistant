@@ -305,6 +305,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 404, { ok: false, error: pilot ? "not found" : "not found: " + p });
   } catch (e) {
     if (e instanceof InputError || e instanceof ModelError) {
+      if (e instanceof ModelError && e.generation) generation = e.generation;
       return send(res, e.status, { ok: false, code: e.code, error: e.message });
     }
     if (e instanceof OutputError) {
@@ -318,6 +319,10 @@ const server = http.createServer(async (req, res) => {
       const detail = route.startsWith('practice-') ? practiceDetails[e.rule] || '演练回复或复盘的格式未通过校验。'
         : e.rule === 'UNAPPROVED_FACT' ? '底稿在获准原文之外增加或改写了时间、次数、原因或归属。'
         : e.rule === 'APPROVED_TEXT_MISSING' ? '底稿未完整保留获准条目的原文、来源或限定语。'
+        : e.rule === 'DRAFT_TEAM_REVISION' ? '独立审查发现未获依据的个案陈述、归属变化或越权承诺。'
+        : e.rule === 'DRAFT_TEAM_REVIEW_INVALID' ? '独立审查结果无法核验。'
+        : e.rule === 'DRAFT_TEAM_PATCH_INVALID' ? '修订结果与退回的字段范围不匹配。'
+        : e.rule === 'DRAFT_TEAM_PRIVATE_DATA' ? '候选底稿仍包含可识别号码或联系方式。'
         : '模型输出未通过结构或来源校验。';
       return send(res, e.status, { ok: false, code: e.code, rule: e.rule, error: detail + '请重试当前步骤。输入与上次结果已保留。' });
     }
@@ -344,6 +349,7 @@ const server = http.createServer(async (req, res) => {
         promptVersion: generation?.promptVersion ?? null,
         handoffPromptVersion: generation?.handoffPromptVersion ?? null,
         attempts: generation?.attempts ?? 0, usage: generation?.usage ?? [],
+        ...(generation?.teamReview ? { teamReview: generation.teamReview } : {}),
         ...(route.startsWith('practice-') ? { validationFailures: generation?.validationFailures ?? [] } : {}),
       }));
     }

@@ -147,6 +147,28 @@ test('points 可以省略 moveId，按 moves 顺序对应', async () => {
   assert.equal(data.points[0].reference.id, 'method-academic-facts');
 });
 
+test('问答可用 question 和 reply 字段，仍要校验回答内容', async () => {
+  const output = outputFixture();
+  output.faq = [{ question: '要先做什么？', reply: '我们可以先核对记录。' }];
+  const data = await prepareCommunication(input('A01'), { complete: async () => completion(output) });
+  assert.deepEqual(data.faq, [{ q: '要先做什么？', a: '我们可以先核对记录。' }]);
+  assert.equal(data.generation.attempts, 1);
+});
+
+test('核准拟稿只把心理场景当作沟通主题，保留工作台原有场景名称', async () => {
+  const quote = '辅导员观察到学生这次交流较少。';
+  const result = await prepareCommunication({ scene: 'xinli', situation: quote }, {
+    approvedItems: [{ id: 'record', quote }],
+    async complete(messages) {
+      const context = JSON.parse(messages[1].content);
+      assert.equal(context.scene, '心理相关沟通');
+      return completion({ ...outputFixture('xinli'), draft: context.draftTemplate });
+    }
+  });
+  assert.match(result.sceneName, /首次告知/);
+  assert.equal(result.generation.attempts, 1);
+});
+
 test('points 显式给出 moveId 时仍然校验它属于本次已选步骤', async () => {
   let attempts = 0;
   const data = await prepareCommunication(input('A01'), {

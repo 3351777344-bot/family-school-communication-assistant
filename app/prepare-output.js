@@ -190,7 +190,7 @@ function parsePlan(content, { moves, evidence, references, inputText }) {
     if (!row || typeof row !== 'object' || Array.isArray(row)) throw new OutputError(field, '须为对象');
     // 字段名在不同模型上常写成 question/answer，按别名取值，多余的键忽略。
     const q = text(pickText(row, ['q', 'question', '问']), field + '.q', LIMITS.q);
-    const a = text(pickText(row, ['a', 'answer', '答']), field + '.a', LIMITS.a);
+    const a = text(pickText(row, ['a', 'answer', 'reply', '答']), field + '.a', LIMITS.a);
     scanProhibited(q + a, field);
     return { q, a };
   });
@@ -199,4 +199,4 @@ function parsePlan(content, { moves, evidence, references, inputText }) {
   return { selected, points, draft, faq, missingFacts: missing.map(id => MISSING_FACTS[id]) };
 }
 
-module.exports = { MISSING_FACTS, PROHIBITED, OutputError, parsePlan, scanProhibited };
+module.exports = { MISSING_FACTS, PROHIBITED, OutputError, parseJson, parsePlan, scanProhibited };

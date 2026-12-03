@@ -35,7 +35,10 @@ async function requestCompletion({ apiBase, apiKey, model, messages, json = fals
     if (choice?.finish_reason === 'length') throw new ModelError('MODEL_OUTPUT_TRUNCATED', '模型输出达到长度上限，结果未完整返回，请调整输出预算后重试');
     if (typeof choice?.message?.content !== 'string' || !choice.message.content.trim()) throw new ModelError('MODEL_OUTPUT_EMPTY', '模型没有返回有效正文，请检查模型参数与输出预算');
     // Whitelist aggregate usage; never return upstream request text or reasoning traces.
-    const usage = data.usage ? Object.fromEntries(['prompt_tokens','completion_tokens','total_tokens'].filter(key => Number.isFinite(data.usage[key])).map(key => [key, data.usage[key]])) : null;
+    const usageFields = ['prompt_tokens', 'completion_tokens', 'total_tokens'];
+    if (provider === 'deepseek') usageFields.push('prompt_cache_hit_tokens', 'prompt_cache_miss_tokens');
+    const usage = data.usage ? Object.fromEntries(usageFields.filter(key => Number.isFinite(data.usage[key]))
+      .map(key => [key, data.usage[key]])) : null;
     return { content: choice.message.content, usage, finishReason: choice.finish_reason || null };
   } catch (error) {
     if (error instanceof ModelError) throw error;

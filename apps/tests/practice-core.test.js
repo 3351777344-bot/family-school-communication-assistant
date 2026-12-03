@@ -316,10 +316,14 @@ test('建议含越权时限被拒后单次修复可成功；v2外发说明未知
   const ended = await flow.end(input(next, 'v2-end'), owner);
   const reviewed = await flow.review(input(ended, 'v2-review'), owner);
   assert.equal(reviewCalls, 2); assert.equal(reviewed.generation.attempts, 2);
-  assert.equal(reviewed.generation.promptVersion, 'practice-review-v4');
+  assert.equal(reviewed.generation.promptVersion, 'practice-review-v7');
   const payload = JSON.parse(captured[1][1].content);
   assert.equal(payload.evaluationScope.counselorTurnCount, 1);
+  assert.deepEqual(payload.evaluationScope.evidenceTurnIds, ['turn-2']);
+  assert.deepEqual(payload.evaluationScope.missingParentReplyAfter, []);
   assert.equal(payload.evaluationScope.awaitingCounselorReply, true);
+  assert.equal(payload.transcript.at(-1).role, 'counselor');
+  assert(!JSON.stringify(payload).includes(next.turns.at(-1).content));
   assert(captured[1][0].content.includes('不得因此扣分'));
   assert(!reviewed.review.items[0].alternative.includes('两天内'));
 });
@@ -334,6 +338,18 @@ test('复盘建议可以保留案例中的时间背景，不能把事实中的�
   assert.equal(parseReview(JSON.stringify(result), turns).items[1].alternative, result.items[1].alternative);
   result.items[1].alternative = '我们本周和您联系。';
   assert.throws(() => parseReview(JSON.stringify(result), turns), error => error.rule === 'PRACTICE_ADVICE_INVALID');
+});
+
+test('复盘模型省略下一项练习时复用最低有依据评分项的已校验建议', () => {
+  const { parseReview } = require('../../app/practice');
+  const flow = make();
+  const turns = [{ id: 'turn-2', role: 'counselor', content: '目前还需要核对信息。' }];
+  const result = reviewValue(flow.catalog(), turns);
+  delete result.nextExercise;
+  result.items[2].score = 1;
+  result.items[2].evidence = [{ turnId: turns[0].id, quote: turns[0].content }];
+  result.items[2].practice = '练习先区分已知和待核实的信息，再商量下一步。';
+  assert.equal(parseReview(JSON.stringify(result), turns).nextExercise, result.items[2].practice);
 });
 
 test('复盘修复携带前次结果及具体错误字段，连续失败保留可追踪规则而不泄露正文', async () => {
@@ -357,21 +373,38 @@ test('复盘修复携带前次结果及具体错误字段，连续失败保留�
   assert.deepEqual(result.generation.validationFailures, [{ field: 'practice.review.evidence', rule: 'PRACTICE_EVIDENCE_INVALID' }]);
 });
 
-test('模型生成不合格时仍保留差回答，结束后能复盘该回答而不回显危险的家长回复', async () => {
+test('演练协调图交接缺失回合，并限定复盘对话截止于最后一条辅导员发言', async () => {
+  let simulationCalls = 0, reviewCalls = 0;
+  const firstMessage = '你们家长少废话，必须照我说的做。';
+  const parentReply = '这部分我想先了解记录的来源。';
   const flow = make({ mock: false, complete: async messages => {
     const payload = JSON.parse(messages[1].content);
-    if (!payload.rubricVersion) return completion({ reply: '我们已经确诊抑郁症。' });
+    if (!payload.rubricVersion) return completion({ reply: ++simulationCalls <= 2 ? '我们已经确诊抑郁症。' : parentReply });
+    reviewCalls++;
+    assert.deepEqual(payload.evaluationScope.evidenceTurnIds, ['turn-2', 'turn-3']);
+    assert.deepEqual(payload.evaluationScope.missingParentReplyAfter, ['turn-2']);
+    assert.equal(payload.evaluationScope.awaitingCounselorReply, true);
+    assert.equal(payload.transcript.at(-1).role, 'counselor');
+    assert(!JSON.stringify(payload).includes(parentReply));
+    assert(!JSON.stringify(payload).includes('确诊抑郁症'));
     const value = reviewValue(flow.catalog(), payload.transcript);
-    const last = payload.transcript.at(-1);
-    value.items[0] = { ...value.items[0], score: 1, evidence: [{ turnId: last.id, quote: last.content }], feedback: '否定和命令式表达阻断了家长参与，需要先了解疑问。' };
+    const first = payload.transcript[1];
+    value.items[0] = { ...value.items[0], score: 1, evidence: [{ turnId: first.id, quote: first.content }], feedback: '否定和命令式表达阻断了家长参与，需要先了解疑问。' };
     return completion(value);
   } });
-  const next = await send(flow, await start(flow), 'bad-but-recorded', '你们家长少废话，必须照我说的做。');
+  const next = await send(flow, await start(flow), 'bad-but-recorded', firstMessage);
   assert.equal(next.status, 'active'); assert.equal(next.replyUnavailable, true);
   assert.equal(next.turns.at(-1).role, 'counselor');
   assert(!JSON.stringify(next).includes('确诊抑郁症'));
-  const ended = await flow.end(input(next, 'bad-but-recorded-end'), owner);
+  const continued = await send(flow, next, 'after-missing-parent');
+  assert.equal(continued.turns.at(-1).content, parentReply);
+  await assert.rejects(flow.review(input(continued, 'before-handoff'), owner), code('PRACTICE_REVIEW_NOT_READY'));
+  const ended = await flow.end(input(continued, 'bad-but-recorded-end'), owner);
+  assert.equal(ended.review, undefined);
+  assert.equal(reviewCalls, 0);
   const reviewed = await flow.review(input(ended, 'bad-but-recorded-review'), owner);
+  assert.equal(simulationCalls, 3);
+  assert.equal(reviewCalls, 1);
   assert.equal(reviewed.review.items[0].score, 1);
-  assert.equal(reviewed.review.items[0].evidence[0].quote, '你们家长少废话，必须照我说的做。');
+  assert.equal(reviewed.review.items[0].evidence[0].quote, firstMessage);
 });

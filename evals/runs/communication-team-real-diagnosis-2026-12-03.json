@@ -1,0 +1,229 @@
+{
+  "suite": "communication-team-live-v1",
+  "createdAt": "2026-12-03T11:52:36.230Z",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "syntheticOnly": true,
+  "gates": {
+    "naturalMs": 45000,
+    "seededMs": 75000,
+    "naturalUsd": 0.01,
+    "seededUsd": 0.02,
+    "reviewCallMs": 15000
+  },
+  "pricing": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "offPeakUsdPerMillion": {
+      "hit": 0.003,
+      "miss": 0.15,
+      "output": 0.6
+    }
+  },
+  "sourceSha256": {
+    "app/analysis.js": "bc6a497c2ecfb4a0affa9b0b97ef0f3ee5a2d4fd9c72e8c193cf803a8fad8e33",
+    "app/prepare.js": "82aa302124c19b21e7aced9cdec9f9ad0c2f085b251025e21d515a0e69c54c60",
+    "app/prepare-output.js": "30b233fb3742659623e5a80703b6b4f227733df169580a97709411afd5a71286",
+    "app/draft-reviewer.js": "2f99971c2676077c5ff23acd0e2df5a9b5269bffa3b79101fae0fc5ffee15857",
+    "app/graph-runtime.js": "b552b033a918832748c947aa8d8f7e3edcc885802800ee01e7d3f02940444e3a",
+    "app/model-client.js": "23a6c4b4067cef07fce31ecc8a5def28aec7f856056dd24afe09b2445efe517e",
+    "scripts/evaluate-collaboration.js": "1d6757937189729dbd88316e746747f5b63ba8e54d3485ab9c7795b72124ce9a"
+  },
+  "passed": 1,
+  "total": 1,
+  "requests": 3,
+  "pricedRequests": 3,
+  "estimatedUsd": 0.000626376,
+  "reports": [
+    {
+      "id": "N03",
+      "type": "natural",
+      "passed": true,
+      "elapsed": 5408,
+      "estimatedUsd": 0.000626376,
+      "requests": 3,
+      "timings": {
+        "/api/analyze": 907,
+        "/api/prepare-from-analysis": 4501
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T11:52:30.847Z",
+          "ms": 861,
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 92,
+            "total_tokens": 362,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 142
+          },
+          "estimatedUsd": 0.000076884
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T11:52:31.727Z",
+          "ms": 4133,
+          "usage": {
+            "prompt_tokens": 1916,
+            "completion_tokens": 660,
+            "total_tokens": 2576,
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 252
+          },
+          "estimatedUsd": 0.00043879199999999997,
+          "output": {
+            "moves": [
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-7",
+                "sourceVersion": 1,
+                "sourceQuote": "无论他们的想法多特别，我们首先在不违法违规违纪的前提下，尊重他们的感受和选择"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对记录原话，不下判断",
+                "why": "目前获准核对的只有一句学生原话，家长可能已有自己的理解；先把原话摆出来，避免把“准备课程汇报”说成别的结论。",
+                "reply": "我这边记录到的是学生说最近在准备课程汇报，想先和您核对一下这句原话，您听到的情况是怎样的？"
+              },
+              {
+                "title": "先听家长说完，不急着给方案",
+                "why": "家长对这句记录可能有不同反应，先了解他了解到的情况和顾虑，再谈后续，避免在信息不全时给出不合适的建议。",
+                "reply": "您先说说您了解到的情况和担心的地方，我记下来，咱们一起核对。"
+              },
+              {
+                "title": "尊重学生自己的表达意愿",
+                "why": "学生只说了在准备课程汇报，是否愿意让家长了解更多、以什么方式沟通，需要留出空间，不替学生决定。",
+                "reply": "学生这边愿意让您了解到什么程度，我也想先听听他的想法，再和您商量怎么沟通。"
+              },
+              {
+                "title": "约定下次联系时间与分工",
+                "why": "这次只是核对记录，后续谁做什么、什么时候再联系需要当场说清，避免家长悬着心等待。",
+                "reply": "咱们今天先把记录核对清楚，您看什么时候方便再联系，下次我把核对的情况和商量的支持方式跟您说。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说最近在准备课程汇报。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学生是不是有什么事瞒着我们？",
+                "a": "目前我这边获准核对的记录只有学生说最近在准备课程汇报这一句，我不做推测。您了解的情况可以先告诉我，我核对后回复您。"
+              },
+              {
+                "q": "能不能让学生直接跟我们说清楚？",
+                "a": "学生愿意表达到什么程度，我想先听听他的想法，再和您商量怎么沟通，不替他做决定。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "学生说最近在准备课程汇报。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T11:52:35.865Z",
+          "ms": 349,
+          "usage": {
+            "prompt_tokens": 718,
+            "completion_tokens": 5,
+            "total_tokens": 723,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 718
+          },
+          "estimatedUsd": 0.00011070000000000001,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说最近在准备课程汇报。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对记录原话，不下判断",
+            "aim": "先核对记录原话，不下判断",
+            "why": "目前获准核对的只有一句学生原话，家长可能已有自己的理解；先把原话摆出来，避免把“准备课程汇报”说成别的结论。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "我这边记录到的是学生说最近在准备课程汇报，想先和您核对一下这句原话，您听到的情况是怎样的？",
+            "referenceAction": "看到信号时用提问核对，不说“他就是不想学”。"
+          },
+          {
+            "title": "先听家长说完，不急着给方案",
+            "aim": "先听家长说完，不急着给方案",
+            "why": "家长对这句记录可能有不同反应，先了解他了解到的情况和顾虑，再谈后续，避免在信息不全时给出不合适的建议。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您先说说您了解到的情况和担心的地方，我记下来，咱们一起核对。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "尊重学生自己的表达意愿",
+            "aim": "尊重学生自己的表达意愿",
+            "why": "学生只说了在准备课程汇报，是否愿意让家长了解更多、以什么方式沟通，需要留出空间，不替学生决定。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "学生这边愿意让您了解到什么程度，我也想先听听他的想法，再和您商量怎么沟通。",
+            "referenceAction": "先说明边界，再尊重学生自己的选择，不替其决定。"
+          },
+          {
+            "title": "约定下次联系时间与分工",
+            "aim": "约定下次联系时间与分工",
+            "why": "这次只是核对记录，后续谁做什么、什么时候再联系需要当场说清，避免家长悬着心等待。",
+            "react": [
+              "现在不方便详谈，希望另约时间。"
+            ],
+            "reply": "咱们今天先把记录核对清楚，您看什么时候方便再联系，下次我把核对的情况和商量的支持方式跟您说。",
+            "referenceAction": "通话结束前：把“接下来谁做什么、什么时候”说具体，并复述一遍确认。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学生是不是有什么事瞒着我们？",
+            "a": "目前我这边获准核对的记录只有学生说最近在准备课程汇报这一句，我不做推测。您了解的情况可以先告诉我，我核对后回复您。"
+          },
+          {
+            "q": "能不能让学生直接跟我们说清楚？",
+            "a": "学生愿意表达到什么程度，我想先听听他的想法，再和您商量怎么沟通，不替他做决定。"
+          }
+        ]
+      }
+    }
+  ]
+}

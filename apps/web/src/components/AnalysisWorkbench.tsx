@@ -152,6 +152,7 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
     {resultState.result && <section className="output-panel" aria-label="基于核对记录的沟通准备">
       <div className="output-heading"><h2 ref={resultHeading} tabIndex={-1}>沟通准备结果</h2>{isStale(resultState) && <span className="result-badge old">旧底稿</span>}</div>
       {isStale(resultState) && <p className="notice" role="status">记录已更新，请重新生成底稿。</p>}
+      {!isStale(resultState) && resultState.result.generation?.teamReview && <p className="muted">底稿已通过独立审查，请核对后再使用。</p>}
       <Results key={resultState.generation} state={resultState} dispatch={dispatch} onAssistance={onAssistance} onSupplement={() => input.current?.focus()} />
     </section>}
   </div>;

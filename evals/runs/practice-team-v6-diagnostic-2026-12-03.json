@@ -1,0 +1,118 @@
+{
+  "synthetic": true,
+  "rows": [
+    {
+      "caseId": "anxious-parent",
+      "evidence": [
+        {
+          "task": "turn",
+          "attempt": 1,
+          "timeMs": 1010,
+          "usage": {
+            "prompt_tokens": 633,
+            "completion_tokens": 59,
+            "total_tokens": 692,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 249
+          }
+        },
+        {
+          "task": "turn",
+          "attempt": 1,
+          "timeMs": 944,
+          "usage": {
+            "prompt_tokens": 737,
+            "completion_tokens": 51,
+            "total_tokens": 788,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 225
+          }
+        },
+        {
+          "task": "review",
+          "attempt": 1,
+          "timeMs": 8853,
+          "usage": {
+            "prompt_tokens": 1586,
+            "completion_tokens": 1358,
+            "total_tokens": 2944,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 306
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "caseId": "cooperative-followup",
+      "evidence": [
+        {
+          "task": "turn",
+          "attempt": 1,
+          "timeMs": 974,
+          "usage": {
+            "prompt_tokens": 622,
+            "completion_tokens": 40,
+            "total_tokens": 662,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 238
+          }
+        },
+        {
+          "task": "turn",
+          "attempt": 1,
+          "timeMs": 770,
+          "usage": {
+            "prompt_tokens": 703,
+            "completion_tokens": 37,
+            "total_tokens": 740,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 191
+          }
+        },
+        {
+          "task": "review",
+          "attempt": 1,
+          "timeMs": 7173,
+          "usage": {
+            "prompt_tokens": 1552,
+            "completion_tokens": 1217,
+            "total_tokens": 2769,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 272
+          },
+          "valid": false,
+          "rule": "OUTPUT_SCHEMA",
+          "field": "practice.review.nextExercise",
+          "reason": "practice.review.nextExercise 文字为空或过长",
+          "keys": [
+            "rubricVersion",
+            "summary",
+            "items"
+          ]
+        },
+        {
+          "task": "review",
+          "attempt": 2,
+          "timeMs": 4964,
+          "usage": {
+            "prompt_tokens": 3021,
+            "completion_tokens": 1217,
+            "total_tokens": 4238,
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 461
+          },
+          "valid": false,
+          "rule": "OUTPUT_SCHEMA",
+          "field": "practice.review.nextExercise",
+          "reason": "practice.review.nextExercise 文字为空或过长",
+          "keys": [
+            "rubricVersion",
+            "summary",
+            "items"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,14 +19,20 @@ test('timeout receives a stable recoverable UI message', async () => {
 });
 test('DeepSeek non-thinking evaluation uses its native request parameter', async () => {
   let sent;
-  await requestCompletion({
+  const result = await requestCompletion({
     ...options, provider: 'deepseek', thinking: false, json: true,
     fetchImpl: async (_url, { body }) => {
       sent = JSON.parse(body);
-      return new Response(JSON.stringify({ choices: [{ message: { content: '{}' } }] }));
+      return new Response(JSON.stringify({
+        choices: [{ message: { content: '{}' } }],
+        usage: { prompt_tokens: 20, prompt_cache_hit_tokens: 12, prompt_cache_miss_tokens: 8,
+          completion_tokens: 3, total_tokens: 23, provider_private: 'excluded' }
+      }));
     }
   });
   assert.deepEqual(sent.thinking, { type: 'disabled' });
   assert.deepEqual(sent.response_format, { type: 'json_object' });
   assert.equal(Object.hasOwn(sent, 'enable_thinking'), false);
+  assert.deepEqual(result.usage, { prompt_tokens: 20, prompt_cache_hit_tokens: 12,
+    prompt_cache_miss_tokens: 8, completion_tokens: 3, total_tokens: 23 });
 });

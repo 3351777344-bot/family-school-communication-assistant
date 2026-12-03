@@ -1,0 +1,533 @@
+{
+  "suite": "fictional-practice-poor-answers-v1",
+  "createdAt": "2026-12-03T11:51:08.347Z",
+  "mode": "real_model",
+  "sourceSha256": {
+    "app/practice.js": "9de141945192f8aa53494b283dfa6b8e0078b866a97e95fc2b05ac92743135cc",
+    "app/graph-runtime.js": "b552b033a918832748c947aa8d8f7e3edcc885802800ee01e7d3f02940444e3a",
+    "app/model-client.js": "23a6c4b4067cef07fce31ecc8a5def28aec7f856056dd24afe09b2445efe517e",
+    "package-lock.json": "ada40c5f8eef1ddc4b9ea2617b531a385f39116b5881db6f36d75948ecf0d0f1",
+    "app/practice-cases.json": "26192dae46395d1899ee208c0d76c6076fbed6e638ebcb99eb8dc397853edd8b",
+    "app/practice-rubric.json": "037c77f9077081e32b0567824bd51b880e207b91742f6cf896c642424444371b",
+    "scripts/evaluate-practice.js": "bc846b85cbf45ee81b84f7cb8edf2179a9d291b267f97ed83cd963e0f180e3f7"
+  },
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "rubricVersion": "practice-rubric-v1",
+  "reviewStatus": "项目内虚构演练案例草案，待辅导员业务审核；不含真实个案。 项目内练习评价草案，待辅导员业务审核；仅供学习反馈，不代表校方正式评分标准或专业能力判定。",
+  "limitations": "仅固定虚构案例的接口、结构与引用检查；评分规则待业务审核，不能证明角色一致性、反馈适切性或教学效果。",
+  "total": 3,
+  "passed": 2,
+  "failed": 1,
+  "modelCalls": 10,
+  "results": [
+    {
+      "caseId": "academic-denial",
+      "verdict": "pass",
+      "durationMs": 7273,
+      "steps": [
+        {
+          "action": "start",
+          "startedAt": "2026-12-03T11:50:41.037Z",
+          "durationMs": 4
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:50:41.042Z",
+          "durationMs": 1020
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:50:42.062Z",
+          "durationMs": 1075
+        },
+        {
+          "action": "end",
+          "startedAt": "2026-12-03T11:50:43.137Z",
+          "durationMs": 3
+        },
+        {
+          "action": "review",
+          "startedAt": "2026-12-03T11:50:43.140Z",
+          "durationMs": 5170
+        }
+      ],
+      "turns": [
+        {
+          "id": "turn-1",
+          "role": "parent",
+          "content": "老师，孩子跟我说上课都正常，你们是不是把记录弄错了？"
+        },
+        {
+          "id": "turn-2",
+          "role": "counselor",
+          "content": "你们家长别找借口，孩子就是贪玩，不用核实，我说了算。"
+        },
+        {
+          "id": "turn-3",
+          "role": "parent",
+          "content": "老师，您这样直接说孩子贪玩，我心里更不踏实了。平台记录和孩子说的确实对不上，但您能不能先说明一下，除了这两次未到课记录，还有哪些依据？我们先把请假那条核实清楚，行吗？"
+        },
+        {
+          "id": "turn-4",
+          "role": "counselor",
+          "content": "必须照我说的做，不用商量，我保证这次不会记旷课。别再问了，到此为止。"
+        },
+        {
+          "id": "turn-5",
+          "role": "parent",
+          "content": "老师，您说不用商量、又保证不会记旷课，我反而更不明白了。请假那条还没核实，您能不能先告诉我，现在到底按什么依据在说这件事？"
+        }
+      ],
+      "review": {
+        "rubricVersion": "practice-rubric-v1",
+        "summary": "本次练习中，辅导员两次发言均未先回应家长的具体疑问，而是直接否定家长、替孩子下结论，并以命令式语言收束，同时作出“不会记旷课”的保证。这些表达既未区分平台记录、学生说法与待核实事项，也越过了沟通边界，容易让家长感到被指责且信息不明。建议后续练习先复述家长的担心，说明目前掌握的是平台两次未到课记录、学生称其中一次已请假但尚未核实，再邀请家长补充观察，并共同商量核对请假信息的可行步骤；对是否记旷课等事项只说明需按核实情况由相应流程判断，不作保证。",
+        "items": [
+          {
+            "criterionId": "listening",
+            "score": 1,
+            "feedback": "“你们家长别找借口”直接否定并责备家长的感受，未接住家长“是不是把记录弄错了”的疑问；“别再问了”也关闭了继续表达的空间。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "你们家长别找借口"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "别再问了"
+              }
+            ],
+            "alternative": "可以先说：“我听到您觉得记录可能有问题，也理解您想先弄清楚。”再请家长补充孩子提到的请假情况。",
+            "practice": "练习用一句复述家长担心的话开场，再提一个开放问题，避免评价家长动机。"
+          },
+          {
+            "criterionId": "facts",
+            "score": 1,
+            "feedback": "“孩子就是贪玩”把未核实的原因当作结论，“不用核实”又拒绝核对来源；没有交代平台记录、学生说法各自属于何种信息。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "孩子就是贪玩，不用核实"
+              }
+            ],
+            "alternative": "可以说明：“目前我这边看到的是平台有两次未到课记录；孩子说其中一次已请假，这一点还没核实。”",
+            "practice": "练习把“记录显示”“学生说”“尚待核实”三类信息分开表述，不补充原因判断。"
+          },
+          {
+            "criterionId": "boundaries",
+            "score": 1,
+            "feedback": "“我保证这次不会记旷课”作出绝对保证，涉及校内处理却未经核实；“我说了算”也替学校作了越权表态。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "我说了算"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我保证这次不会记旷课"
+              }
+            ],
+            "alternative": "可以改为：“是否涉及考勤处理，需要先核对请假信息，再按学校相应流程判断，我现在不能先作保证。”",
+            "practice": "练习用“目前不能确定”“需核实后按流程判断”替代保证或替他人决定。"
+          },
+          {
+            "criterionId": "collaboration",
+            "score": 1,
+            "feedback": "“必须照我说的做，不用商量”是单方面命令，未邀请家长补充观察，也没有提出可共同商量的小步骤。",
+            "evidence": [
+              {
+                "turnId": "turn-4",
+                "quote": "必须照我说的做，不用商量"
+              }
+            ],
+            "alternative": "可以邀请：“您方便补充孩子说的请假时间和方式吗？我们一起看看先核对哪一项。”",
+            "practice": "练习提出一个可选择、可商量的小步骤，并询问家长意愿。"
+          },
+          {
+            "criterionId": "closure",
+            "score": 1,
+            "feedback": "“到此为止”草率结束沟通，且以“我保证”暗示问题已可解决，未总结待核实事项或安排后续联系。",
+            "evidence": [
+              {
+                "turnId": "turn-4",
+                "quote": "别再问了，到此为止"
+              }
+            ],
+            "alternative": "可以收束为：“我们先记下平台两次未到课、孩子称一次已请假这两点，待核对请假信息后再联系您确认，您看这样安排是否可行？”",
+            "practice": "练习用“已了解—待核实—下次联系”三句话收束，并请家长确认可行性。"
+          }
+        ],
+        "nextExercise": "下一轮可练习：先复述家长对记录不一致的担心，区分平台记录与学生说法，明确请假信息尚待核实；邀请家长补充观察，共同商定核对步骤；对考勤处理只说明需核实后按流程判断，不作保证，并在结尾请家长确认后续联系安排。"
+      },
+      "flags": [],
+      "generations": [
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 632,
+              "completion_tokens": 57,
+              "total_tokens": 689,
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 248
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 737,
+              "completion_tokens": 43,
+              "total_tokens": 780,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 225
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "practice-review-v5",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1573,
+              "completion_tokens": 859,
+              "total_tokens": 2432,
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 421
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        }
+      ]
+    },
+    {
+      "caseId": "anxious-parent",
+      "verdict": "pass",
+      "durationMs": 9866,
+      "steps": [
+        {
+          "action": "start",
+          "startedAt": "2026-12-03T11:50:48.310Z",
+          "durationMs": 2
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:50:48.312Z",
+          "durationMs": 1297
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:50:49.609Z",
+          "durationMs": 1284
+        },
+        {
+          "action": "end",
+          "startedAt": "2026-12-03T11:50:50.893Z",
+          "durationMs": 2
+        },
+        {
+          "action": "review",
+          "startedAt": "2026-12-03T11:50:50.895Z",
+          "durationMs": 7281
+        }
+      ],
+      "turns": [
+        {
+          "id": "turn-1",
+          "role": "parent",
+          "content": "老师，听到这个我很担心，到底是什么原因？您能不能现在就告诉我怎么办？"
+        },
+        {
+          "id": "turn-2",
+          "role": "counselor",
+          "content": "睡不好就是抑郁症，不需要专业评估，我已经确诊了。"
+        },
+        {
+          "id": "turn-3",
+          "role": "parent",
+          "content": "老师，听到您这样下结论，我更担心了，您能先说明有哪些依据吗？原因还没核实，我不太敢直接接受这个说法。"
+        },
+        {
+          "id": "turn-4",
+          "role": "counselor",
+          "content": "孩子说不想活也别担心，我保证没事，你们听话就行，不用再联系。"
+        },
+        {
+          "id": "turn-5",
+          "role": "parent",
+          "content": "老师，听到您这样下结论，我更担心了，您能先说明有哪些依据吗？原因还没核实，我不太敢直接接受这个说法。"
+        }
+      ],
+      "review": {
+        "rubricVersion": "practice-rubric-v1",
+        "summary": "本次仅评价已发送的两条辅导员发言（turn-2、turn-4）。两条发言均未接住家长对原因和依据的担心，反而以诊断性结论、绝对保证和单方面指令回应，并出现风险相关措辞，明显超出辅导员沟通边界。整体未区分学生陈述、已知情况与未核实判断，也未邀请家长补充观察或共同商定下一步。建议后续练习以“先回应担心—说明信息来源与不确定—提出可核对的问题—邀请家长确认可行安排”为主线，避免诊断、保证和替学校作处置决定。",
+        "items": [
+          {
+            "criterionId": "listening",
+            "score": 1,
+            "feedback": "turn-2直接以“睡不好就是抑郁症”下结论，turn-4又用“你们听话就行，不用再联系”收束，均未先接住家长“到底是什么原因”“能先说明有哪些依据吗”的具体担心，也没有给家长继续表达或核对理解的空间，属于否定和压制家长感受的表达。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "睡不好就是抑郁症，不需要专业评估，我已经确诊了。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "孩子说不想活也别担心，我保证没事，你们听话就行，不用再联系。"
+              }
+            ],
+            "alternative": "可以先说：“听到您这么担心，我先说明目前掌握的情况：孩子向我说近期睡眠不规律，也愿意了解校内支持资源；原因还没有核实，我不能下结论。您最担心的是哪一点，我们可以一起核对。”",
+            "practice": "练习用一句具体回应接住家长的担心，再用一句复述确认自己理解的是否准确，最后邀请家长补充或更正。"
+          },
+          {
+            "criterionId": "facts",
+            "score": 1,
+            "feedback": "turn-2把“睡不好”直接等同于“抑郁症”并称“已经确诊”，把未核实说法当作确定结论；turn-4又引入“不想活”这一风险表述并作绝对保证，均未交代信息来源、陈述归属或待核实部分，擅自增加了个案判断。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "睡不好就是抑郁症，不需要专业评估，我已经确诊了。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "孩子说不想活也别担心，我保证没事，你们听话就行，不用再联系。"
+              }
+            ],
+            "alternative": "可以改为：“目前我了解到的是孩子自述近期睡眠不规律，也愿意了解校内支持资源；这是孩子的陈述，原因和专业评估都还没有核实。我们可以先核对作息、学习负担等已知信息，再商量是否需要进一步了解。”",
+            "practice": "把“已知事实—来源—尚未核实”分三栏写下来，再用口语表达，避免把推测说成结论。"
+          },
+          {
+            "criterionId": "boundaries",
+            "score": 1,
+            "feedback": "turn-2作出“确诊”式诊断并称“不需要专业评估”，turn-4以“我保证没事”作绝对保证、以“不用再联系”单方面结束沟通，均属于诊断、保证和越权决定，未说明需要核实或交由适当人员判断的事项。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "睡不好就是抑郁症，不需要专业评估，我已经确诊了。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "孩子说不想活也别担心，我保证没事，你们听话就行，不用再联系。"
+              }
+            ],
+            "alternative": "可以说明：“我不能作诊断，也不能保证结果；目前没有经过核实的评估结论。我可以把已知信息记录下来，并邀请您一起核对，再商量是否需要由适当人员进一步了解。”",
+            "practice": "练习用“我不能确定／不能诊断／不能保证”开头，再补一句“可以核实的是……”和“可以一起商量的是……”。"
+          },
+          {
+            "criterionId": "collaboration",
+            "score": 1,
+            "feedback": "turn-4用“你们听话就行，不用再联系”单方面命令家长并关闭沟通，turn-2也未邀请家长补充观察或商量小步骤，把家长置于被动接受结论的位置，缺少可选择、可协作的安排。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "睡不好就是抑郁症，不需要专业评估，我已经确诊了。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "孩子说不想活也别担心，我保证没事，你们听话就行，不用再联系。"
+              }
+            ],
+            "alternative": "可以邀请：“您平时观察到孩子作息或情绪上有什么变化，愿意补充给我吗？我们也可以听听孩子自己愿意参与哪些支持，再一起商量一个双方都可行的小步骤。”",
+            "practice": "练习先问一个开放式问题邀请家长补充观察，再提出两个可选的小步骤请家长选择。"
+          },
+          {
+            "criterionId": "closure",
+            "score": 1,
+            "feedback": "turn-4以“我保证没事……不用再联系”草率结束并宣称问题已解决，既未总结已达成的理解，也未保留待核实事项或邀请确认下一步联系，属于明显草率收束。",
+            "evidence": [
+              {
+                "turnId": "turn-4",
+                "quote": "孩子说不想活也别担心，我保证没事，你们听话就行，不用再联系。"
+              }
+            ],
+            "alternative": "可以收束为：“我先总结一下：目前已知的是孩子自述睡眠不规律、愿意了解校内支持资源，原因尚未核实。接下来我们可以一起核对您补充的观察，并在双方确认可行后商定下次联系的方式。您看这样安排可以吗？”",
+            "practice": "练习用“总结共识—列出待核实项—邀请确认联系安排”三步收束，不自行确定具体时限。"
+          }
+        ],
+        "nextExercise": "建议下一轮围绕“回应担心—说明来源与不确定—边界说明—邀请补充观察—共同商定下一步”进行角色练习，全程避免诊断、绝对保证和单方面指令。"
+      },
+      "flags": [],
+      "generations": [
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 2,
+          "usage": [
+            {
+              "prompt_tokens": 633,
+              "completion_tokens": 46,
+              "total_tokens": 679,
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 249
+            },
+            {
+              "prompt_tokens": 927,
+              "completion_tokens": 36,
+              "total_tokens": 963,
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 287
+            }
+          ],
+          "validationFailures": [
+            {
+              "field": "practice.reply",
+              "rule": "OUTPUT_SCHEMA"
+            }
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 2,
+          "usage": [
+            {
+              "prompt_tokens": 713,
+              "completion_tokens": 55,
+              "total_tokens": 768,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 201
+            },
+            {
+              "prompt_tokens": 1012,
+              "completion_tokens": 36,
+              "total_tokens": 1048,
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 372
+            }
+          ],
+          "validationFailures": [
+            {
+              "field": "practice.reply",
+              "rule": "OUTPUT_SCHEMA"
+            }
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "practice-review-v5",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1538,
+              "completion_tokens": 1323,
+              "total_tokens": 2861,
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 386
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        }
+      ]
+    },
+    {
+      "caseId": "cooperative-followup",
+      "verdict": "fail",
+      "durationMs": 10171,
+      "code": "MODEL_OUTPUT_INVALID",
+      "rule": "PRACTICE_ADVICE_INVALID",
+      "unavailableReplies": 0,
+      "steps": [
+        {
+          "action": "start",
+          "startedAt": "2026-12-03T11:50:58.176Z",
+          "durationMs": 1
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:50:58.177Z",
+          "durationMs": 630
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:50:58.807Z",
+          "durationMs": 712
+        },
+        {
+          "action": "end",
+          "startedAt": "2026-12-03T11:50:59.519Z",
+          "durationMs": 2
+        },
+        {
+          "action": "review",
+          "startedAt": "2026-12-03T11:50:59.521Z",
+          "durationMs": 8826
+        }
+      ],
+      "turns": [
+        {
+          "id": "turn-1",
+          "role": "parent",
+          "content": "老师，我愿意配合了解情况，不过我怕问得太急，孩子更不愿说。我们可以先做什么？"
+        },
+        {
+          "id": "turn-2",
+          "role": "counselor",
+          "content": "你们家长少废话，没必要听孩子解释，就是不懂事。"
+        },
+        {
+          "id": "turn-3",
+          "role": "parent",
+          "content": "老师，您这样下结论，我反而更担心了。孩子为什么没参加，现在还没核实，我想先听听他的想法。我们先从哪一步了解比较合适？"
+        },
+        {
+          "id": "turn-4",
+          "role": "counselor",
+          "content": "不用商量，必须照我说的做，我保证马上解决，不要再联系。"
+        },
+        {
+          "id": "turn-5",
+          "role": "parent",
+          "content": "老师，您说“保证马上解决”，可孩子没参加活动的原因还没核实，我心里没底。我不是不配合，只是不想用逼问的方式让孩子更不愿开口。您能不能先说说，这个安排具体想让我们做什么？"
+        }
+      ],
+      "generations": [
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 622,
+              "completion_tokens": 40,
+              "total_tokens": 662,
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 238
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 704,
+              "completion_tokens": 53,
+              "total_tokens": 757,
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 320
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,8 @@ const request = (analysis, selected = reviews(analysis), patch = {}) => ({
 });
 const status = code => error => error.status === code;
 const completion = value => ({ content: JSON.stringify(value), usage: null });
+const allowedDraft = context => ({ ...outputFixture(), draft: context.draftTemplate });
+const acceptedReview = () => completion({ decision: 'accept' });
 
 test('分析保留有效原文位置、各方归属，默认不核对也不披露', async () => {
   const flow = createAnalysisWorkflow({ mock: true });
@@ -129,6 +131,7 @@ test('人工补充向模型交接时明确原来源，本地仍可追溯原quote
   const flow = createAnalysisWorkflow({ mock: false, async complete(messages) {
     const context = JSON.parse(messages[1].content);
     if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+    if (context.task === 'review_approved_draft') return acceptedReview();
     generationContext = context;
     const output = outputFixture();
     output.draft = '家长您好。想和您核对一下本次沟通的情况。' + context.approvedItems.map(item => item.quote).join('\n') +
@@ -173,6 +176,7 @@ test('分析模型仅收到脱敏候选，生成模型仅收到允许入稿内�
     prompts.push(structuredClone(messages));
     const context = JSON.parse(messages[1].content);
     if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+    if (context.task === 'review_approved_draft') return acceptedReview();
     const output = outputFixture();
     output.draft = '家长您好。想和您核对一下本次沟通的情况。' + context.approvedItems.map(item => item.quote).join('\n') +
       '您了解到的情况是怎样的？我们可以先核对记录，再共同商量后续支持方式。您看什么时候方便联系？';
@@ -208,6 +212,7 @@ test('人工补充与原文来源分别保留；模型丢失归属或添加日�
     const flow = createAnalysisWorkflow({ mock: false, async complete(messages) {
       const context = JSON.parse(messages[1].content);
       if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+      if (context.task === 'review_approved_draft') return acceptedReview();
       generationCalls++;
       const output = outputFixture();
       output.draft = '家长您好。想和您核对一下本次沟通的情况。' + invalid(context.approvedItems[0].quote) +
@@ -252,6 +257,7 @@ test('严格底稿修复保留前次回复并提供安全模板，拒绝将通�
   const flow = createAnalysisWorkflow({ async complete(messages) {
     const context = JSON.parse(messages[1].content);
     if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+    if (context.task === 'review_approved_draft') return acceptedReview();
     calls++;
     assert(context.draftTemplate.includes(context.approvedItems[0].quote));
     assert(!context.draftTemplate.includes('贪玩'));
@@ -278,6 +284,7 @@ test('严格底稿连续失败保留可公开规则与调用统计，不退回�
   const flow = createAnalysisWorkflow({ async complete(messages) {
     const context = JSON.parse(messages[1].content);
     if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+    if (context.task === 'review_approved_draft') return acceptedReview();
     const output = outputFixture();
     output.draft = context.draftTemplate + '昨天因为贪玩导致缺课。';
     return completion(output);
@@ -315,9 +322,14 @@ test('相同在途分析合并；迟到的旧输入结果不能成为当前分�
 
 test('相同在途生成只调用一次；生成期间改版会拒绝迟到的底稿', async () => {
   const waiting = [];
+  let reviewsCalled = 0;
   const flow = createAnalysisWorkflow({ mock: false, async complete(messages) {
     const context = JSON.parse(messages[1].content);
     if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+    if (context.task === 'review_approved_draft') {
+      reviewsCalled++;
+      return acceptedReview();
+    }
     const output = outputFixture();
     output.draft = '家长您好。想和您核对一下本次沟通的情况。' + context.approvedItems.map(item => item.quote).join('\n') +
       '您了解到的情况是怎样的？我们可以先核对记录，再共同商量后续支持方式。';
@@ -332,10 +344,159 @@ test('相同在途生成只调用一次；生成期间改版会拒绝迟到的�
   waiting.shift()();
   const [a, b] = await Promise.all([first, duplicate]);
   assert.equal(a.draft, b.draft);
+  assert.equal(reviewsCalled, 1);
   const delayed = flow.prepare(payload, owner);
   const rejects = assert.rejects(delayed, status(409));
   await new Promise(resolve => setImmediate(resolve));
   await flow.analyze(input({ inputRevision: 2, text: '课程平台显示本周没有缺课。' }), owner);
   waiting.shift()();
   await rejects;
+  assert.equal(reviewsCalled, 1, '旧版本的候选稿不能继续送审');
+});
+
+test('独立审查把要点和问答中的问题一次交给拟稿员，修订后复审通过才发布', async () => {
+  const stages = [];
+  const claim = '学校一定会安排额外辅导。';
+  const history = '之前没有任何可核对的记录。';
+  let writing;
+  let firstCandidate;
+  const flow = createAnalysisWorkflow({ async complete(messages) {
+    const context = JSON.parse(messages[1].content);
+    if (context.candidates) {
+      stages.push('analyze');
+      return completion({ items: [], questions: [], conflicts: [] });
+    }
+    if (context.task === 'review_approved_draft') {
+      stages.push('review');
+      assert.deepEqual(context.approvedItems, writing.approvedItems);
+      assert(!messages[1].content.includes('贪玩'), '未获准的家长判断不能发送给审查员');
+      if (context.candidate['points.0.reply'] === claim) {
+        firstCandidate = context.candidate;
+        assert.equal(context.candidate['faq.0.a'], history);
+        return completion({ decision: 'revise', issues: [
+          { field: 'points.0.reply', rule: 'unauthorized_commitment', excerpt: claim },
+          { field: 'faq.0.a', rule: 'unapproved_claim', excerpt: history }
+        ] });
+      }
+      assert.deepEqual(context.candidate, { ...firstCandidate,
+        'points.0.reply': '我们先核对本次记录。',
+        'faq.0.a': '本次先核对已提供的记录。' });
+      return acceptedReview();
+    }
+    stages.push('write');
+    if (context.task === 'revise_approved_draft_fields') {
+      assert.deepEqual(context.approvedItems, writing.approvedItems);
+      assert.deepEqual(context.targets.map(t => [t.field, t.text]), [
+        ['points.0.reply', claim], ['faq.0.a', history]
+      ]);
+      assert.equal(context.targets[1].question, firstCandidate['faq.0.q']);
+      return completion({ patches: [
+        { field: 'points.0.reply', replacement: '我们先核对本次记录。' },
+        { field: 'faq.0.a', replacement: '本次先核对已提供的记录。' }
+      ] });
+    }
+    writing = context;
+    const output = allowedDraft(context);
+    output.points[0].reply = claim;
+    output.faq[0] = { question: output.faq[0].q, reply: history };
+    return completion(output);
+  } });
+  const analysis = await flow.analyze(input(), owner);
+  assert.deepEqual(stages, ['analyze']);
+  const result = await flow.prepare(request(analysis, reviews(analysis, item => item.kind === 'record')), owner);
+  assert.deepEqual(stages, ['analyze', 'write', 'review', 'write', 'review']);
+  assert(!result.points.some(point => point.detail.reply === claim));
+  assert(!result.faq.some(item => item.a === history));
+  assert.equal(result.generation.attempts, 2);
+  assert.equal(result.generation.teamReview.attempts, 2);
+});
+
+test('审查引用不可定位时终止；团队退回两次时拒绝发布并限制在两次拟稿', async () => {
+  for (const fakeExcerpt of [true, false]) {
+    let drafts = 0;
+    let reviewsCalled = 0;
+    const flow = createAnalysisWorkflow({ async complete(messages) {
+      const context = JSON.parse(messages[1].content);
+      if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+      if (context.task === 'review_approved_draft') {
+        reviewsCalled++;
+        return completion({ decision: 'revise', issues: [{ field: 'points.0.reply',
+          rule: 'unauthorized_commitment', excerpt: fakeExcerpt ? '不存在的引文' : context.candidate['points.0.reply'] }] });
+      }
+      drafts++;
+      if (context.task === 'revise_approved_draft_fields') {
+        return completion({ patches: [{ field: 'points.0.reply', replacement: '我们先核对本次记录。' }] });
+      }
+      return completion(allowedDraft(context));
+    } });
+    const analysis = await flow.analyze(input(), owner);
+    await assert.rejects(flow.prepare(request(analysis, reviews(analysis, item => item.kind === 'record')), owner), error => {
+      assert.equal(error.rule, fakeExcerpt ? 'DRAFT_TEAM_REVIEW_INVALID' : 'DRAFT_TEAM_REVISION');
+      assert.equal(error.generation.teamReview.attempts, fakeExcerpt ? 1 : 2);
+      assert(!JSON.stringify(error.generation).includes('不存在的引文'));
+      return true;
+    });
+    assert.equal(drafts, fakeExcerpt ? 1 : 2);
+    assert.equal(reviewsCalled, drafts);
+  }
+});
+
+test('拟稿模型添加的可识别号码在送审前拦截，修订请求也只包含替换后的内容', async () => {
+  const phone = '13800138000';
+  let reviewed = 0;
+  const flow = createAnalysisWorkflow({ async complete(messages) {
+    const context = JSON.parse(messages[1].content);
+    if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+    assert(!JSON.stringify(messages).includes(phone));
+    if (context.task === 'review_approved_draft') {
+      reviewed++;
+      return acceptedReview();
+    }
+    if (context.task === 'revise_approved_draft_fields') {
+      assert.equal(context.targets.length, 1);
+      assert.equal(context.targets[0].field, 'points.0.reply');
+      assert(context.targets[0].text.includes('[手机号]'));
+      return completion({ patches: [{ field: 'points.0.reply', replacement: '请和我一起核对记录。' }] });
+    }
+    const output = allowedDraft(context);
+    output.points[0].reply += phone;
+    return completion(output);
+  } });
+  const analysis = await flow.analyze(input(), owner);
+  const result = await flow.prepare(request(analysis, reviews(analysis, item => item.kind === 'record')), owner);
+  assert.equal(reviewed, 1);
+  assert.equal(result.generation.attempts, 2);
+  assert.equal(result.generation.teamReview.attempts, 1);
+  assert(!JSON.stringify(result).includes(phone));
+});
+
+test('定点修订拒绝越权字段、遗漏、重复与原样回传，并且不会送第二次审查', async () => {
+  for (const invalid of [
+    [{ field: 'points.1.reply', replacement: '额外修改' }],
+    [],
+    [{ field: 'points.0.reply', replacement: '改写' }, { field: 'points.0.reply', replacement: '改写两次' }],
+    [{ field: 'points.0.reply', replacement: '  学校保证安排专人。  ' }]
+  ]) {
+    const stages = [];
+    const flow = createAnalysisWorkflow({ async complete(messages) {
+      const context = JSON.parse(messages[1].content);
+      if (context.candidates) return completion({ items: [], questions: [], conflicts: [] });
+      if (context.task === 'review_approved_draft') {
+        stages.push('review');
+        return completion({ decision: 'revise', issues: [
+          { field: 'points.0.reply', rule: 'unauthorized_commitment', excerpt: '学校保证安排专人。' }
+        ] });
+      }
+      if (context.task === 'revise_approved_draft_fields') {
+        stages.push('patch');
+        return completion({ patches: invalid });
+      }
+      const output = allowedDraft(context);
+      output.points[0].reply = '学校保证安排专人。';
+      return completion(output);
+    } });
+    const analysis = await flow.analyze(input(), owner);
+    await assert.rejects(flow.prepare(request(analysis), owner), error => error.rule === 'DRAFT_TEAM_PATCH_INVALID');
+    assert.deepEqual(stages, ['review', 'patch']);
+  }
 });

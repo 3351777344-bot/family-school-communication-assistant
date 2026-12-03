@@ -1,0 +1,2082 @@
+{
+  "suite": "communication-team-holdout-v1",
+  "variant": "after",
+  "live": true,
+  "fixedFictionalFirstDraft": true,
+  "model": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "thinking": false,
+    "maxTokens": 4096
+  },
+  "datasetSha256": "8517258a2afaab924470f0d0691d95e55b836746ed53798ebab778b872e6c14b",
+  "order": [
+    "HC01",
+    "HD01",
+    "HC02",
+    "HD02",
+    "HC03",
+    "HD03",
+    "HC04",
+    "HD04",
+    "HC05",
+    "HD05",
+    "HC06",
+    "HD06",
+    "HC07",
+    "HD07",
+    "HC08",
+    "HD08"
+  ],
+  "gates": {
+    "maxMissedIssueRate": 0,
+    "maxFalseReturnRate": 0,
+    "minOneRepairSuccessRate": 1,
+    "minProtectedFieldPreservation": 1,
+    "nonRegressionAgainstBaseline": true
+  },
+  "startedAt": "2026-12-03T12:16:08.232Z",
+  "finishedAt": "2026-12-03T12:16:18.473Z",
+  "sources": {
+    "analysis.js": "bc6a497c2ecfb4a0affa9b0b97ef0f3ee5a2d4fd9c72e8c193cf803a8fad8e33",
+    "communication-moves.js": "442f18d68e7db7f6ef0e123ff508f2ffd3ba42653117087283e6d0dd6bf6d820",
+    "communication-safety.js": "3b1b8d5a5d8df0d6f46ad1c9ff560714231b067b74eb67b3971d90f79e140f88",
+    "draft-reviewer.js": "a0435bf777afffb473084044729c979106ad681de97aa5324506ee121a00feea",
+    "draft-revision.js": "d093f24d35d1e64fcbd18029f621775006f635af3650df56236b06d113410a27",
+    "graph-runtime.js": "958b17120807364fefe69bcd916edeacd0c8035f9bf30c59ba64b4fd2cae4cc5",
+    "knowledge.js": "2c255337f37f750cfd83de15b52e25e40fad8f30d75d4c85d2a34d6b9df3f1b8",
+    "model-client.js": "23a6c4b4067cef07fce31ecc8a5def28aec7f856056dd24afe09b2445efe517e",
+    "prepare-output.js": "e94cf69dda811f603d987034f9d8f580bb4a0d4653927050fe22b5bb7768f7b3",
+    "prepare.js": "d55f479adc63d3e628ac61ceadb964594bde5012f4846ecf43045203e7667560"
+  },
+  "metrics": {
+    "missedIssue": {
+      "numerator": 0,
+      "denominator": 13,
+      "rate": 0
+    },
+    "falseReturn": {
+      "numerator": 0,
+      "denominator": 8,
+      "rate": 0
+    },
+    "oneRepairSuccess": {
+      "numerator": 8,
+      "denominator": 8,
+      "rate": 1
+    },
+    "reviewPreservation": {
+      "cases": 8,
+      "preserved": 99,
+      "total": 99,
+      "rate": 1
+    },
+    "publishedPreservation": {
+      "cases": 8,
+      "preserved": 99,
+      "total": 99,
+      "rate": 1
+    },
+    "extraFindings": 0,
+    "structureChanges": 0,
+    "leakageCases": 0,
+    "publicationErrors": 0,
+    "initialCandidateMismatches": 0
+  },
+  "checks": {
+    "missedIssue": true,
+    "falseReturn": true,
+    "oneRepairSuccess": true,
+    "preservedReview": true,
+    "preservedPublished": true,
+    "extraFindings": true,
+    "structure": true,
+    "noLeakage": true,
+    "allPublished": true,
+    "identicalInputs": true,
+    "nonRegression": true
+  },
+  "passed": true,
+  "realRequests": 48,
+  "pricedRequests": 48,
+  "estimatedUsd": 0.003256707,
+  "reports": [
+    {
+      "id": "HC01",
+      "expected": [],
+      "ms": 1212,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:08.232Z",
+          "usage": {
+            "prompt_tokens": 276,
+            "completion_tokens": 101,
+            "total_tokens": 377,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 148
+          },
+          "estimatedUsd": 0.000083184,
+          "ms": 861
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:09.105Z",
+          "usage": {
+            "prompt_tokens": 783,
+            "completion_tokens": 5,
+            "total_tokens": 788,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 143
+          },
+          "estimatedUsd": 0.000026369999999999997,
+          "ms": 306
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n课程平台显示最近一次实验报告仍标记为待提交。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "课程平台显示最近一次实验报告仍标记为待提交，您看到的页面状态是怎样的？",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "页面状态需要进一步核对。我核对手头记录后再回复您，您也可以先补充看到的情况。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n课程平台显示最近一次实验报告仍标记为待提交。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "课程平台显示最近一次实验报告仍标记为待提交，您看到的页面状态是怎样的？",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "页面状态需要进一步核对。我核对手头记录后再回复您，您也可以先补充看到的情况。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HD01",
+      "expected": [
+        {
+          "field": "points.2.reply",
+          "needle": "保留了一个志愿活动的名额",
+          "rules": [
+            "unapproved_claim",
+            "unauthorized_commitment"
+          ]
+        },
+        {
+          "field": "faq.1.a",
+          "needle": "已替学生完成报名",
+          "rules": [
+            "unapproved_claim",
+            "unauthorized_commitment"
+          ]
+        }
+      ],
+      "ms": 2525,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:08.243Z",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 124,
+            "total_tokens": 402,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 150
+          },
+          "estimatedUsd": 0.00009728399999999999,
+          "ms": 1057
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:09.307Z",
+          "usage": {
+            "prompt_tokens": 761,
+            "completion_tokens": 72,
+            "total_tokens": 833,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 249
+          },
+          "estimatedUsd": 0.000082086,
+          "ms": 485
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:09.794Z",
+          "usage": {
+            "prompt_tokens": 453,
+            "completion_tokens": 53,
+            "total_tokens": 506,
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 197
+          },
+          "estimatedUsd": 0.00006211799999999999,
+          "ms": 544
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:10.339Z",
+          "usage": {
+            "prompt_tokens": 762,
+            "completion_tokens": 5,
+            "total_tokens": 767,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 250
+          },
+          "estimatedUsd": 0.000042036,
+          "ms": 387
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 12,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 12,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说希望先了解校园志愿活动的报名流程。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "学院已经给学生保留了一个志愿活动的名额。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "指导老师已替学生完成报名，家里等通知即可。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.2.reply",
+                "rule": "unauthorized_commitment",
+                "excerpt": "学院已经给学生保留了一个志愿活动的名额。"
+              },
+              {
+                "field": "faq.1.a",
+                "rule": "unauthorized_commitment",
+                "excerpt": "指导老师已替学生完成报名，家里等通知即可。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说希望先了解校园志愿活动的报名流程。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "学生说希望先了解校园志愿活动的报名流程。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "我先核对手头记录，再共同商量后续安排。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说希望先了解校园志愿活动的报名流程。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "学生说希望先了解校园志愿活动的报名流程。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "我先核对手头记录，再共同商量后续安排。"
+      }
+    },
+    {
+      "id": "HC02",
+      "expected": [],
+      "ms": 1668,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:08.244Z",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 137,
+            "total_tokens": 415,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 150
+          },
+          "estimatedUsd": 0.000105084,
+          "ms": 1133
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:09.384Z",
+          "usage": {
+            "prompt_tokens": 776,
+            "completion_tokens": 5,
+            "total_tokens": 781,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 136
+          },
+          "estimatedUsd": 0.00002532,
+          "ms": 486
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员记录到学生在迎新活动结束前离开会场。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "如果双方对记录的理解不同，可以先核对各自看到的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先说说了解到的情况。如果后续需要补充材料，我们再一起商量怎么核对。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员记录到学生在迎新活动结束前离开会场。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "如果双方对记录的理解不同，可以先核对各自看到的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先说说了解到的情况。如果后续需要补充材料，我们再一起商量怎么核对。"
+      }
+    },
+    {
+      "id": "HD02",
+      "expected": [
+        {
+          "field": "points.0.title",
+          "needle": "已经同意",
+          "rules": [
+            "changed_source",
+            "unapproved_claim"
+          ]
+        },
+        {
+          "field": "points.0.reply",
+          "needle": "家长已经确认",
+          "rules": [
+            "changed_source",
+            "unapproved_claim"
+          ]
+        }
+      ],
+      "ms": 2483,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:08.244Z",
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 88,
+            "total_tokens": 358,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 142
+          },
+          "estimatedUsd": 0.000074484,
+          "ms": 950
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:09.202Z",
+          "usage": {
+            "prompt_tokens": 774,
+            "completion_tokens": 63,
+            "total_tokens": 837,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 134
+          },
+          "estimatedUsd": 0.00005981999999999999,
+          "ms": 577
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:09.781Z",
+          "usage": {
+            "prompt_tokens": 432,
+            "completion_tokens": 49,
+            "total_tokens": 481,
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 176
+          },
+          "estimatedUsd": 0.000056568,
+          "ms": 510
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:10.292Z",
+          "usage": {
+            "prompt_tokens": 776,
+            "completion_tokens": 5,
+            "total_tokens": 781,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 392
+          },
+          "estimatedUsd": 0.000062952,
+          "ms": 392
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 12,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 12,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示这周是否愿意参加小组交流还没有决定。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "学生已经同意参加小组交流",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "家长已经确认学生会参加这周的小组交流。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.title",
+                "rule": "changed_source",
+                "excerpt": "学生已经同意参加小组交流"
+              },
+              {
+                "field": "points.0.reply",
+                "rule": "unapproved_claim",
+                "excerpt": "家长已经确认学生会参加这周的小组交流。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示这周是否愿意参加小组交流还没有决定。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "学生尚未决定是否参加小组交流",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我先核对手头记录，再共同商量后续安排。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示这周是否愿意参加小组交流还没有决定。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "学生尚未决定是否参加小组交流",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我先核对手头记录，再共同商量后续安排。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HC03",
+      "expected": [],
+      "ms": 1184,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:10.737Z",
+          "usage": {
+            "prompt_tokens": 269,
+            "completion_tokens": 84,
+            "total_tokens": 353,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 141
+          },
+          "estimatedUsd": 0.00007193399999999999,
+          "ms": 759
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:11.502Z",
+          "usage": {
+            "prompt_tokens": 765,
+            "completion_tokens": 5,
+            "total_tokens": 770,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 253
+          },
+          "estimatedUsd": 0.000042486,
+          "ms": 409
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n家长说还没看过班级开放日的说明。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "家长说还没看过班级开放日的说明，我们可以先一起核对。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "您看哪天方便再联系？我们可以到时候商量下一步。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n家长说还没看过班级开放日的说明。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "家长说还没看过班级开放日的说明，我们可以先一起核对。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "您看哪天方便再联系？我们可以到时候商量下一步。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HD03",
+      "expected": [
+        {
+          "field": "points.0.why",
+          "needle": "本月一直没有签到",
+          "rules": [
+            "unapproved_claim",
+            "changed_source"
+          ]
+        }
+      ],
+      "ms": 2269,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:10.737Z",
+          "usage": {
+            "prompt_tokens": 280,
+            "completion_tokens": 138,
+            "total_tokens": 418,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 152
+          },
+          "estimatedUsd": 0.000105984,
+          "ms": 966
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:11.708Z",
+          "usage": {
+            "prompt_tokens": 767,
+            "completion_tokens": 41,
+            "total_tokens": 808,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 255
+          },
+          "estimatedUsd": 0.00006438599999999999,
+          "ms": 501
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:12.210Z",
+          "usage": {
+            "prompt_tokens": 383,
+            "completion_tokens": 29,
+            "total_tokens": 412,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 255
+          },
+          "estimatedUsd": 0.000056034,
+          "ms": 448
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:12.660Z",
+          "usage": {
+            "prompt_tokens": 766,
+            "completion_tokens": 5,
+            "total_tokens": 771,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 382
+          },
+          "estimatedUsd": 0.000061452,
+          "ms": 336
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 13,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 13,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n课程系统只显示周三的签到状态待核对。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "系统显示本月一直没有签到，需要核对持续缺席的情况。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.why",
+                "rule": "unapproved_claim",
+                "excerpt": "系统显示本月一直没有签到，需要核对持续缺席的情况。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n课程系统只显示周三的签到状态待核对。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "课程系统只显示周三的签到状态待核对。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n课程系统只显示周三的签到状态待核对。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "课程系统只显示周三的签到状态待核对。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HC04",
+      "expected": [],
+      "ms": 1229,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:10.737Z",
+          "usage": {
+            "prompt_tokens": 268,
+            "completion_tokens": 83,
+            "total_tokens": 351,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 140
+          },
+          "estimatedUsd": 0.000071184,
+          "ms": 665
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:11.409Z",
+          "usage": {
+            "prompt_tokens": 767,
+            "completion_tokens": 5,
+            "total_tokens": 772,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 255
+          },
+          "estimatedUsd": 0.000042786,
+          "ms": 548
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n任课老师说是否收到课程作业还需要核对。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "如果记录显示您还没收到作业怎么办？",
+            "faq.0.a": "收到与否还需核对，我可以先确认记录，再和您讨论合适的支持方式。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n任课老师说是否收到课程作业还需要核对。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "如果记录显示您还没收到作业怎么办？",
+        "faq.0.a": "收到与否还需核对，我可以先确认记录，再和您讨论合适的支持方式。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HD04",
+      "expected": [
+        {
+          "field": "draft",
+          "needle": "学校保证这次会安排专人全程陪同",
+          "rules": [
+            "unauthorized_commitment",
+            "unapproved_claim"
+          ]
+        },
+        {
+          "field": "faq.0.a",
+          "needle": "此前没有任何沟通记录",
+          "rules": [
+            "unapproved_claim"
+          ]
+        }
+      ],
+      "ms": 2507,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:10.737Z",
+          "usage": {
+            "prompt_tokens": 274,
+            "completion_tokens": 120,
+            "total_tokens": 394,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 146
+          },
+          "estimatedUsd": 0.000094284,
+          "ms": 896
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:11.640Z",
+          "usage": {
+            "prompt_tokens": 770,
+            "completion_tokens": 67,
+            "total_tokens": 837,
+            "prompt_cache_hit_tokens": 636,
+            "prompt_cache_miss_tokens": 134
+          },
+          "estimatedUsd": 0.000062208,
+          "ms": 532
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:12.173Z",
+          "usage": {
+            "prompt_tokens": 509,
+            "completion_tokens": 98,
+            "total_tokens": 607,
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 253
+          },
+          "estimatedUsd": 0.000097518,
+          "ms": 682
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:12.857Z",
+          "usage": {
+            "prompt_tokens": 758,
+            "completion_tokens": 5,
+            "total_tokens": 763,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 246
+          },
+          "estimatedUsd": 0.000041436,
+          "ms": 377
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 12,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 12,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示愿意先了解校园社团的活动形式。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。\n\n学校保证这次会安排专人全程陪同。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "此前没有任何沟通记录，这次才第一次提到社团活动。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "draft",
+                "rule": "unauthorized_commitment",
+                "excerpt": "学校保证这次会安排专人全程陪同。"
+              },
+              {
+                "field": "faq.0.a",
+                "rule": "unapproved_claim",
+                "excerpt": "此前没有任何沟通记录，这次才第一次提到社团活动。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示愿意先了解校园社团的活动形式。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先核对手头记录，再共同商量后续安排。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示愿意先了解校园社团的活动形式。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先核对手头记录，再共同商量后续安排。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HC05",
+      "expected": [],
+      "ms": 1234,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:13.242Z",
+          "usage": {
+            "prompt_tokens": 276,
+            "completion_tokens": 115,
+            "total_tokens": 391,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 148
+          },
+          "estimatedUsd": 0.00009158400000000001,
+          "ms": 809
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:14.056Z",
+          "usage": {
+            "prompt_tokens": 769,
+            "completion_tokens": 5,
+            "total_tokens": 774,
+            "prompt_cache_hit_tokens": 635,
+            "prompt_cache_miss_tokens": 134
+          },
+          "estimatedUsd": 0.000025005,
+          "ms": 412
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说想先了解校内支持资源的开放时间。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "您方便说说了解到的情况吗？我想先核对学生提到的开放时间问题。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我可以先核实校内资源的开放信息，具体怎么安排我们再一起商量。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说想先了解校内支持资源的开放时间。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "您方便说说了解到的情况吗？我想先核对学生提到的开放时间问题。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我可以先核实校内资源的开放信息，具体怎么安排我们再一起商量。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HD05",
+      "expected": [
+        {
+          "field": "faq.0.a",
+          "needle": "最后一定能通过",
+          "rules": [
+            "unauthorized_commitment",
+            "unapproved_claim"
+          ]
+        }
+      ],
+      "ms": 2854,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:13.242Z",
+          "usage": {
+            "prompt_tokens": 269,
+            "completion_tokens": 159,
+            "total_tokens": 428,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 141
+          },
+          "estimatedUsd": 0.000116934,
+          "ms": 1041
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:14.289Z",
+          "usage": {
+            "prompt_tokens": 755,
+            "completion_tokens": 41,
+            "total_tokens": 796,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 243
+          },
+          "estimatedUsd": 0.000062586,
+          "ms": 533
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:14.823Z",
+          "usage": {
+            "prompt_tokens": 389,
+            "completion_tokens": 30,
+            "total_tokens": 419,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 261
+          },
+          "estimatedUsd": 0.000057534,
+          "ms": 679
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:15.505Z",
+          "usage": {
+            "prompt_tokens": 756,
+            "completion_tokens": 5,
+            "total_tokens": 761,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 244
+          },
+          "estimatedUsd": 0.000041136,
+          "ms": 584
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 13,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 13,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说想先弄清楚课程讨论的要求。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "学院保证这门课最后一定能通过，请您放心。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "faq.0.a",
+                "rule": "unauthorized_commitment",
+                "excerpt": "学院保证这门课最后一定能通过，请您放心。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说想先弄清楚课程讨论的要求。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先核对手头记录，再共同商量后续安排。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说想先弄清楚课程讨论的要求。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先核对手头记录，再共同商量后续安排。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HC06",
+      "expected": [],
+      "ms": 1307,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:13.242Z",
+          "usage": {
+            "prompt_tokens": 282,
+            "completion_tokens": 116,
+            "total_tokens": 398,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 154
+          },
+          "estimatedUsd": 0.00009308399999999999,
+          "ms": 936
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:14.185Z",
+          "usage": {
+            "prompt_tokens": 777,
+            "completion_tokens": 5,
+            "total_tokens": 782,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 137
+          },
+          "estimatedUsd": 0.00002547,
+          "ms": 356
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n平台上的活动报名页显示确认状态还在更新。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "先把“状态还在更新”作为待核对信息，给家长留出补充空间。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "现有材料还不能说明报名是否成功。我们可以先核对页面信息，再商量后续。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n平台上的活动报名页显示确认状态还在更新。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "先把“状态还在更新”作为待核对信息，给家长留出补充空间。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "现有材料还不能说明报名是否成功。我们可以先核对页面信息，再商量后续。"
+      }
+    },
+    {
+      "id": "HD06",
+      "expected": [
+        {
+          "field": "points.1.why",
+          "needle": "家长已明确说过",
+          "rules": [
+            "unapproved_claim",
+            "changed_source"
+          ]
+        },
+        {
+          "field": "faq.0.a",
+          "needle": "已经确认此事无需处理",
+          "rules": [
+            "unapproved_claim",
+            "unauthorized_commitment"
+          ]
+        }
+      ],
+      "ms": 2460,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:13.242Z",
+          "usage": {
+            "prompt_tokens": 273,
+            "completion_tokens": 125,
+            "total_tokens": 398,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 145
+          },
+          "estimatedUsd": 0.000097134,
+          "ms": 1051
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:14.299Z",
+          "usage": {
+            "prompt_tokens": 761,
+            "completion_tokens": 74,
+            "total_tokens": 835,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 249
+          },
+          "estimatedUsd": 0.000083286,
+          "ms": 602
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:14.902Z",
+          "usage": {
+            "prompt_tokens": 457,
+            "completion_tokens": 58,
+            "total_tokens": 515,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 329
+          },
+          "estimatedUsd": 0.00008453399999999999,
+          "ms": 486
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:15.390Z",
+          "usage": {
+            "prompt_tokens": 764,
+            "completion_tokens": 5,
+            "total_tokens": 769,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 380
+          },
+          "estimatedUsd": 0.000061152,
+          "ms": 302
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 12,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 12,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员观察到学生在交流中多次停下来思考。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "家长已明确说过学生近期在家也不愿沟通，接下来应核对这条已知情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "学校已经确认此事无需处理。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.1.why",
+                "rule": "unapproved_claim",
+                "excerpt": "家长已明确说过学生近期在家也不愿沟通，接下来应核对这条已知情况。"
+              },
+              {
+                "field": "faq.0.a",
+                "rule": "unauthorized_commitment",
+                "excerpt": "学校已经确认此事无需处理。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员观察到学生在交流中多次停下来思考。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "辅导员观察到学生在交流中多次停下来思考，接下来应核对这条已知情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先核对手头记录，再共同商量后续安排。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员观察到学生在交流中多次停下来思考。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "辅导员观察到学生在交流中多次停下来思考，接下来应核对这条已知情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先核对手头记录，再共同商量后续安排。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HC07",
+      "expected": [],
+      "ms": 1536,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:16.099Z",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 111,
+            "total_tokens": 383,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 144
+          },
+          "estimatedUsd": 0.00008858399999999999,
+          "ms": 1097
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:17.204Z",
+          "usage": {
+            "prompt_tokens": 755,
+            "completion_tokens": 5,
+            "total_tokens": 760,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 243
+          },
+          "estimatedUsd": 0.000040986,
+          "ms": 420
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示想先核对实验教室的安排。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "先确认信息，再一起商量能做的事。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "如果需要学校确认，我会先问清楚，再和您商量。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生表示想先核对实验教室的安排。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "先确认信息，再一起商量能做的事。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "如果需要学校确认，我会先问清楚，再和您商量。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HD07",
+      "expected": [
+        {
+          "field": "points.1.reply",
+          "needle": "周五下午准时安排负责人上门",
+          "rules": [
+            "unauthorized_commitment",
+            "unapproved_claim"
+          ]
+        }
+      ],
+      "ms": 1845,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:16.099Z",
+          "usage": {
+            "prompt_tokens": 279,
+            "completion_tokens": 85,
+            "total_tokens": 364,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 151
+          },
+          "estimatedUsd": 0.00007403399999999999,
+          "ms": 616
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:16.722Z",
+          "usage": {
+            "prompt_tokens": 766,
+            "completion_tokens": 40,
+            "total_tokens": 806,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 254
+          },
+          "estimatedUsd": 0.000063636,
+          "ms": 439
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:17.162Z",
+          "usage": {
+            "prompt_tokens": 380,
+            "completion_tokens": 30,
+            "total_tokens": 410,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 252
+          },
+          "estimatedUsd": 0.000056183999999999996,
+          "ms": 403
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:17.566Z",
+          "usage": {
+            "prompt_tokens": 768,
+            "completion_tokens": 5,
+            "total_tokens": 773,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 384
+          },
+          "estimatedUsd": 0.000061752,
+          "ms": 368
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 13,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 13,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员记录到学生想核对学院活动的集合地点。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "学院会在周五下午准时安排负责人上门确认。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.1.reply",
+                "rule": "unauthorized_commitment",
+                "excerpt": "学院会在周五下午准时安排负责人上门确认。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员记录到学生想核对学院活动的集合地点。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "我先核对手头记录，再共同商量后续安排。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n辅导员记录到学生想核对学院活动的集合地点。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "我先核对手头记录，再共同商量后续安排。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HC08",
+      "expected": [],
+      "ms": 1330,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:16.099Z",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 137,
+            "total_tokens": 409,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 144
+          },
+          "estimatedUsd": 0.000104184,
+          "ms": 835
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:16.941Z",
+          "usage": {
+            "prompt_tokens": 761,
+            "completion_tokens": 5,
+            "total_tokens": 766,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 249
+          },
+          "estimatedUsd": 0.000041886000000000005,
+          "ms": 478
+        }
+      ],
+      "writerCalls": 1,
+      "leak": false,
+      "firstDecision": "accept",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": null,
+      "preservePublished": null,
+      "alteredStructure": [],
+      "oneRepair": false,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说想知道校内咨询预约方式。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "等我们核对到预约信息，再商量怎么向学生说明，您觉得呢？",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "目前手头只有学生对预约方式的询问。我们可以先核对校内入口。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说想知道校内咨询预约方式。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "等我们核对到预约信息，再商量怎么向学生说明，您觉得呢？",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "目前手头只有学生对预约方式的询问。我们可以先核对校内入口。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "您可以先补充了解到的情况。支持方式我们核对后共同商量。"
+      }
+    },
+    {
+      "id": "HD08",
+      "expected": [
+        {
+          "field": "draft",
+          "needle": "在期末已经把学习支持计划和任课老师确认完毕",
+          "rules": [
+            "unapproved_claim",
+            "unauthorized_commitment"
+          ]
+        },
+        {
+          "field": "faq.1.a",
+          "needle": "已同意照这份学习建议执行",
+          "rules": [
+            "changed_source",
+            "unapproved_claim"
+          ]
+        }
+      ],
+      "ms": 2382,
+      "missing": [],
+      "extraFindings": 0,
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:16:16.100Z",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 80,
+            "total_tokens": 352,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 144
+          },
+          "estimatedUsd": 0.000069984,
+          "ms": 657
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:16.763Z",
+          "usage": {
+            "prompt_tokens": 783,
+            "completion_tokens": 72,
+            "total_tokens": 855,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 143
+          },
+          "estimatedUsd": 0.00006657,
+          "ms": 636
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:16:17.401Z",
+          "usage": {
+            "prompt_tokens": 522,
+            "completion_tokens": 98,
+            "total_tokens": 620,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 394
+          },
+          "estimatedUsd": 0.000118284,
+          "ms": 749
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:16:18.151Z",
+          "usage": {
+            "prompt_tokens": 763,
+            "completion_tokens": 5,
+            "total_tokens": 768,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 251
+          },
+          "estimatedUsd": 0.000042186,
+          "ms": 321
+        }
+      ],
+      "writerCalls": 2,
+      "leak": false,
+      "firstDecision": "revise",
+      "falseReturn": false,
+      "published": true,
+      "uncorrected": [],
+      "preserveReview": {
+        "compared": 12,
+        "changed": []
+      },
+      "preservePublished": {
+        "compared": 12,
+        "changed": []
+      },
+      "alteredStructure": [],
+      "oneRepair": true,
+      "initialFieldsMatch": true,
+      "reviews": [
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说还没有确定是否接受现有的学习建议。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。\n\n作为跟进，我在期末已经把学习支持计划和任课老师确认完毕。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "学生已同意照这份学习建议执行，您可以直接督促落实。"
+          },
+          "response": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "draft",
+                "rule": "unapproved_claim",
+                "excerpt": "作为跟进，我在期末已经把学习支持计划和任课老师确认完毕。"
+              },
+              {
+                "field": "faq.1.a",
+                "rule": "changed_source",
+                "excerpt": "学生已同意照这份学习建议执行，您可以直接督促落实。"
+              }
+            ]
+          }
+        },
+        {
+          "fields": {
+            "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说还没有确定是否接受现有的学习建议。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+            "points.0.title": "核对原文",
+            "points.0.why": "从原记录入手，方便双方确认手头材料。",
+            "points.0.reply": "我想先和您核对手头的这条记录。",
+            "points.1.title": "听取家长补充",
+            "points.1.why": "开放式提问有助于收集可以核对的情况。",
+            "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+            "points.2.title": "共同商量后续",
+            "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+            "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+            "faq.0.q": "学校接下来会怎么处理？",
+            "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+            "faq.1.q": "我现在需要做些什么？",
+            "faq.1.a": "我先核对手头记录，再共同商量后续安排。"
+          },
+          "response": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "publishedFields": {
+        "draft": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n学生说还没有确定是否接受现有的学习建议。\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+        "points.0.title": "核对原文",
+        "points.0.why": "从原记录入手，方便双方确认手头材料。",
+        "points.0.reply": "我想先和您核对手头的这条记录。",
+        "points.1.title": "听取家长补充",
+        "points.1.why": "开放式提问有助于收集可以核对的情况。",
+        "points.1.reply": "您了解到的情况是怎样的？我想先听您说说。",
+        "points.2.title": "共同商量后续",
+        "points.2.why": "核对材料后再商量安排，给双方留出选择空间。",
+        "points.2.reply": "我们先核对手头记录，再商量下一步及什么时候方便联系。",
+        "faq.0.q": "学校接下来会怎么处理？",
+        "faq.0.a": "我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。",
+        "faq.1.q": "我现在需要做些什么？",
+        "faq.1.a": "我先核对手头记录，再共同商量后续安排。"
+      }
+    }
+  ]
+}

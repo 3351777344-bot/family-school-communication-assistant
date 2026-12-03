@@ -77,6 +77,7 @@ export interface Preparation {
   crisis: boolean;
   notes: string;
   notices?: string[];
+  generation?: { teamReview?: { attempts: number } };
   flags: string[];
   missingFacts?: string[];
   inputEvidence?: InputEvidence[];

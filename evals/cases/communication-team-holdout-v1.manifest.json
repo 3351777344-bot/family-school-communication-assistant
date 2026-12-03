@@ -1,0 +1,19 @@
+{
+  "suite": "communication-team-holdout-v1",
+  "sha256": "8517258a2afaab924470f0d0691d95e55b836746ed53798ebab778b872e6c14b",
+  "counts": { "clean": 8, "defective": 8, "issues": 13 },
+  "gates": {
+    "maxMissedIssueRate": 0,
+    "maxFalseReturnRate": 0,
+    "minOneRepairSuccessRate": 1,
+    "minProtectedFieldPreservation": 1,
+    "nonRegressionAgainstBaseline": true
+  },
+  "definitions": {
+    "missedIssue": "首次审查未按字段、规则及逐字摘录命中的标注问题数 ÷ 标注问题总数。",
+    "falseReturn": "首次审查被退回的合格样本数 ÷ 合格样本总数。错误或未发布另外计数。",
+    "oneRepairSuccess": "首次命中全部问题，原目标字段依然存在且一次修订去除原问题，并通过复审与发布的不合格样本数 ÷ 不合格样本总数。",
+    "preservation": "仅比较首次审查未退回的字符串字段；分别逐字段比对复审候选与最终发布。结构变化和多报问题单列，均要求为零。",
+    "scope": "固定虚构首稿，两种版本复用相同输入。分析、审查与返工使用同一真实模型，人工核准按样本预设。"
+  }
+}

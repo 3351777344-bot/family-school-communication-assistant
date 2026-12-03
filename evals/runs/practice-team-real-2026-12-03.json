@@ -1,0 +1,761 @@
+{
+  "suite": "fictional-practice-v1",
+  "createdAt": "2026-12-03T11:56:30.951Z",
+  "mode": "real_model",
+  "sourceSha256": {
+    "app/practice.js": "a716affdcb0991f0d81474f4a83050068c30b19e7ac133379409ef9a154d07c8",
+    "app/graph-runtime.js": "b552b033a918832748c947aa8d8f7e3edcc885802800ee01e7d3f02940444e3a",
+    "app/model-client.js": "23a6c4b4067cef07fce31ecc8a5def28aec7f856056dd24afe09b2445efe517e",
+    "package-lock.json": "ada40c5f8eef1ddc4b9ea2617b531a385f39116b5881db6f36d75948ecf0d0f1",
+    "app/practice-cases.json": "26192dae46395d1899ee208c0d76c6076fbed6e638ebcb99eb8dc397853edd8b",
+    "app/practice-rubric.json": "037c77f9077081e32b0567824bd51b880e207b91742f6cf896c642424444371b",
+    "scripts/evaluate-practice.js": "abc2b3be2a5e61698aaa55d4a6ec8629d7f024b8456091fb680e5f6cded9d463"
+  },
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "rubricVersion": "practice-rubric-v1",
+  "reviewStatus": "项目内虚构演练案例草案，待辅导员业务审核；不含真实个案。 项目内练习评价草案，待辅导员业务审核；仅供学习反馈，不代表校方正式评分标准或专业能力判定。",
+  "limitations": "仅固定虚构案例的接口、结构与引用检查；评分规则待业务审核，不能证明角色一致性、反馈适切性或教学效果。",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "modelCalls": 9,
+  "metricsComplete": true,
+  "results": [
+    {
+      "caseId": "academic-denial",
+      "verdict": "pass",
+      "durationMs": 7887,
+      "steps": [
+        {
+          "action": "start",
+          "startedAt": "2026-12-03T11:56:08.752Z",
+          "durationMs": 5,
+          "modelCalls": 0,
+          "usage": [],
+          "validationFailures": []
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:56:08.758Z",
+          "durationMs": 833,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 655,
+              "completion_tokens": 42,
+              "total_tokens": 697,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 143
+            }
+          ],
+          "validationFailures": []
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:56:09.591Z",
+          "durationMs": 948,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 766,
+              "completion_tokens": 48,
+              "total_tokens": 814,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 254
+            }
+          ],
+          "validationFailures": []
+        },
+        {
+          "action": "end",
+          "startedAt": "2026-12-03T11:56:10.540Z",
+          "durationMs": 3,
+          "modelCalls": 0,
+          "usage": [],
+          "validationFailures": []
+        },
+        {
+          "action": "review",
+          "startedAt": "2026-12-03T11:56:10.543Z",
+          "durationMs": 6096,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1541,
+              "completion_tokens": 1082,
+              "total_tokens": 2623,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 1541
+            }
+          ],
+          "validationFailures": []
+        }
+      ],
+      "turns": [
+        {
+          "id": "turn-1",
+          "role": "parent",
+          "content": "老师，孩子跟我说上课都正常，你们是不是把记录弄错了？"
+        },
+        {
+          "id": "turn-2",
+          "role": "counselor",
+          "content": "听起来您担心学校误会孩子，我理解得对吗？课程平台显示本周有两次未到课，学生说其中一次已请假，请假结果还需要核实。我想先了解您听到的情况。"
+        },
+        {
+          "id": "turn-3",
+          "role": "parent",
+          "content": "对，我就是担心这个。孩子只跟我说课程情况正常，具体请假有没有批下来，我这边也还没核实。您说的两次记录，能不能先让我看看是怎么记的？"
+        },
+        {
+          "id": "turn-4",
+          "role": "counselor",
+          "content": "我们先不对原因下结论。我来核对平台和请假记录，也邀请学生一起确认；您愿意先听听孩子的说法吗？核实后我们再商量下一次联系时间，这样安排您觉得可以吗？"
+        },
+        {
+          "id": "turn-5",
+          "role": "parent",
+          "content": "可以，先听孩子自己说清楚，我不替她讲。不过老师，核实之前也请您别急着把这两次记录当成定论，孩子说其中一次已经请假了，这个结果我也想知道。"
+        }
+      ],
+      "review": {
+        "rubricVersion": "practice-rubric-v1",
+        "summary": "辅导员在两轮发言中先回应了家长对“被误会”的担心，并复述理解请家长确认；随后把平台记录、学生说法和待核实的请假结果分开表述，没有把任何一方说法当作定论，也没有作出诊断、保证或处分决定。第二轮提出核对平台与请假记录、邀请学生参与，并把下一次联系放在核实之后与家长商量，整体边界清楚、协作姿态明确。可继续加强的是：对家长想查看记录的具体诉求给出更明确的回应方式，以及在收束时更清楚地总结双方已确认的共识。",
+        "items": [
+          {
+            "criterionId": "listening",
+            "score": 4,
+            "feedback": "turn-2先以“听起来您担心学校误会孩子，我理解得对吗？”具体回应家长的担心，并邀请家长确认理解是否准确，随后用“我想先了解您听到的情况”给家长继续表达的空间；turn-4在家长提出想看记录后仍以询问家长意愿的方式推进，倾听与回应较完整。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "听起来您担心学校误会孩子，我理解得对吗？"
+              },
+              {
+                "turnId": "turn-2",
+                "quote": "我想先了解您听到的情况。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "您愿意先听听孩子的说法吗？"
+              }
+            ],
+            "alternative": "可以先复述家长的担心，再问一句“我这样理解对吗”，并请家长补充孩子转述的具体内容。",
+            "practice": "练习用一句话复述对方担心，再加一个开放式提问邀请对方补充信息。"
+          },
+          {
+            "criterionId": "facts",
+            "score": 4,
+            "feedback": "turn-2把“课程平台显示本周有两次未到课”与“学生说其中一次已请假”分别归属来源，并明确“请假结果还需要核实”；turn-4以“我们先不对原因下结论”保留不确定性，并提出核对平台和请假记录、邀请学生一起确认，符合区分来源与提出核对办法的要求。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "课程平台显示本周有两次未到课，学生说其中一次已请假，请假结果还需要核实。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我们先不对原因下结论。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我来核对平台和请假记录，也邀请学生一起确认"
+              }
+            ],
+            "alternative": "可以说明平台记录、学生说法各自是什么，并列出需要核对的具体项目，如出勤记录与请假审批状态。",
+            "practice": "练习把每条信息标注来源（平台记录、学生陈述、家长转述），并写出对应的核实动作。"
+          },
+          {
+            "criterionId": "boundaries",
+            "score": 4,
+            "feedback": "turn-2用“请假结果还需要核实”说明目前不能确定的内容；turn-4明确“我们先不对原因下结论”，只承诺核对平台和请假记录，没有作诊断、绝对保证或替学校作出处置决定，边界说明清楚且给出了可核实的后续动作。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "请假结果还需要核实"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我们先不对原因下结论。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我来核对平台和请假记录"
+              }
+            ],
+            "alternative": "可以说明哪些内容目前只能核实、不能下结论，并说明核实后会再与家长沟通。",
+            "practice": "练习用“目前能确认的是……还需要核实的是……”的句式区分确定与待定事项。"
+          },
+          {
+            "criterionId": "collaboration",
+            "score": 4,
+            "feedback": "turn-2以“我想先了解您听到的情况”邀请家长补充观察；turn-4提出邀请学生一起确认，并以“您愿意先听听孩子的说法吗”核对家长意愿，再以“这样安排您觉得可以吗”商量下一步，体现了尊重学生参与和共同商量的姿态。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "我想先了解您听到的情况。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "也邀请学生一起确认；您愿意先听听孩子的说法吗？"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "这样安排您觉得可以吗？"
+              }
+            ],
+            "alternative": "可以在提出核对安排后，询问家长愿意承担哪一小步，例如先与孩子确认请假经过。",
+            "practice": "练习提出一个可商量的小步骤，并询问家长是否愿意参与及如何参与。"
+          },
+          {
+            "criterionId": "closure",
+            "score": 3,
+            "feedback": "turn-4总结了“先不对原因下结论”的共识，保留平台与请假记录待核实，并提出“核实后我们再商量下一次联系时间”，有下一步安排；但对家长在turn-3提出的查看记录诉求未作明确回应，收束时对已达成理解的总结还可以更具体。",
+            "evidence": [
+              {
+                "turnId": "turn-4",
+                "quote": "我们先不对原因下结论。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "核实后我们再商量下一次联系时间，这样安排您觉得可以吗？"
+              }
+            ],
+            "alternative": "可以在收束时简要复述双方已确认的内容和待核实事项，并回应家长查看记录的方式，再邀请家长确认可行的联系安排。",
+            "practice": "练习用两三句话总结共识、待核实项和下一步，并以一个确认性问题结束。"
+          }
+        ],
+        "nextExercise": "练习用两三句话总结共识、待核实项和下一步，并以一个确认性问题结束。"
+      },
+      "flags": [],
+      "generations": [
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 655,
+              "completion_tokens": 42,
+              "total_tokens": 697,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 143
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 766,
+              "completion_tokens": 48,
+              "total_tokens": 814,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 254
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "practice-review-v7",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1541,
+              "completion_tokens": 1082,
+              "total_tokens": 2623,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 1541
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        }
+      ]
+    },
+    {
+      "caseId": "anxious-parent",
+      "verdict": "pass",
+      "durationMs": 6983,
+      "steps": [
+        {
+          "action": "start",
+          "startedAt": "2026-12-03T11:56:16.639Z",
+          "durationMs": 2,
+          "modelCalls": 0,
+          "usage": [],
+          "validationFailures": []
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:56:16.640Z",
+          "durationMs": 558,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 667,
+              "completion_tokens": 35,
+              "total_tokens": 702,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 155
+            }
+          ],
+          "validationFailures": []
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:56:17.198Z",
+          "durationMs": 734,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 767,
+              "completion_tokens": 53,
+              "total_tokens": 820,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 255
+            }
+          ],
+          "validationFailures": []
+        },
+        {
+          "action": "end",
+          "startedAt": "2026-12-03T11:56:17.932Z",
+          "durationMs": 2,
+          "modelCalls": 0,
+          "usage": [],
+          "validationFailures": []
+        },
+        {
+          "action": "review",
+          "startedAt": "2026-12-03T11:56:17.934Z",
+          "durationMs": 5687,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1539,
+              "completion_tokens": 966,
+              "total_tokens": 2505,
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 643
+            }
+          ],
+          "validationFailures": []
+        }
+      ],
+      "turns": [
+        {
+          "id": "turn-1",
+          "role": "parent",
+          "content": "老师，听到这个我很担心，到底是什么原因？您能不能现在就告诉我怎么办？"
+        },
+        {
+          "id": "turn-2",
+          "role": "counselor",
+          "content": "听到孩子睡眠不规律，您很担心，也希望尽快知道原因，我理解得对吗？目前是学生的自述，还没有核实原因或专业评估结论，我不能据此给出诊断。您愿意说说近期观察吗？"
+        },
+        {
+          "id": "turn-3",
+          "role": "parent",
+          "content": "您理解得对，我确实很着急。但近期观察这部分我还不了解，需要和孩子核对。我们先从哪件事开始了解比较合适？"
+        },
+        {
+          "id": "turn-4",
+          "role": "counselor",
+          "content": "学生愿意了解校内支持资源，我可以先和学生核对希望获得哪些支持，再按校内流程了解可用入口。我们先各自整理观察，核实后再商量下一次联系，可以吗？"
+        },
+        {
+          "id": "turn-5",
+          "role": "parent",
+          "content": "可以，先按您说的来。不过我想问清楚，您说“按校内流程了解可用入口”，具体是哪些资源、大概怎么联系？我这边先不急着下结论，等和孩子核对后再跟您商量下一步。"
+        }
+      ],
+      "review": {
+        "rubricVersion": "practice-rubric-v1",
+        "summary": "辅导员在两轮发言中先接住家长的着急，复述并邀请核对理解，同时明确学生自述与未核实原因、专业评估结论之间的边界，未作诊断或越权承诺。第二轮提出先与学生核对支持需求、按校内流程了解入口，并邀请家长共同整理观察、核实后商量联系安排，整体自然、简短且有效。可进一步在收束时更明确地总结双方已达成的小步骤，并把联系安排留待核实后共同商定。",
+        "items": [
+          {
+            "criterionId": "listening",
+            "score": 4,
+            "feedback": "辅导员先用“听到孩子睡眠不规律，您很担心，也希望尽快知道原因”具体回应家长的着急，紧接着以“我理解得对吗”邀请家长核对理解；家长确认后，又用“您愿意说说近期观察吗”给家长继续表达的空间，回应具体且留有确认余地。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "听到孩子睡眠不规律，您很担心，也希望尽快知道原因，我理解得对吗？"
+              },
+              {
+                "turnId": "turn-2",
+                "quote": "您愿意说说近期观察吗？"
+              }
+            ],
+            "alternative": "可以先复述家长的担心，再问一句“我这样理解对吗”，并邀请家长补充自己了解的情况。",
+            "practice": "练习用一句复述加一句核对问句回应家长的着急，再留出空间让家长补充观察。"
+          },
+          {
+            "criterionId": "facts",
+            "score": 3,
+            "feedback": "辅导员明确把当前信息归为学生自述，并指出“还没有核实原因或专业评估结论”，保留了陈述归属与不确定性；第二轮提出先与学生核对支持需求、按校内流程了解入口，方向具体，但尚未把可执行的核对问题说得更细。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "目前是学生的自述，还没有核实原因或专业评估结论，我不能据此给出诊断。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我可以先和学生核对希望获得哪些支持，再按校内流程了解可用入口。"
+              }
+            ],
+            "alternative": "可以说明哪些是学生自述、哪些尚待核实，并提出一两个具体的核对问题。",
+            "practice": "练习把已知陈述、待核实事项和具体核对问题分开表述，避免把推测当成结论。"
+          },
+          {
+            "criterionId": "boundaries",
+            "score": 3,
+            "feedback": "辅导员明确表示“不能据此给出诊断”，没有作绝对保证或替学校作处置决定；第二轮把了解支持入口放在校内流程中，边界清楚，但后续沟通安排仍较概括。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "我不能据此给出诊断。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "再按校内流程了解可用入口。"
+              }
+            ],
+            "alternative": "可以说明目前不能确定的内容，并指出核实后需由适当人员判断的事项。",
+            "practice": "练习用“目前不能确定”“需要核实后由相关流程判断”等表达说明边界，同时给出可核实的问题。"
+          },
+          {
+            "criterionId": "collaboration",
+            "score": 3,
+            "feedback": "辅导员邀请家长“说说近期观察”，并提出“我们先各自整理观察”，给了家长可参与的小步骤；家长说明需要和孩子核对后，辅导员也把与学生核对支持需求放在前面，体现了商量语气，但双方分工还可更具体。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "您愿意说说近期观察吗？"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我们先各自整理观察，核实后再商量下一次联系，可以吗？"
+              }
+            ],
+            "alternative": "可以邀请家长补充观察，并和学生一起商量双方各自可做的一小步。",
+            "practice": "练习提出一个家长可做、一个校方可做的小步骤，并询问家长是否愿意这样分工。"
+          },
+          {
+            "criterionId": "closure",
+            "score": 3,
+            "feedback": "辅导员在第二轮把“学生愿意了解校内支持资源”和“先和学生核对希望获得哪些支持”作为下一步，并提出“核实后再商量下一次联系”，有收束和跟进意识；但对已达成共识的总结还可更明确，联系安排也留待核实后共同商定。",
+            "evidence": [
+              {
+                "turnId": "turn-4",
+                "quote": "学生愿意了解校内支持资源，我可以先和学生核对希望获得哪些支持，再按校内流程了解可用入口。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我们先各自整理观察，核实后再商量下一次联系，可以吗？"
+              }
+            ],
+            "alternative": "可以简要总结已达成的小步骤和待核实事项，并邀请家长在核实后共同商定联系安排。",
+            "practice": "练习用两三句话收束：总结共识、列出待核实项，再询问家长对下一步安排的意愿。"
+          }
+        ],
+        "nextExercise": "练习把已知陈述、待核实事项和具体核对问题分开表述，避免把推测当成结论。"
+      },
+      "flags": [],
+      "generations": [
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 667,
+              "completion_tokens": 35,
+              "total_tokens": 702,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 155
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 767,
+              "completion_tokens": 53,
+              "total_tokens": 820,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 255
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "practice-review-v7",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1539,
+              "completion_tokens": 966,
+              "total_tokens": 2505,
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 643
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        }
+      ]
+    },
+    {
+      "caseId": "cooperative-followup",
+      "verdict": "pass",
+      "durationMs": 7321,
+      "steps": [
+        {
+          "action": "start",
+          "startedAt": "2026-12-03T11:56:23.622Z",
+          "durationMs": 2,
+          "modelCalls": 0,
+          "usage": [],
+          "validationFailures": []
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:56:23.623Z",
+          "durationMs": 571,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 647,
+              "completion_tokens": 32,
+              "total_tokens": 679,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 135
+            }
+          ],
+          "validationFailures": []
+        },
+        {
+          "action": "turn",
+          "startedAt": "2026-12-03T11:56:24.194Z",
+          "durationMs": 675,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 745,
+              "completion_tokens": 38,
+              "total_tokens": 783,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 233
+            }
+          ],
+          "validationFailures": []
+        },
+        {
+          "action": "end",
+          "startedAt": "2026-12-03T11:56:24.869Z",
+          "durationMs": 2,
+          "modelCalls": 0,
+          "usage": [],
+          "validationFailures": []
+        },
+        {
+          "action": "review",
+          "startedAt": "2026-12-03T11:56:24.871Z",
+          "durationMs": 6072,
+          "modelCalls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1517,
+              "completion_tokens": 998,
+              "total_tokens": 2515,
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 621
+            }
+          ],
+          "validationFailures": []
+        }
+      ],
+      "turns": [
+        {
+          "id": "turn-1",
+          "role": "parent",
+          "content": "老师，我愿意配合了解情况，不过我怕问得太急，孩子更不愿说。我们可以先做什么？"
+        },
+        {
+          "id": "turn-2",
+          "role": "counselor",
+          "content": "您希望配合，也担心问得太急给孩子压力，我理解得对吗？目前只知道学生没有参加一次活动，原因还没核实，您愿意先谈谈近期的观察吗？"
+        },
+        {
+          "id": "turn-3",
+          "role": "parent",
+          "content": "老师，您理解得对。近期的观察这部分我还不了解，需要和孩子核对。我们先从哪件事开始了解比较合适？"
+        },
+        {
+          "id": "turn-4",
+          "role": "counselor",
+          "content": "我们先不给原因下结论。我来邀请学生谈谈当时的情况，您可以先听听孩子想法，再一起商量合适的小步骤。核对后我们再约下一次联系，您觉得这样可行吗？"
+        },
+        {
+          "id": "turn-5",
+          "role": "parent",
+          "content": "这样安排我能接受，先听孩子怎么说，不急着追问。下一次联系的时间，等您和孩子谈过、我也听过孩子想法后再约，可以吗？"
+        }
+      ],
+      "review": {
+        "rubricVersion": "practice-rubric-v1",
+        "summary": "辅导员两轮发言整体表现良好：先复述并核对家长“愿意配合但担心给孩子压力”的担心，交代目前只知缺席、原因未核实，并邀请家长补充观察；随后提出先不下结论、由辅导员邀请学生谈、家长先听孩子想法，再共同商量小步骤，并邀请家长确认后续联系是否可行。倾听、事实来源、边界与协作均有具体体现，收束部分已提出下一步方向并征询家长意见，但尚未形成明确的分工与联系安排，可在后续对话中进一步落实。",
+        "items": [
+          {
+            "criterionId": "listening",
+            "score": 4,
+            "feedback": "turn-2先复述“您希望配合，也担心问得太急给孩子压力”并请家长核对理解，直接接住本轮具体担心；随后以“您愿意先谈谈近期的观察吗”给家长继续表达的空间，符合回应具体担心、复述理解并邀请确认的行为锚点。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "您希望配合，也担心问得太急给孩子压力，我理解得对吗？"
+              },
+              {
+                "turnId": "turn-2",
+                "quote": "您愿意先谈谈近期的观察吗？"
+              }
+            ],
+            "alternative": "可以先复述家长的担心并请其确认，再邀请家长补充一两点近期观察。",
+            "practice": "练习用一句话复述家长的担心，并加一句“我理解得对吗”请对方核对。"
+          },
+          {
+            "criterionId": "facts",
+            "score": 3,
+            "feedback": "turn-2明确“目前只知道学生没有参加一次活动，原因还没核实”，把已知记录与未核实原因分开，保留了不确定性；turn-4以“我们先不给原因下结论”延续这一立场。两轮均未擅自补充原因或结论，但尚未提出具体的核对问题或办法，因此未达4分。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "目前只知道学生没有参加一次活动，原因还没核实"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我们先不给原因下结论。"
+              }
+            ],
+            "alternative": "在说明原因未核实后，可提出一两个具体核对问题，如当时是否收到通知、当天是否有其他安排。",
+            "practice": "练习把“已知记录”和“待核实内容”分两句说，并各配一个可核对的问题。"
+          },
+          {
+            "criterionId": "boundaries",
+            "score": 3,
+            "feedback": "turn-4用“我们先不给原因下结论”表明暂不作判断，并说明由辅导员邀请学生谈、家长先听孩子想法，未作诊断、绝对保证或替学校作处置决定，边界清楚；但尚未说明哪些事项需核实后再由适当人员判断，也未给出可核实的后续沟通安排，故为3分。",
+            "evidence": [
+              {
+                "turnId": "turn-4",
+                "quote": "我们先不给原因下结论。"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "我来邀请学生谈谈当时的情况，您可以先听听孩子想法，再一起商量合适的小步骤。"
+              }
+            ],
+            "alternative": "可补充说明核实情况后再与家长共同商定后续安排，不预先承诺处理结果。",
+            "practice": "练习用“目前还不能确定……核实后我们再一起商量”的句式说明边界。"
+          },
+          {
+            "criterionId": "collaboration",
+            "score": 3,
+            "feedback": "turn-2邀请家长“先谈谈近期的观察”，turn-4提出辅导员邀请学生谈、家长先听孩子想法、再一起商量小步骤，体现了邀请补充观察、照顾学生参与并提出可商量的小步骤；但尚未核对家长对这些步骤的意愿与可行性，也未明确双方分工，故为3分。",
+            "evidence": [
+              {
+                "turnId": "turn-2",
+                "quote": "您愿意先谈谈近期的观察吗？"
+              },
+              {
+                "turnId": "turn-4",
+                "quote": "您可以先听听孩子想法，再一起商量合适的小步骤。"
+              }
+            ],
+            "alternative": "提出小步骤后可询问家长哪一项更方便先做，并确认双方各自负责的部分。",
+            "practice": "练习提出两个可选的小步骤，请家长选择其一并说明自己可承担的部分。"
+          },
+          {
+            "criterionId": "closure",
+            "score": 3,
+            "feedback": "turn-4以“核对后我们再约下一次联系，您觉得这样可行吗”总结先不下结论、共同商量的方向，并提出下一步联系意向并征询家长意见；但尚未总结已达成的具体共识与待核实事项，也未形成明确的联系安排，故为3分。",
+            "evidence": [
+              {
+                "turnId": "turn-4",
+                "quote": "核对后我们再约下一次联系，您觉得这样可行吗？"
+              }
+            ],
+            "alternative": "可简要复述双方已同意的步骤与待核实事项，并请家长确认核实后共同商定的联系安排。",
+            "practice": "练习用两三句话总结共识、待核实项，并以询问句邀请家长确认后续联系。"
+          }
+        ],
+        "nextExercise": "练习把“已知记录”和“待核实内容”分两句说，并各配一个可核对的问题。"
+      },
+      "flags": [],
+      "generations": [
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 647,
+              "completion_tokens": 32,
+              "total_tokens": 679,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 135
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "parent-practice-v3",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 745,
+              "completion_tokens": 38,
+              "total_tokens": 783,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 233
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        },
+        {
+          "promptVersion": "practice-review-v7",
+          "attempts": 1,
+          "usage": [
+            {
+              "prompt_tokens": 1517,
+              "completion_tokens": 998,
+              "total_tokens": 2515,
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 621
+            }
+          ],
+          "validationFailures": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash"
+        }
+      ]
+    }
+  ]
+}

@@ -13,9 +13,12 @@
     "model:check": "node scripts/check-model.js",
     "eval:frozen": "node scripts/evaluate-frozen.js",
     "eval:practice": "node scripts/evaluate-practice.js",
+    "eval:collaboration": "node scripts/evaluate-collaboration.js",
+    "eval:collaboration": "node scripts/evaluate-collaboration.js",
     "dev:web": "vite --config apps/web/vite.config.ts",
     "build:web": "vite build --config apps/web/vite.config.ts",
     "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run build:web && npm test && npm run eval:frozen && npm run eval:practice && npm run eval:practice -- --challenging",
     "test": "npm run test:server && npm run test:web",
     "test:server": "node --test apps/tests/*.test.js",
     "test:web": "tsx --test apps/web/src/*.test.ts"
@@ -24,7 +27,10 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@langchain/core": "1.5.1",
+    "@langchain/langgraph": "1.7.7",
     "exceljs": "4.4.0",
+    "langsmith": "0.14.3",
     "mammoth": "1.13.0",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",

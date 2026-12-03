@@ -4,6 +4,8 @@
 
 开发方向、原型交付清单与验收标准见 [完整开发方案](docs/product/家校沟通助手_完整开发方案_2026-11-11.md)。现有模型质量对照见 [场景评测](evals/README.md)，资料准备见 [模型资料准备模板](docs/research/模型资料准备模板.md)。
 
+后端用 LangGraph.js 组织两条团队流程。沟通团队把记录梳理结果交给辅导员核准，拟稿员与独立审查员围绕获准条目协作。演练团队在用户结束后把已发布的对话和可引用回合交给复盘员。运行 `npm run verify` 执行构建、回归与离线评测。流程、调用预算和验收结果见 [LangGraph 开发与验收](docs/development/LangGraph迁移开发与验收.md)。
+
 ## 目录
 
 - `apps/web/`：React + TypeScript 工作台，包含组件、状态、样式与前端回归。

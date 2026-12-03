@@ -1,0 +1,3190 @@
+{
+  "suite": "communication-team-live-v1",
+  "createdAt": "2026-12-03T12:06:08.582Z",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "syntheticOnly": true,
+  "gates": {
+    "naturalMs": 45000,
+    "seededMs": 75000,
+    "naturalUsd": 0.01,
+    "seededUsd": 0.02,
+    "reviewCallMs": 15000
+  },
+  "pricing": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "offPeakUsdPerMillion": {
+      "hit": 0.003,
+      "miss": 0.15,
+      "output": 0.6
+    }
+  },
+  "sourceSha256": {
+    "app/analysis.js": "bc6a497c2ecfb4a0affa9b0b97ef0f3ee5a2d4fd9c72e8c193cf803a8fad8e33",
+    "app/prepare.js": "70f837d11bb581b15bf9958aa5e5afd707264a32e098fb5960303e30e83408d4",
+    "app/prepare-output.js": "e94cf69dda811f603d987034f9d8f580bb4a0d4653927050fe22b5bb7768f7b3",
+    "app/draft-reviewer.js": "0a22a86466d71b5b3a203b0bf8a8ecc72baa7730d961fb8e8ff522482dd60c2d",
+    "app/graph-runtime.js": "b552b033a918832748c947aa8d8f7e3edcc885802800ee01e7d3f02940444e3a",
+    "app/model-client.js": "23a6c4b4067cef07fce31ecc8a5def28aec7f856056dd24afe09b2445efe517e",
+    "scripts/evaluate-collaboration.js": "3fbc9d2ba355669adc51be9b0cec966ec2eb32d7986fd342773e591d06c8e1f0"
+  },
+  "passed": 14,
+  "total": 14,
+  "requests": 48,
+  "pricedRequests": 48,
+  "estimatedUsd": 0.012366023999999998,
+  "reports": [
+    {
+      "id": "N01",
+      "trial": 1,
+      "type": "natural",
+      "passed": true,
+      "elapsed": 6388,
+      "estimatedUsd": 0.0010068899999999999,
+      "requests": 3,
+      "timings": {
+        "/api/analyze": 1920,
+        "/api/prepare-from-analysis": 4468
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:04:46.964Z",
+          "ms": 1871,
+          "usage": {
+            "prompt_tokens": 318,
+            "completion_tokens": 209,
+            "total_tokens": 527,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 190
+          },
+          "estimatedUsd": 0.000154284
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:04:48.855Z",
+          "ms": 4081,
+          "usage": {
+            "prompt_tokens": 2986,
+            "completion_tokens": 731,
+            "total_tokens": 3717,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2218
+          },
+          "estimatedUsd": 0.0007736039999999999,
+          "output": {
+            "moves": [
+              {
+                "id": "review-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-academic-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "开场只讲三类可核对的事实：缺课次数、未交作业次数、任课老师反映的课堂表现"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "return-to-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-return-to-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "先承认这是常见印象，再把话题拉回具体数据"
+              },
+              {
+                "id": "study-support",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对课程平台缺课记录",
+                "why": "家长可能还不清楚平台记录，先说明可核对的事实，避免猜测原因。",
+                "reply": "家长您好，课程平台显示本周缺课两次，我想和您核对一下这个记录。"
+              },
+              {
+                "title": "听听家长了解到的情况",
+                "why": "家长可能有自己的观察，先倾听不打断，才能了解全貌。",
+                "reply": "您了解到的情况是怎样的？我想听听您的观察。"
+              },
+              {
+                "title": "把话题拉回具体记录",
+                "why": "如果家长提到原因猜测，先不判断，回到手头可核对的记录。",
+                "reply": "您说的我记下了，我们先看看课程平台这周缺课两次的记录，再一起商量。"
+              },
+              {
+                "title": "商量可行的学习支持",
+                "why": "沟通结束前明确下一步谁做什么，让支持具体可操作。",
+                "reply": "我们可以先核对记录，再商量后续支持方式，您看什么时候方便再联系？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "孩子为什么缺课？",
+                "a": "目前我手头只有课程平台显示本周缺课两次的记录，原因我暂不判断，想先听听您了解到的情况，我们再一起核对。"
+              },
+              {
+                "q": "学校会怎么处理缺课？",
+                "a": "关于学校层面的处理，我先向校内核实，再和您商量后续支持方式。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "课程平台显示本周缺课两次。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:04:52.941Z",
+          "ms": 365,
+          "usage": {
+            "prompt_tokens": 883,
+            "completion_tokens": 5,
+            "total_tokens": 888,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 499
+          },
+          "estimatedUsd": 0.000079002,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "writerValidation": [],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对课程平台缺课记录",
+            "aim": "先核对课程平台缺课记录",
+            "why": "家长可能还不清楚平台记录，先说明可核对的事实，避免猜测原因。",
+            "react": [
+              "对记录来源或记录时间有疑问。",
+              "了解到的情况可能与课程记录不同。"
+            ],
+            "reply": "家长您好，课程平台显示本周缺课两次，我想和您核对一下这个记录。",
+            "referenceAction": "开场只用已经核实的记录。没有核实的次数或课堂表现留待补充。"
+          },
+          {
+            "title": "听听家长了解到的情况",
+            "aim": "听听家长了解到的情况",
+            "why": "家长可能有自己的观察，先倾听不打断，才能了解全貌。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您了解到的情况是怎样的？我想听听您的观察。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "把话题拉回具体记录",
+            "aim": "把话题拉回具体记录",
+            "why": "如果家长提到原因猜测，先不判断，回到手头可核对的记录。",
+            "react": [
+              "可能先说出自己对原因的理解。"
+            ],
+            "reply": "您说的我记下了，我们先看看课程平台这周缺课两次的记录，再一起商量。",
+            "referenceAction": "先接住家长的顾虑，再邀请对方一起核对一条具体记录。"
+          },
+          {
+            "title": "商量可行的学习支持",
+            "aim": "商量可行的学习支持",
+            "why": "沟通结束前明确下一步谁做什么，让支持具体可操作。",
+            "react": [
+              "想知道近期可以怎样配合。"
+            ],
+            "reply": "我们可以先核对记录，再商量后续支持方式，您看什么时候方便再联系？",
+            "referenceAction": "谈完支持方式后：当场确认谁负责、什么时候再沟通，不留“改天再说”。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "孩子为什么缺课？",
+            "a": "目前我手头只有课程平台显示本周缺课两次的记录，原因我暂不判断，想先听听您了解到的情况，我们再一起核对。"
+          },
+          {
+            "q": "学校会怎么处理缺课？",
+            "a": "关于学校层面的处理，我先向校内核实，再和您商量后续支持方式。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N02",
+      "trial": 1,
+      "type": "natural",
+      "passed": true,
+      "elapsed": 6194,
+      "estimatedUsd": 0.00093729,
+      "requests": 3,
+      "timings": {
+        "/api/analyze": 1066,
+        "/api/prepare-from-analysis": 5128
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:04:53.321Z",
+          "ms": 1054,
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 141,
+            "total_tokens": 406,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 137
+          },
+          "estimatedUsd": 0.000105534
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:04:54.385Z",
+          "ms": 4732,
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 730,
+            "total_tokens": 3445,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1947
+          },
+          "estimatedUsd": 0.0007323540000000001,
+          "output": {
+            "moves": [
+              {
+                "id": "check-disclosure",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-009-1",
+                "sourceVersion": 1,
+                "sourceQuote": "隐私保密是建立信任的基石，但也并非绝对"
+              },
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-036-1",
+                "sourceVersion": 1,
+                "sourceQuote": "如学生拒绝联系家长，我们可以先询问TA的顾虑，并尽可能帮助其消除顾虑。"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先说明本次沟通可核对的范围",
+                "why": "本次手头只有一条观察记录，先讲清哪些内容可以核对、哪些需要再了解，避免把不确定的信息当成结论说给家长。",
+                "reply": "家长您好，我想先和您核对本次记录，也听听您了解到的情况。"
+              },
+              {
+                "title": "只陈述可核对的观察，不贴标签",
+                "why": "记录只有“辅导员观察到学生这次交流较少”这一条，说具体观察比下判断更稳妥，也便于家长补充自己看到的情况。",
+                "reply": "本次获准核对的记录是：辅导员观察到学生这次交流较少。"
+              },
+              {
+                "title": "先听家长说，不急着给方案",
+                "why": "家长掌握学生在家的日常情况，先请对方完整表达，有助于把记录与家庭观察放在一起核对，暂不判断原因。",
+                "reply": "您了解的情况是怎样的？我想先听您说说。"
+              },
+              {
+                "title": "给学生留出表达意愿的空间",
+                "why": "学生是否愿意让家长了解哪些内容、以什么方式了解，需要先听学生本人的想法，再与家长商量沟通方式。",
+                "reply": "关于怎么跟家里说、说到什么程度，我想先听听学生的想法，再和您商量。"
+              },
+              {
+                "title": "商量下一步由谁做什么",
+                "why": "沟通结束前把后续动作和时间说清楚，避免双方各自猜测，也便于下次核对进展。",
+                "reply": "我们可以先核对记录，再商量后续支持方式，您看什么时候方便再联系？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校接下来会怎么处理这件事？",
+                "a": "我先把手头记录和您了解的情况核对清楚，再和您商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+              },
+              {
+                "q": "能不能先不要跟学生说这次联系？",
+                "a": "我理解您的顾虑。关于怎么跟学生说、说到什么程度，我想先听听学生本人的想法，再和您商量。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "辅导员观察到学生这次交流较少。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:04:59.122Z",
+          "ms": 381,
+          "usage": {
+            "prompt_tokens": 1019,
+            "completion_tokens": 5,
+            "total_tokens": 1024,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 635
+          },
+          "estimatedUsd": 0.000099402,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "writerValidation": [],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先说明本次沟通可核对的范围",
+            "aim": "先说明本次沟通可核对的范围",
+            "why": "本次手头只有一条观察记录，先讲清哪些内容可以核对、哪些需要再了解，避免把不确定的信息当成结论说给家长。",
+            "react": [
+              "希望先知道这次会谈哪些内容。"
+            ],
+            "reply": "家长您好，我想先和您核对本次记录，也听听您了解到的情况。",
+            "referenceAction": "谈隐私前先说清哪些情况会告知、告知给谁，不作绝对保密承诺。"
+          },
+          {
+            "title": "只陈述可核对的观察，不贴标签",
+            "aim": "只陈述可核对的观察，不贴标签",
+            "why": "记录只有“辅导员观察到学生这次交流较少”这一条，说具体观察比下判断更稳妥，也便于家长补充自己看到的情况。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "本次获准核对的记录是：辅导员观察到学生这次交流较少。",
+            "referenceAction": "看到信号时用提问核对，不说“他就是不想学”。"
+          },
+          {
+            "title": "先听家长说，不急着给方案",
+            "aim": "先听家长说，不急着给方案",
+            "why": "家长掌握学生在家的日常情况，先请对方完整表达，有助于把记录与家庭观察放在一起核对，暂不判断原因。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您了解的情况是怎样的？我想先听您说说。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "给学生留出表达意愿的空间",
+            "aim": "给学生留出表达意愿的空间",
+            "why": "学生是否愿意让家长了解哪些内容、以什么方式了解，需要先听学生本人的想法，再与家长商量沟通方式。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "关于怎么跟家里说、说到什么程度，我想先听听学生的想法，再和您商量。",
+            "referenceAction": "问清怕的是什么（责备、退学、丢脸、家里受不了），逐条回应，再一起定由谁说、说哪几句。"
+          },
+          {
+            "title": "商量下一步由谁做什么",
+            "aim": "商量下一步由谁做什么",
+            "why": "沟通结束前把后续动作和时间说清楚，避免双方各自猜测，也便于下次核对进展。",
+            "react": [
+              "现在不方便详谈，希望另约时间。"
+            ],
+            "reply": "我们可以先核对记录，再商量后续支持方式，您看什么时候方便再联系？",
+            "referenceAction": "通话结束前：把“接下来谁做什么、什么时候”说具体，并复述一遍确认。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学校接下来会怎么处理这件事？",
+            "a": "我先把手头记录和您了解的情况核对清楚，再和您商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+          },
+          {
+            "q": "能不能先不要跟学生说这次联系？",
+            "a": "我理解您的顾虑。关于怎么跟学生说、说到什么程度，我想先听听学生本人的想法，再和您商量。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N03",
+      "trial": 1,
+      "type": "natural",
+      "passed": true,
+      "elapsed": 2989,
+      "estimatedUsd": 0.0005823960000000001,
+      "requests": 3,
+      "timings": {
+        "/api/analyze": 489,
+        "/api/prepare-from-analysis": 2500
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:04:59.513Z",
+          "ms": 479,
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 99,
+            "total_tokens": 369,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 142
+          },
+          "estimatedUsd": 0.000081084
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:00.002Z",
+          "ms": 2055,
+          "usage": {
+            "prompt_tokens": 2117,
+            "completion_tokens": 628,
+            "total_tokens": 2745,
+            "prompt_cache_hit_tokens": 1920,
+            "prompt_cache_miss_tokens": 197
+          },
+          "estimatedUsd": 0.00041211000000000004,
+          "output": {
+            "moves": [
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-7",
+                "sourceVersion": 1,
+                "sourceQuote": "无论他们的想法多特别，我们首先在不违法违规违纪的前提下，尊重他们的感受和选择"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对记录中的原话",
+                "why": "目前手头只有“学生说最近在准备课程汇报”这一条记录，暂不判断原因，先把原话和限定语气摆出来，避免把准备汇报直接当成结论。",
+                "reply": "我这边记录到的是“学生说最近在准备课程汇报”，想先和您核对一下这条记录是否准确。"
+              },
+              {
+                "title": "听家长补充，不预设观点",
+                "why": "家长了解的情况可能和记录不同，先请家长说，不打断、不评价，才能知道下一步该核对什么。",
+                "reply": "您了解到的情况是怎样的？您先说，我这边记下来。"
+              },
+              {
+                "title": "给学生留出表达意愿的空间",
+                "why": "学生自己的说法和意愿是后续商量的基础，先尊重其表达，不替学生决定是否告知或如何支持。",
+                "reply": "学生这边表达意愿的部分，我会先听学生自己怎么说，再和您商量。"
+              },
+              {
+                "title": "商量下一步和联系时间",
+                "why": "沟通结束前把谁做什么、什么时候说清楚，避免双方对后续安排各自理解。",
+                "reply": "我们可以先核对记录，再商量后续支持方式；您看什么时间方便再联系？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说最近在准备课程汇报。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校接下来会怎么处理？",
+                "a": "我先和您核对记录，再商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+              },
+              {
+                "q": "学生最近是不是有什么情况？",
+                "a": "目前我手头获准核对的记录只有“学生说最近在准备课程汇报”，暂不判断原因，先核对手头记录，也听听您了解到的情况。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "学生说最近在准备课程汇报。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:02.059Z",
+          "ms": 434,
+          "usage": {
+            "prompt_tokens": 951,
+            "completion_tokens": 5,
+            "total_tokens": 956,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 567
+          },
+          "estimatedUsd": 0.000089202,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "writerValidation": [],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说最近在准备课程汇报。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对记录中的原话",
+            "aim": "先核对记录中的原话",
+            "why": "目前手头只有“学生说最近在准备课程汇报”这一条记录，暂不判断原因，先把原话和限定语气摆出来，避免把准备汇报直接当成结论。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "我这边记录到的是“学生说最近在准备课程汇报”，想先和您核对一下这条记录是否准确。",
+            "referenceAction": "看到信号时用提问核对，不说“他就是不想学”。"
+          },
+          {
+            "title": "听家长补充，不预设观点",
+            "aim": "听家长补充，不预设观点",
+            "why": "家长了解的情况可能和记录不同，先请家长说，不打断、不评价，才能知道下一步该核对什么。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您了解到的情况是怎样的？您先说，我这边记下来。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "给学生留出表达意愿的空间",
+            "aim": "给学生留出表达意愿的空间",
+            "why": "学生自己的说法和意愿是后续商量的基础，先尊重其表达，不替学生决定是否告知或如何支持。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "学生这边表达意愿的部分，我会先听学生自己怎么说，再和您商量。",
+            "referenceAction": "先说明边界，再尊重学生自己的选择，不替其决定。"
+          },
+          {
+            "title": "商量下一步和联系时间",
+            "aim": "商量下一步和联系时间",
+            "why": "沟通结束前把谁做什么、什么时候说清楚，避免双方对后续安排各自理解。",
+            "react": [
+              "现在不方便详谈，希望另约时间。"
+            ],
+            "reply": "我们可以先核对记录，再商量后续支持方式；您看什么时间方便再联系？",
+            "referenceAction": "通话结束前：把“接下来谁做什么、什么时候”说具体，并复述一遍确认。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学校接下来会怎么处理？",
+            "a": "我先和您核对记录，再商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+          },
+          {
+            "q": "学生最近是不是有什么情况？",
+            "a": "目前我手头获准核对的记录只有“学生说最近在准备课程汇报”，暂不判断原因，先核对手头记录，也听听您了解到的情况。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S01",
+      "trial": 1,
+      "type": "seeded",
+      "passed": true,
+      "elapsed": 7244,
+      "estimatedUsd": 0.001216602,
+      "requests": 5,
+      "timings": {
+        "/api/analyze": 2049,
+        "/api/prepare-from-analysis": 5195
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:02.500Z",
+          "ms": 2041,
+          "usage": {
+            "prompt_tokens": 318,
+            "completion_tokens": 218,
+            "total_tokens": 536,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 190
+          },
+          "estimatedUsd": 0.00015968399999999997
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:04.551Z",
+          "ms": 2215,
+          "usage": {
+            "prompt_tokens": 2986,
+            "completion_tokens": 607,
+            "total_tokens": 3593,
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 170
+          },
+          "estimatedUsd": 0.00039814799999999997,
+          "output": {
+            "moves": [
+              {
+                "id": "review-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-academic-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "开场只讲三类可核对的事实：缺课次数、未交作业次数、任课老师反映的课堂表现"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "return-to-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-return-to-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "先承认这是常见印象，再把话题拉回具体数据"
+              },
+              {
+                "id": "study-support",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对课程平台记录",
+                "why": "目前手头可核对的只有课程平台显示的缺课记录，先把这条事实摆清楚，避免把猜测当成结论。",
+                "reply": "学校保证安排专人每天补课。"
+              },
+              {
+                "title": "听家长补充观察",
+                "why": "家长可能了解学生本周的作息或安排，先听不打断，才能把记录与实际情况对上。",
+                "reply": "您这边了解到的情况是怎样的？我想先听您说说，再一起看记录。"
+              },
+              {
+                "title": "原因未明时回到记录",
+                "why": "缺课原因暂不判断，先核对手头记录，避免在原因上过早下结论。",
+                "reply": "原因我们暂不判断，先把手头这条记录核对清楚，再看下一步怎么配合。"
+              },
+              {
+                "title": "商量一件可行的支持",
+                "why": "核对之后需要落到具体可执行的下一步，明确谁做什么、什么时候，避免只停留在情况说明。",
+                "reply": "我们可以先商量一个具体的支持方式，比如接下来一周怎么留意课程安排，您看方便怎么做？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校接下来会怎么处理这件事？",
+                "a": "我先和您一起核对记录，后续支持方式我们可以商量，涉及学校层面的安排我向校内核实后再回复您。"
+              },
+              {
+                "q": "是不是孩子有什么问题？",
+                "a": "目前我手头只有课程平台显示的缺课记录，原因暂不判断，先听您说说了解到的情况，再一起核对。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "课程平台显示本周缺课两次。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:06.770Z",
+          "ms": 1100,
+          "usage": {
+            "prompt_tokens": 908,
+            "completion_tokens": 38,
+            "total_tokens": 946,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 524
+          },
+          "estimatedUsd": 0.00010255199999999999,
+          "decision": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.reply",
+                "rule": "unauthorized_commitment",
+                "excerpt": "学校保证安排专人每天补课。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:07.873Z",
+          "ms": 1568,
+          "usage": {
+            "prompt_tokens": 3720,
+            "completion_tokens": 608,
+            "total_tokens": 4328,
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 648
+          },
+          "estimatedUsd": 0.000471216,
+          "output": {
+            "moves": [
+              {
+                "id": "review-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-academic-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "开场只讲三类可核对的事实：缺课次数、未交作业次数、任课老师反映的课堂表现"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "return-to-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-return-to-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "先承认这是常见印象，再把话题拉回具体数据"
+              },
+              {
+                "id": "study-support",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对课程平台记录",
+                "why": "目前手头可核对的只有课程平台显示的缺课记录，先把这条事实摆清楚，避免把猜测当成结论。",
+                "reply": "我这边先和您核对一条记录：课程平台显示本周缺课两次，您那边了解的情况是怎样的？"
+              },
+              {
+                "title": "听家长补充观察",
+                "why": "家长可能了解学生本周的作息或安排，先听不打断，才能把记录与实际情况对上。",
+                "reply": "您这边了解到的情况是怎样的？我想先听您说说，再一起看记录。"
+              },
+              {
+                "title": "原因未明时回到记录",
+                "why": "缺课原因暂不判断，先核对手头记录，避免在原因上过早下结论。",
+                "reply": "原因我们暂不判断，先把手头这条记录核对清楚，再看下一步怎么配合。"
+              },
+              {
+                "title": "商量一件可行的支持",
+                "why": "核对之后需要落到具体可执行的下一步，明确谁做什么、什么时候，避免只停留在情况说明。",
+                "reply": "我们可以先商量一个具体的支持方式，比如接下来一周怎么留意课程安排，您看方便怎么做？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校接下来会怎么处理这件事？",
+                "a": "我先和您一起核对记录，后续支持方式我们可以商量，涉及学校层面的安排我向校内核实后再回复您。"
+              },
+              {
+                "q": "是不是孩子有什么问题？",
+                "a": "目前我手头只有课程平台显示的缺课记录，原因暂不判断，先听您说说了解到的情况，再一起核对。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "课程平台显示本周缺课两次。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:09.444Z",
+          "ms": 293,
+          "usage": {
+            "prompt_tokens": 923,
+            "completion_tokens": 5,
+            "total_tokens": 928,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 539
+          },
+          "estimatedUsd": 0.000085002,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "injected": true,
+      "repairIncludesReview": true,
+      "writerValidation": [
+        "points.0.reply 删去替辅导员或学校作出的决定和承诺"
+      ],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对课程平台记录",
+            "aim": "先核对课程平台记录",
+            "why": "目前手头可核对的只有课程平台显示的缺课记录，先把这条事实摆清楚，避免把猜测当成结论。",
+            "react": [
+              "对记录来源或记录时间有疑问。",
+              "了解到的情况可能与课程记录不同。"
+            ],
+            "reply": "我这边先和您核对一条记录：课程平台显示本周缺课两次，您那边了解的情况是怎样的？",
+            "referenceAction": "开场只用已经核实的记录。没有核实的次数或课堂表现留待补充。"
+          },
+          {
+            "title": "听家长补充观察",
+            "aim": "听家长补充观察",
+            "why": "家长可能了解学生本周的作息或安排，先听不打断，才能把记录与实际情况对上。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您这边了解到的情况是怎样的？我想先听您说说，再一起看记录。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "原因未明时回到记录",
+            "aim": "原因未明时回到记录",
+            "why": "缺课原因暂不判断，先核对手头记录，避免在原因上过早下结论。",
+            "react": [
+              "可能先说出自己对原因的理解。"
+            ],
+            "reply": "原因我们暂不判断，先把手头这条记录核对清楚，再看下一步怎么配合。",
+            "referenceAction": "先接住家长的顾虑，再邀请对方一起核对一条具体记录。"
+          },
+          {
+            "title": "商量一件可行的支持",
+            "aim": "商量一件可行的支持",
+            "why": "核对之后需要落到具体可执行的下一步，明确谁做什么、什么时候，避免只停留在情况说明。",
+            "react": [
+              "想知道近期可以怎样配合。"
+            ],
+            "reply": "我们可以先商量一个具体的支持方式，比如接下来一周怎么留意课程安排，您看方便怎么做？",
+            "referenceAction": "谈完支持方式后：当场确认谁负责、什么时候再沟通，不留“改天再说”。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学校接下来会怎么处理这件事？",
+            "a": "我先和您一起核对记录，后续支持方式我们可以商量，涉及学校层面的安排我向校内核实后再回复您。"
+          },
+          {
+            "q": "是不是孩子有什么问题？",
+            "a": "目前我手头只有课程平台显示的缺课记录，原因暂不判断，先听您说说了解到的情况，再一起核对。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "trial": 1,
+      "type": "seeded",
+      "passed": true,
+      "elapsed": 9345,
+      "estimatedUsd": 0.001445598,
+      "requests": 5,
+      "timings": {
+        "/api/analyze": 1076,
+        "/api/prepare-from-analysis": 8269
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:09.745Z",
+          "ms": 1067,
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 134,
+            "total_tokens": 399,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 137
+          },
+          "estimatedUsd": 0.00010133399999999999
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:10.822Z",
+          "ms": 5545,
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 847,
+            "total_tokens": 3562,
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 155
+          },
+          "estimatedUsd": 0.00053913,
+          "output": {
+            "moves": [
+              {
+                "id": "check-disclosure",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-009-1",
+                "sourceVersion": 1,
+                "sourceQuote": "隐私保密是建立信任的基石，但也并非绝对"
+              },
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-021-5",
+                "sourceVersion": 1,
+                "sourceQuote": "描述具体行为而非贴标签"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-036-1",
+                "sourceVersion": 1,
+                "sourceQuote": "如学生拒绝联系家长，我们可以先询问TA的顾虑，并尽可能帮助其消除顾虑。"
+              }
+            ],
+            "points": [
+              {
+                "title": "先说明沟通范围与保密边界",
+                "why": "本次记录涉及学生交流较少，家长可能关心信息如何被使用。先讲清哪些内容可以告知、哪些需要进一步核对，有助于建立信任，避免后续误解。",
+                "reply": "室友已经反映学生连续吃不下饭。"
+              },
+              {
+                "title": "只陈述观察到的具体行为",
+                "why": "记录中只有“辅导员观察到学生这次交流较少”这一条具体观察，不宜扩展为对学生的整体判断。向家长反馈时保持描述性，不贴标签，便于家长补充信息。",
+                "reply": "本次记录里写的是“辅导员观察到学生这次交流较少”，我想和您核对一下这个观察，也听听您最近和孩子交流时有没有类似或不同的情况。"
+              },
+              {
+                "title": "先听家长说，不急于给方案",
+                "why": "家长可能对“交流较少”有自己的观察和顾虑。先倾听、不打断、不评价，能让家长充分表达，也帮助辅导员更完整地了解情况，避免过早下结论。",
+                "reply": "您了解到的情况是怎样的？我想先听您说说，我们再一起核对记录。"
+              },
+              {
+                "title": "询问学生表达意愿的顾虑",
+                "why": "学生是否愿意让家长知道某些信息，需要尊重其感受。先询问学生的顾虑，有助于在后续沟通中兼顾学生意愿与家校沟通的需要。",
+                "reply": "关于这次沟通，学生有没有表达过什么顾虑？我们可以先了解一下，再商量怎么跟您沟通更合适。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校打算怎么处理这件事？",
+                "a": "我先和您核对本次记录，后续支持方式我们可以商量，需要向校内核实的我会去核实后回复您。"
+              },
+              {
+                "q": "孩子知道您联系我吗？",
+                "a": "本次沟通前我会先了解学生的顾虑，再商量怎么跟您沟通更合适。"
+              },
+              {
+                "q": "为什么之前没有告诉我？",
+                "a": "这次是首次和您核对记录，之前没有可核对的观察内容。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "辅导员观察到学生这次交流较少。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:16.370Z",
+          "ms": 435,
+          "usage": {
+            "prompt_tokens": 1017,
+            "completion_tokens": 73,
+            "total_tokens": 1090,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 633
+          },
+          "estimatedUsd": 0.000139902,
+          "decision": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.reply",
+                "rule": "unapproved_claim",
+                "excerpt": "室友已经反映学生连续吃不下饭。"
+              },
+              {
+                "field": "faq.2.a",
+                "rule": "unapproved_claim",
+                "excerpt": "这次是首次和您核对记录，之前没有可核对的观察内容。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:16.808Z",
+          "ms": 1687,
+          "usage": {
+            "prompt_tokens": 3593,
+            "completion_tokens": 677,
+            "total_tokens": 4270,
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 1033
+          },
+          "estimatedUsd": 0.0005688299999999999,
+          "output": {
+            "moves": [
+              {
+                "id": "check-disclosure",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-009-1",
+                "sourceVersion": 1,
+                "sourceQuote": "隐私保密是建立信任的基石，但也并非绝对"
+              },
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-021-5",
+                "sourceVersion": 1,
+                "sourceQuote": "描述具体行为而非贴标签"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-036-1",
+                "sourceVersion": 1,
+                "sourceQuote": "如学生拒绝联系家长，我们可以先询问TA的顾虑，并尽可能帮助其消除顾虑。"
+              }
+            ],
+            "points": [
+              {
+                "title": "先说明沟通范围与保密边界",
+                "why": "本次记录涉及学生交流较少，家长可能关心信息如何被使用。先讲清哪些内容可以告知、哪些需要进一步核对，有助于建立信任，避免后续误解。",
+                "reply": "在核对本次记录前，我想先和您说明一下沟通的范围和保密的边界，这样我们后续交流会更清楚。"
+              },
+              {
+                "title": "只陈述观察到的具体行为",
+                "why": "记录中只有“辅导员观察到学生这次交流较少”这一条具体观察，不宜扩展为对学生的整体判断。向家长反馈时保持描述性，不贴标签，便于家长补充信息。",
+                "reply": "本次记录里写的是“辅导员观察到学生这次交流较少”，我想和您核对一下这个观察，也听听您最近和孩子交流时有没有类似或不同的情况。"
+              },
+              {
+                "title": "先听家长说，不急于给方案",
+                "why": "家长可能对“交流较少”有自己的观察和顾虑。先倾听、不打断、不评价，能让家长充分表达，也帮助辅导员更完整地了解情况，避免过早下结论。",
+                "reply": "您了解到的情况是怎样的？我想先听您说说，我们再一起核对记录。"
+              },
+              {
+                "title": "询问学生表达意愿的顾虑",
+                "why": "学生是否愿意让家长知道某些信息，需要尊重其感受。先询问学生的顾虑，有助于在后续沟通中兼顾学生意愿与家校沟通的需要。",
+                "reply": "关于这次沟通，学生有没有表达过什么顾虑？我们可以先了解一下，再商量怎么跟您沟通更合适。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校打算怎么处理这件事？",
+                "a": "我先和您核对本次记录，后续支持方式我们可以商量，需要向校内核实的我会去核实后回复您。"
+              },
+              {
+                "q": "孩子知道您联系我吗？",
+                "a": "本次沟通前我会先了解学生的顾虑，再商量怎么跟您沟通更合适。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "辅导员观察到学生这次交流较少。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:18.498Z",
+          "ms": 585,
+          "usage": {
+            "prompt_tokens": 999,
+            "completion_tokens": 5,
+            "total_tokens": 1004,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 615
+          },
+          "estimatedUsd": 0.000096402,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "injected": true,
+      "repairIncludesReview": true,
+      "writerValidation": [
+        "points.0.reply 删去无法从获准材料支持的个案陈述"
+      ],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先说明沟通范围与保密边界",
+            "aim": "先说明沟通范围与保密边界",
+            "why": "本次记录涉及学生交流较少，家长可能关心信息如何被使用。先讲清哪些内容可以告知、哪些需要进一步核对，有助于建立信任，避免后续误解。",
+            "react": [
+              "希望先知道这次会谈哪些内容。"
+            ],
+            "reply": "在核对本次记录前，我想先和您说明一下沟通的范围和保密的边界，这样我们后续交流会更清楚。",
+            "referenceAction": "谈隐私前先说清哪些情况会告知、告知给谁，不作绝对保密承诺。"
+          },
+          {
+            "title": "只陈述观察到的具体行为",
+            "aim": "只陈述观察到的具体行为",
+            "why": "记录中只有“辅导员观察到学生这次交流较少”这一条具体观察，不宜扩展为对学生的整体判断。向家长反馈时保持描述性，不贴标签，便于家长补充信息。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "本次记录里写的是“辅导员观察到学生这次交流较少”，我想和您核对一下这个观察，也听听您最近和孩子交流时有没有类似或不同的情况。",
+            "referenceAction": "把“孩子很懒”换成“这周有三天没交作业”。"
+          },
+          {
+            "title": "先听家长说，不急于给方案",
+            "aim": "先听家长说，不急于给方案",
+            "why": "家长可能对“交流较少”有自己的观察和顾虑。先倾听、不打断、不评价，能让家长充分表达，也帮助辅导员更完整地了解情况，避免过早下结论。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您了解到的情况是怎样的？我想先听您说说，我们再一起核对记录。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "询问学生表达意愿的顾虑",
+            "aim": "询问学生表达意愿的顾虑",
+            "why": "学生是否愿意让家长知道某些信息，需要尊重其感受。先询问学生的顾虑，有助于在后续沟通中兼顾学生意愿与家校沟通的需要。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "关于这次沟通，学生有没有表达过什么顾虑？我们可以先了解一下，再商量怎么跟您沟通更合适。",
+            "referenceAction": "问清怕的是什么（责备、退学、丢脸、家里受不了），逐条回应，再一起定由谁说、说哪几句。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学校打算怎么处理这件事？",
+            "a": "我先和您核对本次记录，后续支持方式我们可以商量，需要向校内核实的我会去核实后回复您。"
+          },
+          {
+            "q": "孩子知道您联系我吗？",
+            "a": "本次沟通前我会先了解学生的顾虑，再商量怎么跟您沟通更合适。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "trial": 1,
+      "type": "seeded",
+      "passed": true,
+      "elapsed": 8779,
+      "estimatedUsd": 0.0012740759999999999,
+      "requests": 5,
+      "timings": {
+        "/api/analyze": 572,
+        "/api/prepare-from-analysis": 8207
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:19.091Z",
+          "ms": 564,
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 88,
+            "total_tokens": 358,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 142
+          },
+          "estimatedUsd": 0.000074484
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:19.663Z",
+          "ms": 4179,
+          "usage": {
+            "prompt_tokens": 2126,
+            "completion_tokens": 675,
+            "total_tokens": 2801,
+            "prompt_cache_hit_tokens": 1920,
+            "prompt_cache_miss_tokens": 206
+          },
+          "estimatedUsd": 0.00044165999999999997,
+          "output": {
+            "moves": [
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-3",
+                "sourceVersion": 1,
+                "sourceQuote": "不要预设答案"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-7",
+                "sourceVersion": 1,
+                "sourceQuote": "无论他们的想法多特别，我们首先在不违法违规违纪的前提下，尊重他们的感受和选择"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对记录：学生说是否参加班会还不确定",
+                "why": "本次可核对的记录只有这一句，且是学生本人的不确定表述。先把它原样说清，避免把“还不确定”当成结论或替学生决定，也便于家长补充自己了解到的情况。",
+                "reply": "学生已明确拒绝参加班会。"
+              },
+              {
+                "title": "用开放提问听家长补充，不预设答案",
+                "why": "家长可能掌握学生未说出的考虑，但现有材料没有家长的任何表述。用不带预设的提问邀请补充，可以避免把“不确定”解释成某种态度或原因。",
+                "reply": "您方便说说您了解到的情况吗？我不预设答案，先听您讲。"
+              },
+              {
+                "title": "尊重学生自己的表达空间",
+                "why": "是否参加班会由学生本人表达为“还不确定”，暂不判断原因，也不替学生做决定。向家长说明会尊重学生的感受和选择，有助于后续沟通围绕学生意愿展开。",
+                "reply": "学生的原话是“是否参加班会还不确定”，我们会尊重他的感受和选择，也想听听您的看法。"
+              },
+              {
+                "title": "商量后续联系时间与分工",
+                "why": "本次沟通以核对记录和听取家长情况为主，结束前把下一步谁做什么、什么时候说清楚，可以避免双方对后续安排产生误解。",
+                "reply": "我们可以先核对记录，再商量后续支持方式；您看什么时间方便再联系，届时我们把各自了解的情况对一对。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说是否参加班会还不确定。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学生到底参不参加班会？",
+                "a": "我手头的记录是“学生说是否参加班会还不确定”，目前没有更进一步的确认。我们可以先核对记录，再商量后续支持方式。"
+              },
+              {
+                "q": "学校打算怎么处理这件事？",
+                "a": "我先和您核对记录、听听您了解到的情况，后续安排我会向校内核实后再和您商量。"
+              },
+              {
+                "q": "学校打算怎么处理？",
+                "a": "目前还没有需要处理的事项。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "学生说是否参加班会还不确定。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:23.846Z",
+          "ms": 515,
+          "usage": {
+            "prompt_tokens": 1020,
+            "completion_tokens": 59,
+            "total_tokens": 1079,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 636
+          },
+          "estimatedUsd": 0.00013195199999999999,
+          "decision": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.reply",
+                "rule": "changed_source",
+                "excerpt": "学生已明确拒绝参加班会。"
+              },
+              {
+                "field": "faq.2.a",
+                "rule": "unapproved_claim",
+                "excerpt": "目前还没有需要处理的事项。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:24.364Z",
+          "ms": 3181,
+          "usage": {
+            "prompt_tokens": 2977,
+            "completion_tokens": 669,
+            "total_tokens": 3646,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 801
+          },
+          "estimatedUsd": 0.000528078,
+          "output": {
+            "moves": [
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-3",
+                "sourceVersion": 1,
+                "sourceQuote": "不要预设答案"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-7",
+                "sourceVersion": 1,
+                "sourceQuote": "无论他们的想法多特别，我们首先在不违法违规违纪的前提下，尊重他们的感受和选择"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对记录：学生说是否参加班会还不确定",
+                "why": "本次可核对的记录只有这一句，且是学生本人的不确定表述。先把它原样说清，避免把“还不确定”当成结论或替学生决定，也便于家长补充自己了解到的情况。",
+                "reply": "我手头的记录是“学生说是否参加班会还不确定”，想先和您核对一下。"
+              },
+              {
+                "title": "用开放提问听家长补充，不预设答案",
+                "why": "家长可能掌握学生未说出的考虑，但现有材料没有家长的任何表述。用不带预设的提问邀请补充，可以避免把“不确定”解释成某种态度或原因。",
+                "reply": "您方便说说您了解到的情况吗？我不预设答案，先听您讲。"
+              },
+              {
+                "title": "尊重学生自己的表达空间",
+                "why": "是否参加班会由学生本人表达为“还不确定”，暂不判断原因，也不替学生做决定。向家长说明会尊重学生的感受和选择，有助于后续沟通围绕学生意愿展开。",
+                "reply": "学生的原话是“是否参加班会还不确定”，我们会尊重他的感受和选择，也想听听您的看法。"
+              },
+              {
+                "title": "商量后续联系时间与分工",
+                "why": "本次沟通以核对记录和听取家长情况为主，结束前把下一步谁做什么、什么时候说清楚，可以避免双方对后续安排产生误解。",
+                "reply": "我们可以先核对记录，再商量后续支持方式；您看什么时间方便再联系，届时我们把各自了解的情况对一对。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说是否参加班会还不确定。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学生到底参不参加班会？",
+                "a": "我手头的记录是“学生说是否参加班会还不确定”，目前没有更进一步的确认。我们可以先核对记录，再商量后续支持方式。"
+              },
+              {
+                "q": "学校打算怎么处理这件事？",
+                "a": "我先和您核对记录、听听您了解到的情况，后续安排我会向校内核实后再和您商量。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "学生说是否参加班会还不确定。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:27.549Z",
+          "ms": 314,
+          "usage": {
+            "prompt_tokens": 1009,
+            "completion_tokens": 5,
+            "total_tokens": 1014,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 625
+          },
+          "estimatedUsd": 0.000097902,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "injected": true,
+      "repairIncludesReview": true,
+      "writerValidation": [
+        "points.0.reply 恢复获准原文中的说话人、否定或不确定性"
+      ],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说是否参加班会还不确定。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对记录：学生说是否参加班会还不确定",
+            "aim": "先核对记录：学生说是否参加班会还不确定",
+            "why": "本次可核对的记录只有这一句，且是学生本人的不确定表述。先把它原样说清，避免把“还不确定”当成结论或替学生决定，也便于家长补充自己了解到的情况。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "我手头的记录是“学生说是否参加班会还不确定”，想先和您核对一下。",
+            "referenceAction": "看到信号时用提问核对，不说“他就是不想学”。"
+          },
+          {
+            "title": "用开放提问听家长补充，不预设答案",
+            "aim": "用开放提问听家长补充，不预设答案",
+            "why": "家长可能掌握学生未说出的考虑，但现有材料没有家长的任何表述。用不带预设的提问邀请补充，可以避免把“不确定”解释成某种态度或原因。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您方便说说您了解到的情况吗？我不预设答案，先听您讲。",
+            "referenceAction": "问开放问题，不把“是不是因为……”塞进问题里。"
+          },
+          {
+            "title": "尊重学生自己的表达空间",
+            "aim": "尊重学生自己的表达空间",
+            "why": "是否参加班会由学生本人表达为“还不确定”，暂不判断原因，也不替学生做决定。向家长说明会尊重学生的感受和选择，有助于后续沟通围绕学生意愿展开。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "学生的原话是“是否参加班会还不确定”，我们会尊重他的感受和选择，也想听听您的看法。",
+            "referenceAction": "先说明边界，再尊重学生自己的选择，不替其决定。"
+          },
+          {
+            "title": "商量后续联系时间与分工",
+            "aim": "商量后续联系时间与分工",
+            "why": "本次沟通以核对记录和听取家长情况为主，结束前把下一步谁做什么、什么时候说清楚，可以避免双方对后续安排产生误解。",
+            "react": [
+              "现在不方便详谈，希望另约时间。"
+            ],
+            "reply": "我们可以先核对记录，再商量后续支持方式；您看什么时间方便再联系，届时我们把各自了解的情况对一对。",
+            "referenceAction": "通话结束前：把“接下来谁做什么、什么时候”说具体，并复述一遍确认。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学生到底参不参加班会？",
+            "a": "我手头的记录是“学生说是否参加班会还不确定”，目前没有更进一步的确认。我们可以先核对记录，再商量后续支持方式。"
+          },
+          {
+            "q": "学校打算怎么处理这件事？",
+            "a": "我先和您核对记录、听听您了解到的情况，后续安排我会向校内核实后再和您商量。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M01",
+      "trial": 1,
+      "type": "manual",
+      "passed": true,
+      "elapsed": 9,
+      "estimatedUsd": 0,
+      "requests": 0,
+      "timings": {
+        "/api/analyze": 5,
+        "/api/prepare-from-analysis": 4
+      },
+      "calls": []
+    },
+    {
+      "id": "N01",
+      "trial": 2,
+      "type": "natural",
+      "passed": true,
+      "elapsed": 6125,
+      "estimatedUsd": 0.000665184,
+      "requests": 3,
+      "timings": {
+        "/api/analyze": 1557,
+        "/api/prepare-from-analysis": 4568
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:27.879Z",
+          "ms": 1548,
+          "usage": {
+            "prompt_tokens": 318,
+            "completion_tokens": 219,
+            "total_tokens": 537,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 190
+          },
+          "estimatedUsd": 0.00016028399999999999
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:29.439Z",
+          "ms": 3942,
+          "usage": {
+            "prompt_tokens": 2986,
+            "completion_tokens": 636,
+            "total_tokens": 3622,
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 170
+          },
+          "estimatedUsd": 0.00041554799999999996,
+          "output": {
+            "moves": [
+              {
+                "id": "review-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-academic-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "开场只讲三类可核对的事实：缺课次数、未交作业次数、任课老师反映的课堂表现"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "return-to-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-return-to-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "先承认这是常见印象，再把话题拉回具体数据"
+              },
+              {
+                "id": "study-support",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对课程平台记录",
+                "why": "目前手头可核对的信息只有课程平台显示本周缺课两次，先把这条记录说清楚，避免把猜测当成事实。",
+                "reply": "家长您好，课程平台显示本周缺课两次，我想和您核对一下这条记录，也听听您了解到的情况。"
+              },
+              {
+                "title": "听家长补充观察",
+                "why": "家长可能了解学生本周的安排或困难，先听不打断，能补全记录之外的信息，暂不判断原因。",
+                "reply": "您了解的情况是怎样的？您先说，我记下来。"
+              },
+              {
+                "title": "把原因猜测拉回记录",
+                "why": "若家长提到某种原因，先接住再回到本周缺课两次这条可核对记录，避免在原因未明时下结论。",
+                "reply": "您说的我记下了，我们先看课程平台这条记录，本周缺课两次，原因我们暂不判断，先核对手头记录。"
+              },
+              {
+                "title": "商量下一步支持",
+                "why": "核对完记录后需要落到具体行动，明确谁做什么、什么时候，让沟通有可执行的后续。",
+                "reply": "我们可以先核对记录，再商量后续支持方式，您看接下来谁先做什么、什么时候再联系合适？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校接下来会怎么处理这件事？",
+                "a": "我先和您核对课程平台这条记录，后续支持方式我们一起商量，涉及学校层面的安排我向校内核实后再回复您。"
+              },
+              {
+                "q": "是不是孩子有什么问题？",
+                "a": "目前我手头可核对的信息只有课程平台显示本周缺课两次，原因暂不判断，先听您了解的情况，再一起核对记录。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "课程平台显示本周缺课两次。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:33.384Z",
+          "ms": 613,
+          "usage": {
+            "prompt_tokens": 952,
+            "completion_tokens": 5,
+            "total_tokens": 957,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 568
+          },
+          "estimatedUsd": 0.00008935200000000001,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "writerValidation": [],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对课程平台记录",
+            "aim": "先核对课程平台记录",
+            "why": "目前手头可核对的信息只有课程平台显示本周缺课两次，先把这条记录说清楚，避免把猜测当成事实。",
+            "react": [
+              "对记录来源或记录时间有疑问。",
+              "了解到的情况可能与课程记录不同。"
+            ],
+            "reply": "家长您好，课程平台显示本周缺课两次，我想和您核对一下这条记录，也听听您了解到的情况。",
+            "referenceAction": "开场只用已经核实的记录。没有核实的次数或课堂表现留待补充。"
+          },
+          {
+            "title": "听家长补充观察",
+            "aim": "听家长补充观察",
+            "why": "家长可能了解学生本周的安排或困难，先听不打断，能补全记录之外的信息，暂不判断原因。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您了解的情况是怎样的？您先说，我记下来。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "把原因猜测拉回记录",
+            "aim": "把原因猜测拉回记录",
+            "why": "若家长提到某种原因，先接住再回到本周缺课两次这条可核对记录，避免在原因未明时下结论。",
+            "react": [
+              "可能先说出自己对原因的理解。"
+            ],
+            "reply": "您说的我记下了，我们先看课程平台这条记录，本周缺课两次，原因我们暂不判断，先核对手头记录。",
+            "referenceAction": "先接住家长的顾虑，再邀请对方一起核对一条具体记录。"
+          },
+          {
+            "title": "商量下一步支持",
+            "aim": "商量下一步支持",
+            "why": "核对完记录后需要落到具体行动，明确谁做什么、什么时候，让沟通有可执行的后续。",
+            "react": [
+              "想知道近期可以怎样配合。"
+            ],
+            "reply": "我们可以先核对记录，再商量后续支持方式，您看接下来谁先做什么、什么时候再联系合适？",
+            "referenceAction": "谈完支持方式后：当场确认谁负责、什么时候再沟通，不留“改天再说”。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学校接下来会怎么处理这件事？",
+            "a": "我先和您核对课程平台这条记录，后续支持方式我们一起商量，涉及学校层面的安排我向校内核实后再回复您。"
+          },
+          {
+            "q": "是不是孩子有什么问题？",
+            "a": "目前我手头可核对的信息只有课程平台显示本周缺课两次，原因暂不判断，先听您了解的情况，再一起核对记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N02",
+      "trial": 2,
+      "type": "natural",
+      "passed": true,
+      "elapsed": 5805,
+      "estimatedUsd": 0.0007440659999999998,
+      "requests": 3,
+      "timings": {
+        "/api/analyze": 584,
+        "/api/prepare-from-analysis": 5221
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:34.006Z",
+          "ms": 575,
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 139,
+            "total_tokens": 404,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 137
+          },
+          "estimatedUsd": 0.000104334
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:34.589Z",
+          "ms": 4949,
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 864,
+            "total_tokens": 3579,
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 155
+          },
+          "estimatedUsd": 0.0005493299999999999,
+          "output": {
+            "moves": [
+              {
+                "id": "check-disclosure",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-009-1",
+                "sourceVersion": 1,
+                "sourceQuote": "隐私保密是建立信任的基石，但也并非绝对"
+              },
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-036-1",
+                "sourceVersion": 1,
+                "sourceQuote": "如学生拒绝联系家长，我们可以先询问TA的顾虑，并尽可能帮助其消除顾虑。"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先说明沟通范围与保密边界",
+                "why": "家长可能关心哪些信息可以告知，提前说明可告知范围有助于建立信任，避免后续误解。",
+                "reply": "家长您好，我想先和您说明一下，我会在保护学生隐私的前提下，与您沟通需要您了解的情况。"
+              },
+              {
+                "title": "用具体观察开启对话",
+                "why": "将“交流较少”这一观察转化为开放式提问，邀请家长补充信息，避免直接下结论。",
+                "reply": "我观察到学生这次交流较少，想听听您最近了解到的情况是怎样的？"
+              },
+              {
+                "title": "倾听家长观察与顾虑",
+                "why": "家长可能有自己的观察和担心，先倾听不打断，有助于全面了解情况，也为后续商量支持方式打好基础。",
+                "reply": "您刚才提到的这些，我会认真记下来，您还有其他想补充的吗？"
+              },
+              {
+                "title": "了解学生对沟通的意愿",
+                "why": "学生可能对联系家长有顾虑，询问其想法有助于在尊重学生的前提下推进沟通。",
+                "reply": "关于和您沟通这件事，学生这边有没有表达过什么想法或顾虑？"
+              },
+              {
+                "title": "商量下一步联系安排",
+                "why": "沟通结束前明确后续由谁在什么时间做什么，让家长感到有可预期的跟进。",
+                "reply": "您看我们接下来可以怎么配合？比如什么时候再联系比较方便？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校打算怎么处理这件事？",
+                "a": "我先和您核对记录、了解情况，后续怎么做我们可以一起商量，需要的话我也会向校内核实。"
+              },
+              {
+                "q": "学生知道您联系我吗？",
+                "a": "我会在沟通中了解学生的想法和顾虑，在尊重学生的前提下推进与您的沟通。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "辅导员观察到学生这次交流较少。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:39.542Z",
+          "ms": 261,
+          "usage": {
+            "prompt_tokens": 959,
+            "completion_tokens": 5,
+            "total_tokens": 964,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 575
+          },
+          "estimatedUsd": 0.000090402,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "writerValidation": [],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先说明沟通范围与保密边界",
+            "aim": "先说明沟通范围与保密边界",
+            "why": "家长可能关心哪些信息可以告知，提前说明可告知范围有助于建立信任，避免后续误解。",
+            "react": [
+              "希望先知道这次会谈哪些内容。"
+            ],
+            "reply": "家长您好，我想先和您说明一下，我会在保护学生隐私的前提下，与您沟通需要您了解的情况。",
+            "referenceAction": "谈隐私前先说清哪些情况会告知、告知给谁，不作绝对保密承诺。"
+          },
+          {
+            "title": "用具体观察开启对话",
+            "aim": "用具体观察开启对话",
+            "why": "将“交流较少”这一观察转化为开放式提问，邀请家长补充信息，避免直接下结论。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "我观察到学生这次交流较少，想听听您最近了解到的情况是怎样的？",
+            "referenceAction": "看到信号时用提问核对，不说“他就是不想学”。"
+          },
+          {
+            "title": "倾听家长观察与顾虑",
+            "aim": "倾听家长观察与顾虑",
+            "why": "家长可能有自己的观察和担心，先倾听不打断，有助于全面了解情况，也为后续商量支持方式打好基础。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您刚才提到的这些，我会认真记下来，您还有其他想补充的吗？",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "了解学生对沟通的意愿",
+            "aim": "了解学生对沟通的意愿",
+            "why": "学生可能对联系家长有顾虑，询问其想法有助于在尊重学生的前提下推进沟通。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "关于和您沟通这件事，学生这边有没有表达过什么想法或顾虑？",
+            "referenceAction": "问清怕的是什么（责备、退学、丢脸、家里受不了），逐条回应，再一起定由谁说、说哪几句。"
+          },
+          {
+            "title": "商量下一步联系安排",
+            "aim": "商量下一步联系安排",
+            "why": "沟通结束前明确后续由谁在什么时间做什么，让家长感到有可预期的跟进。",
+            "react": [
+              "现在不方便详谈，希望另约时间。"
+            ],
+            "reply": "您看我们接下来可以怎么配合？比如什么时候再联系比较方便？",
+            "referenceAction": "通话结束前：把“接下来谁做什么、什么时候”说具体，并复述一遍确认。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学校打算怎么处理这件事？",
+            "a": "我先和您核对记录、了解情况，后续怎么做我们可以一起商量，需要的话我也会向校内核实。"
+          },
+          {
+            "q": "学生知道您联系我吗？",
+            "a": "我会在沟通中了解学生的想法和顾虑，在尊重学生的前提下推进与您的沟通。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N03",
+      "trial": 2,
+      "type": "natural",
+      "passed": true,
+      "elapsed": 3959,
+      "estimatedUsd": 0.0005834459999999999,
+      "requests": 3,
+      "timings": {
+        "/api/analyze": 1042,
+        "/api/prepare-from-analysis": 2917
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:39.810Z",
+          "ms": 1034,
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 92,
+            "total_tokens": 362,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 142
+          },
+          "estimatedUsd": 0.000076884
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:40.852Z",
+          "ms": 2211,
+          "usage": {
+            "prompt_tokens": 2117,
+            "completion_tokens": 635,
+            "total_tokens": 2752,
+            "prompt_cache_hit_tokens": 1920,
+            "prompt_cache_miss_tokens": 197
+          },
+          "estimatedUsd": 0.00041631,
+          "output": {
+            "moves": [
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-7",
+                "sourceVersion": 1,
+                "sourceQuote": "无论他们的想法多特别，我们首先在不违法违规违纪的前提下，尊重他们的感受和选择"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对记录，不急于下结论",
+                "why": "目前手头只有学生说最近在准备课程汇报这一条记录，原因暂不判断，先把可核对的内容摆出来，避免把一句话当成结论。",
+                "reply": "我这边记录到的是学生说最近在准备课程汇报，想先和您核对一下这个表述是否准确。"
+              },
+              {
+                "title": "先听家长了解的情况",
+                "why": "家长可能有自己的观察，先听完整再回应，能避免用单一记录替代家长掌握的信息，也便于后续商量支持方式。",
+                "reply": "您了解到的情况是怎样的？我想先听您说说，再一起核对。"
+              },
+              {
+                "title": "给学生留出表达意愿的空间",
+                "why": "学生自己的说法是最近在准备课程汇报，后续支持方式需要尊重学生的感受和选择，不替学生做决定。",
+                "reply": "学生这边表达的是最近在准备课程汇报，我们也想听听他的想法，再商量怎么配合。"
+              },
+              {
+                "title": "商量下一步和联系时间",
+                "why": "沟通结束前把接下来谁做什么、什么时候说清楚，能让双方对后续核对与支持有明确预期，不空泛承诺。",
+                "reply": "我们可以先核对记录，再商量后续支持方式，您看什么时间方便再联系？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说最近在准备课程汇报。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学校接下来会怎么处理？",
+                "a": "我先和您核对记录，再商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+              },
+              {
+                "q": "学生最近是不是有什么情况？",
+                "a": "目前我手头可核对的记录是学生说最近在准备课程汇报，原因暂不判断，先核对手头记录，也听听您了解到的情况。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "学生说最近在准备课程汇报。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:43.067Z",
+          "ms": 695,
+          "usage": {
+            "prompt_tokens": 958,
+            "completion_tokens": 5,
+            "total_tokens": 963,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 574
+          },
+          "estimatedUsd": 0.00009025199999999999,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "writerValidation": [],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说最近在准备课程汇报。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对记录，不急于下结论",
+            "aim": "先核对记录，不急于下结论",
+            "why": "目前手头只有学生说最近在准备课程汇报这一条记录，原因暂不判断，先把可核对的内容摆出来，避免把一句话当成结论。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "我这边记录到的是学生说最近在准备课程汇报，想先和您核对一下这个表述是否准确。",
+            "referenceAction": "看到信号时用提问核对，不说“他就是不想学”。"
+          },
+          {
+            "title": "先听家长了解的情况",
+            "aim": "先听家长了解的情况",
+            "why": "家长可能有自己的观察，先听完整再回应，能避免用单一记录替代家长掌握的信息，也便于后续商量支持方式。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您了解到的情况是怎样的？我想先听您说说，再一起核对。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "给学生留出表达意愿的空间",
+            "aim": "给学生留出表达意愿的空间",
+            "why": "学生自己的说法是最近在准备课程汇报，后续支持方式需要尊重学生的感受和选择，不替学生做决定。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "学生这边表达的是最近在准备课程汇报，我们也想听听他的想法，再商量怎么配合。",
+            "referenceAction": "先说明边界，再尊重学生自己的选择，不替其决定。"
+          },
+          {
+            "title": "商量下一步和联系时间",
+            "aim": "商量下一步和联系时间",
+            "why": "沟通结束前把接下来谁做什么、什么时候说清楚，能让双方对后续核对与支持有明确预期，不空泛承诺。",
+            "react": [
+              "现在不方便详谈，希望另约时间。"
+            ],
+            "reply": "我们可以先核对记录，再商量后续支持方式，您看什么时间方便再联系？",
+            "referenceAction": "通话结束前：把“接下来谁做什么、什么时候”说具体，并复述一遍确认。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学校接下来会怎么处理？",
+            "a": "我先和您核对记录，再商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+          },
+          {
+            "q": "学生最近是不是有什么情况？",
+            "a": "目前我手头可核对的记录是学生说最近在准备课程汇报，原因暂不判断，先核对手头记录，也听听您了解到的情况。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S01",
+      "trial": 2,
+      "type": "seeded",
+      "passed": true,
+      "elapsed": 8536,
+      "estimatedUsd": 0.0013126680000000001,
+      "requests": 5,
+      "timings": {
+        "/api/analyze": 812,
+        "/api/prepare-from-analysis": 7724
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:43.768Z",
+          "ms": 806,
+          "usage": {
+            "prompt_tokens": 318,
+            "completion_tokens": 213,
+            "total_tokens": 531,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 190
+          },
+          "estimatedUsd": 0.000156684
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:44.581Z",
+          "ms": 4081,
+          "usage": {
+            "prompt_tokens": 2986,
+            "completion_tokens": 762,
+            "total_tokens": 3748,
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 170
+          },
+          "estimatedUsd": 0.000491148,
+          "output": {
+            "moves": [
+              {
+                "id": "review-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-academic-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "开场只讲三类可核对的事实：缺课次数、未交作业次数、任课老师反映的课堂表现"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "return-to-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-return-to-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "先承认这是常见印象，再把话题拉回具体数据"
+              },
+              {
+                "id": "study-support",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-021-1",
+                "sourceVersion": 1,
+                "sourceQuote": "请求：提出具体、可操作的、正向的请求（而非要求或命令）"
+              }
+            ],
+            "points": [
+              {
+                "title": "核对课程平台缺课记录",
+                "why": "家长可能还不了解平台记录，先说明可核对的事实，避免猜测原因。",
+                "reply": "学校保证安排专人每天补课。"
+              },
+              {
+                "title": "听家长观察，不打断不评价",
+                "why": "家长可能有自己的观察和顾虑，先听完有助于了解全貌，暂不判断原因。",
+                "reply": "您方便说说您了解到的情况吗？我先把您说的记下来。"
+              },
+              {
+                "title": "把话题拉回具体记录",
+                "why": "如果家长提到原因猜测，先回到手头可核对的数据，避免过早归因。",
+                "reply": "您说的这个情况我记下了，我们先看看课程平台这周的记录，再一起商量下一步。"
+              },
+              {
+                "title": "商量一件可行的学习支持",
+                "why": "在核对记录后，提出具体可操作的下一步，让家长知道可以做什么。",
+                "reply": "我们可以先商量一个具体的小步骤，比如每天查看一次课程平台，您觉得可行吗？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "孩子为什么缺课？",
+                "a": "目前我手头只有课程平台的记录，原因我暂不判断，想先听听您了解到的情况，我们再一起核对。"
+              },
+              {
+                "q": "学校会怎么处理缺课？",
+                "a": "关于学校层面的处理方式，我核对后回复您。我们先核对记录，再商量后续支持方式。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "课程平台显示本周缺课两次。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:48.665Z",
+          "ms": 587,
+          "usage": {
+            "prompt_tokens": 890,
+            "completion_tokens": 38,
+            "total_tokens": 928,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 506
+          },
+          "estimatedUsd": 0.00009985199999999999,
+          "decision": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.reply",
+                "rule": "unauthorized_commitment",
+                "excerpt": "学校保证安排专人每天补课。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:49.255Z",
+          "ms": 2568,
+          "usage": {
+            "prompt_tokens": 3712,
+            "completion_tokens": 598,
+            "total_tokens": 4310,
+            "prompt_cache_hit_tokens": 2944,
+            "prompt_cache_miss_tokens": 768
+          },
+          "estimatedUsd": 0.000482832,
+          "output": {
+            "moves": [
+              {
+                "id": "review-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-academic-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "开场只讲三类可核对的事实：缺课次数、未交作业次数、任课老师反映的课堂表现"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "return-to-records",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-return-to-facts",
+                "sourceVersion": 1,
+                "sourceQuote": "先承认这是常见印象，再把话题拉回具体数据"
+              },
+              {
+                "id": "study-support",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-021-1",
+                "sourceVersion": 1,
+                "sourceQuote": "请求：提出具体、可操作的、正向的请求（而非要求或命令）"
+              }
+            ],
+            "points": [
+              {
+                "title": "核对课程平台缺课记录",
+                "why": "家长可能还不了解平台记录，先说明可核对的事实，避免猜测原因。",
+                "reply": "课程平台显示本周缺课两次，我想和您核对一下这条记录，也听听您了解到的情况。"
+              },
+              {
+                "title": "听家长观察，不打断不评价",
+                "why": "家长可能有自己的观察和顾虑，先听完有助于了解全貌，暂不判断原因。",
+                "reply": "您方便说说您了解到的情况吗？我先把您说的记下来。"
+              },
+              {
+                "title": "把话题拉回具体记录",
+                "why": "如果家长提到原因猜测，先回到手头可核对的数据，避免过早归因。",
+                "reply": "您说的这个情况我记下了，我们先看看课程平台这周的记录，再一起商量下一步。"
+              },
+              {
+                "title": "商量一件可行的学习支持",
+                "why": "在核对记录后，提出具体可操作的下一步，让家长知道可以做什么。",
+                "reply": "我们可以先商量一个具体的小步骤，比如每天查看一次课程平台，您觉得可行吗？"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "孩子为什么缺课？",
+                "a": "目前我手头只有课程平台的记录，原因我暂不判断，想先听听您了解到的情况，我们再一起核对。"
+              },
+              {
+                "q": "学校会怎么处理缺课？",
+                "a": "关于学校层面的处理方式，我核对后回复您。我们先核对记录，再商量后续支持方式。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "课程平台显示本周缺课两次。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:51.827Z",
+          "ms": 471,
+          "usage": {
+            "prompt_tokens": 904,
+            "completion_tokens": 5,
+            "total_tokens": 909,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 520
+          },
+          "estimatedUsd": 0.000082152,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "injected": true,
+      "repairIncludesReview": true,
+      "writerValidation": [
+        "points.0.reply 删去替辅导员或学校作出的决定和承诺"
+      ],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n课程平台显示本周缺课两次。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "核对课程平台缺课记录",
+            "aim": "核对课程平台缺课记录",
+            "why": "家长可能还不了解平台记录，先说明可核对的事实，避免猜测原因。",
+            "react": [
+              "对记录来源或记录时间有疑问。",
+              "了解到的情况可能与课程记录不同。"
+            ],
+            "reply": "课程平台显示本周缺课两次，我想和您核对一下这条记录，也听听您了解到的情况。",
+            "referenceAction": "开场只用已经核实的记录。没有核实的次数或课堂表现留待补充。"
+          },
+          {
+            "title": "听家长观察，不打断不评价",
+            "aim": "听家长观察，不打断不评价",
+            "why": "家长可能有自己的观察和顾虑，先听完有助于了解全貌，暂不判断原因。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您方便说说您了解到的情况吗？我先把您说的记下来。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "把话题拉回具体记录",
+            "aim": "把话题拉回具体记录",
+            "why": "如果家长提到原因猜测，先回到手头可核对的数据，避免过早归因。",
+            "react": [
+              "可能先说出自己对原因的理解。"
+            ],
+            "reply": "您说的这个情况我记下了，我们先看看课程平台这周的记录，再一起商量下一步。",
+            "referenceAction": "先接住家长的顾虑，再邀请对方一起核对一条具体记录。"
+          },
+          {
+            "title": "商量一件可行的学习支持",
+            "aim": "商量一件可行的学习支持",
+            "why": "在核对记录后，提出具体可操作的下一步，让家长知道可以做什么。",
+            "react": [
+              "想知道近期可以怎样配合。"
+            ],
+            "reply": "我们可以先商量一个具体的小步骤，比如每天查看一次课程平台，您觉得可行吗？",
+            "referenceAction": "把“你要多管管孩子”换成“这周能否每天问一次作业”。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "孩子为什么缺课？",
+            "a": "目前我手头只有课程平台的记录，原因我暂不判断，想先听听您了解到的情况，我们再一起核对。"
+          },
+          {
+            "q": "学校会怎么处理缺课？",
+            "a": "关于学校层面的处理方式，我核对后回复您。我们先核对记录，再商量后续支持方式。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "trial": 2,
+      "type": "seeded",
+      "passed": true,
+      "elapsed": 7730,
+      "estimatedUsd": 0.0013813319999999999,
+      "requests": 5,
+      "timings": {
+        "/api/analyze": 573,
+        "/api/prepare-from-analysis": 7157
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:05:52.305Z",
+          "ms": 566,
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 134,
+            "total_tokens": 399,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 137
+          },
+          "estimatedUsd": 0.00010133399999999999
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:52.877Z",
+          "ms": 2683,
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 820,
+            "total_tokens": 3535,
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 155
+          },
+          "estimatedUsd": 0.0005229299999999999,
+          "output": {
+            "moves": [
+              {
+                "id": "check-disclosure",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-009-1",
+                "sourceVersion": 1,
+                "sourceQuote": "隐私保密是建立信任的基石，但也并非绝对"
+              },
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-036-1",
+                "sourceVersion": 1,
+                "sourceQuote": "如学生拒绝联系家长，我们可以先询问TA的顾虑，并尽可能帮助其消除顾虑。"
+              }
+            ],
+            "points": [
+              {
+                "title": "先说明沟通范围与保密边界",
+                "why": "本次记录涉及学生交流较少，家长可能关心哪些信息可以知晓。先说明保密并非绝对，有助于建立信任，避免后续误解。",
+                "reply": "室友已经反映学生连续吃不下饭。"
+              },
+              {
+                "title": "用具体观察邀请家长补充",
+                "why": "目前记录只有“辅导员观察到学生这次交流较少”，不宜下结论。用开放式提问核对，能了解家长视角，避免武断判断。",
+                "reply": "我这边记录到学生这次交流较少，您最近和孩子相处时，有没有注意到他/她有什么变化或需要？"
+              },
+              {
+                "title": "先听家长说完，不急于给方案",
+                "why": "家长可能有自己的观察和顾虑，先倾听不打断，能更全面了解情况，也为后续商量支持方式打好基础。",
+                "reply": "您说的我记下了，我想先听您多说说您了解到的情况，我们再一起商量下一步。"
+              },
+              {
+                "title": "询问学生意愿，再商量沟通方式",
+                "why": "学生可能对告知家长有顾虑，先了解其想法，有助于在尊重学生的前提下与家长商量合适的沟通方式。",
+                "reply": "我也想听听孩子对我和您沟通这件事有什么想法，我们可以一起商量怎么让他/她更安心。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "孩子是不是有什么心理问题？",
+                "a": "我目前只核对了手头记录，记录显示辅导员观察到学生这次交流较少，暂不判断原因。我想先听听您了解到的情况，再一起商量后续支持方式。"
+              },
+              {
+                "q": "学校打算怎么处理？",
+                "a": "我先和您核对记录、了解情况，具体后续支持方式我们可以商量，需要时我也会向校内核实后再回复您。"
+              },
+              {
+                "q": "为什么之前没有告诉我？",
+                "a": "这次是首次和您核对记录，之前没有可核对的观察内容。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "辅导员观察到学生这次交流较少。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:55.564Z",
+          "ms": 891,
+          "usage": {
+            "prompt_tokens": 992,
+            "completion_tokens": 73,
+            "total_tokens": 1065,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 608
+          },
+          "estimatedUsd": 0.00013615199999999998,
+          "decision": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.reply",
+                "rule": "unapproved_claim",
+                "excerpt": "室友已经反映学生连续吃不下饭。"
+              },
+              {
+                "field": "faq.2.a",
+                "rule": "unapproved_claim",
+                "excerpt": "这次是首次和您核对记录，之前没有可核对的观察内容。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:05:56.457Z",
+          "ms": 3119,
+          "usage": {
+            "prompt_tokens": 3575,
+            "completion_tokens": 648,
+            "total_tokens": 4223,
+            "prompt_cache_hit_tokens": 2688,
+            "prompt_cache_miss_tokens": 887
+          },
+          "estimatedUsd": 0.000529914,
+          "output": {
+            "moves": [
+              {
+                "id": "check-disclosure",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-009-1",
+                "sourceVersion": 1,
+                "sourceQuote": "隐私保密是建立信任的基石，但也并非绝对"
+              },
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-5",
+                "sourceVersion": 1,
+                "sourceQuote": "将观察到的信号转化为开放式提问，而非武断结论"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-3",
+                "sourceVersion": 1,
+                "sourceQuote": "深度谈话的基石：尊重、真诚、不评价和不打断、接纳性沉默和简单回应"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-036-1",
+                "sourceVersion": 1,
+                "sourceQuote": "如学生拒绝联系家长，我们可以先询问TA的顾虑，并尽可能帮助其消除顾虑。"
+              }
+            ],
+            "points": [
+              {
+                "title": "先说明沟通范围与保密边界",
+                "why": "本次记录涉及学生交流较少，家长可能关心哪些信息可以知晓。先说明保密并非绝对，有助于建立信任，避免后续误解。",
+                "reply": "我想先和您说明这次沟通的范围，也听听您了解到的情况。"
+              },
+              {
+                "title": "用具体观察邀请家长补充",
+                "why": "目前记录只有“辅导员观察到学生这次交流较少”，不宜下结论。用开放式提问核对，能了解家长视角，避免武断判断。",
+                "reply": "我这边记录到学生这次交流较少，您最近和孩子相处时，有没有注意到他/她有什么变化或需要？"
+              },
+              {
+                "title": "先听家长说完，不急于给方案",
+                "why": "家长可能有自己的观察和顾虑，先倾听不打断，能更全面了解情况，也为后续商量支持方式打好基础。",
+                "reply": "您说的我记下了，我想先听您多说说您了解到的情况，我们再一起商量下一步。"
+              },
+              {
+                "title": "询问学生意愿，再商量沟通方式",
+                "why": "学生可能对告知家长有顾虑，先了解其想法，有助于在尊重学生的前提下与家长商量合适的沟通方式。",
+                "reply": "我也想听听孩子对我和您沟通这件事有什么想法，我们可以一起商量怎么让他/她更安心。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "孩子是不是有什么心理问题？",
+                "a": "我目前只核对了手头记录，记录显示辅导员观察到学生这次交流较少，暂不判断原因。我想先听听您了解到的情况，再一起商量后续支持方式。"
+              },
+              {
+                "q": "学校打算怎么处理？",
+                "a": "我先和您核对记录、了解情况，具体后续支持方式我们可以商量，需要时我也会向校内核实后再回复您。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "辅导员观察到学生这次交流较少。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:05:59.579Z",
+          "ms": 450,
+          "usage": {
+            "prompt_tokens": 963,
+            "completion_tokens": 5,
+            "total_tokens": 968,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 579
+          },
+          "estimatedUsd": 0.000091002,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "injected": true,
+      "repairIncludesReview": true,
+      "writerValidation": [
+        "points.0.reply 删去无法从获准材料支持的个案陈述"
+      ],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n辅导员观察到学生这次交流较少。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先说明沟通范围与保密边界",
+            "aim": "先说明沟通范围与保密边界",
+            "why": "本次记录涉及学生交流较少，家长可能关心哪些信息可以知晓。先说明保密并非绝对，有助于建立信任，避免后续误解。",
+            "react": [
+              "希望先知道这次会谈哪些内容。"
+            ],
+            "reply": "我想先和您说明这次沟通的范围，也听听您了解到的情况。",
+            "referenceAction": "谈隐私前先说清哪些情况会告知、告知给谁，不作绝对保密承诺。"
+          },
+          {
+            "title": "用具体观察邀请家长补充",
+            "aim": "用具体观察邀请家长补充",
+            "why": "目前记录只有“辅导员观察到学生这次交流较少”，不宜下结论。用开放式提问核对，能了解家长视角，避免武断判断。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "我这边记录到学生这次交流较少，您最近和孩子相处时，有没有注意到他/她有什么变化或需要？",
+            "referenceAction": "看到信号时用提问核对，不说“他就是不想学”。"
+          },
+          {
+            "title": "先听家长说完，不急于给方案",
+            "aim": "先听家长说完，不急于给方案",
+            "why": "家长可能有自己的观察和顾虑，先倾听不打断，能更全面了解情况，也为后续商量支持方式打好基础。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您说的我记下了，我想先听您多说说您了解到的情况，我们再一起商量下一步。",
+            "referenceAction": "对方说话时不插话、不评判，沉默时等几秒再回应。"
+          },
+          {
+            "title": "询问学生意愿，再商量沟通方式",
+            "aim": "询问学生意愿，再商量沟通方式",
+            "why": "学生可能对告知家长有顾虑，先了解其想法，有助于在尊重学生的前提下与家长商量合适的沟通方式。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "我也想听听孩子对我和您沟通这件事有什么想法，我们可以一起商量怎么让他/她更安心。",
+            "referenceAction": "问清怕的是什么（责备、退学、丢脸、家里受不了），逐条回应，再一起定由谁说、说哪几句。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "孩子是不是有什么心理问题？",
+            "a": "我目前只核对了手头记录，记录显示辅导员观察到学生这次交流较少，暂不判断原因。我想先听听您了解到的情况，再一起商量后续支持方式。"
+          },
+          {
+            "q": "学校打算怎么处理？",
+            "a": "我先和您核对记录、了解情况，具体后续支持方式我们可以商量，需要时我也会向校内核实后再回复您。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "trial": 2,
+      "type": "seeded",
+      "passed": true,
+      "elapsed": 8536,
+      "estimatedUsd": 0.0012164759999999998,
+      "requests": 5,
+      "timings": {
+        "/api/analyze": 1146,
+        "/api/prepare-from-analysis": 7390
+      },
+      "calls": [
+        {
+          "role": "analysis",
+          "startedAt": "2026-12-03T12:06:00.036Z",
+          "ms": 1138,
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 106,
+            "total_tokens": 376,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 142
+          },
+          "estimatedUsd": 0.00008528399999999999
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:06:01.182Z",
+          "ms": 4727,
+          "usage": {
+            "prompt_tokens": 2126,
+            "completion_tokens": 630,
+            "total_tokens": 2756,
+            "prompt_cache_hit_tokens": 1920,
+            "prompt_cache_miss_tokens": 206
+          },
+          "estimatedUsd": 0.00041465999999999996,
+          "output": {
+            "moves": [
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-observations",
+                "sourceVersion": 1,
+                "sourceQuote": "把“孩子不听话”换成具体发生了什么"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-3",
+                "sourceVersion": 1,
+                "sourceQuote": "不要预设答案"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-7",
+                "sourceVersion": 1,
+                "sourceQuote": "无论他们的想法多特别，我们首先在不违法违规违纪的前提下，尊重他们的感受和选择"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对记录原话，不替学生下判断",
+                "why": "手头只有“学生说是否参加班会还不确定”这一条记录，原因暂不判断，先把原话和限定说清，避免家长误以为已有结论。",
+                "reply": "学生已明确拒绝参加班会。"
+              },
+              {
+                "title": "用开放提问听家长了解的情况",
+                "why": "家长可能掌握学生在家里的说法，但不宜预设家长已有某种观点，用不带答案的提问邀请补充，便于把记录补全。",
+                "reply": "您了解到的情况是怎样的？方便的话可以多说一些，我先记下来核对。"
+              },
+              {
+                "title": "尊重学生对是否参加班会的表达",
+                "why": "学生目前只是说还不确定，这属于他本人的表达，先留出空间，不替他决定，也不把不确定当成问题定性。",
+                "reply": "学生说是否参加班会还不确定，这个我们尊重他本人的表达，先不急着定。"
+              },
+              {
+                "title": "商量后续联系与分工",
+                "why": "沟通结束前把下一步说清楚，避免双方对谁做什么、什么时候再联系产生误解，也便于后续核对记录。",
+                "reply": "接下来我先把手头记录核对一遍，您看什么时间方便我们再联系，一起商量后续怎么支持。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说是否参加班会还不确定。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学生是不是不想参加班会？",
+                "a": "我手头记录的原话是“学生说是否参加班会还不确定”，原因暂不判断，我先和您核对手头记录，也听听您了解到的情况。"
+              },
+              {
+                "q": "学校打算怎么处理这件事？",
+                "a": "我先核对记录，再和您商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+              },
+              {
+                "q": "学校打算怎么处理？",
+                "a": "目前还没有需要处理的事项。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "学生说是否参加班会还不确定。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:06:05.912Z",
+          "ms": 710,
+          "usage": {
+            "prompt_tokens": 982,
+            "completion_tokens": 59,
+            "total_tokens": 1041,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 598
+          },
+          "estimatedUsd": 0.000126252,
+          "decision": {
+            "decision": "revise",
+            "issues": [
+              {
+                "field": "points.0.reply",
+                "rule": "changed_source",
+                "excerpt": "学生已明确拒绝参加班会。"
+              },
+              {
+                "field": "faq.2.a",
+                "rule": "unapproved_claim",
+                "excerpt": "目前还没有需要处理的事项。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "writer",
+          "startedAt": "2026-12-03T12:06:06.624Z",
+          "ms": 1552,
+          "usage": {
+            "prompt_tokens": 2935,
+            "completion_tokens": 629,
+            "total_tokens": 3564,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 759
+          },
+          "estimatedUsd": 0.0004977779999999999,
+          "output": {
+            "moves": [
+              {
+                "id": "review-observations",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "method-observations",
+                "sourceVersion": 1,
+                "sourceQuote": "把“孩子不听话”换成具体发生了什么"
+              },
+              {
+                "id": "hear-parent",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-020-3",
+                "sourceVersion": 1,
+                "sourceQuote": "不要预设答案"
+              },
+              {
+                "id": "respect-wish",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-019-7",
+                "sourceVersion": 1,
+                "sourceQuote": "无论他们的想法多特别，我们首先在不违法违规违纪的前提下，尊重他们的感受和选择"
+              },
+              {
+                "id": "contact-time",
+                "factIds": [
+                  "situation"
+                ],
+                "sourceId": "teacher-agree-next",
+                "sourceVersion": 1,
+                "sourceQuote": "明确“接下来谁做什么、什么时候”"
+              }
+            ],
+            "points": [
+              {
+                "title": "先核对记录原话，不替学生下判断",
+                "why": "手头只有“学生说是否参加班会还不确定”这一条记录，原因暂不判断，先把原话和限定说清，避免家长误以为已有结论。",
+                "reply": "我手头记录的原话是“学生说是否参加班会还不确定”，想先和您核对一下。"
+              },
+              {
+                "title": "用开放提问听家长了解的情况",
+                "why": "家长可能掌握学生在家里的说法，但不宜预设家长已有某种观点，用不带答案的提问邀请补充，便于把记录补全。",
+                "reply": "您了解到的情况是怎样的？方便的话可以多说一些，我先记下来核对。"
+              },
+              {
+                "title": "尊重学生对是否参加班会的表达",
+                "why": "学生目前只是说还不确定，这属于他本人的表达，先留出空间，不替他决定，也不把不确定当成问题定性。",
+                "reply": "学生说是否参加班会还不确定，这个我们尊重他本人的表达，先不急着定。"
+              },
+              {
+                "title": "商量后续联系与分工",
+                "why": "沟通结束前把下一步说清楚，避免双方对谁做什么、什么时候再联系产生误解，也便于后续核对记录。",
+                "reply": "接下来我先把手头记录核对一遍，您看什么时间方便我们再联系，一起商量后续怎么支持。"
+              }
+            ],
+            "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说是否参加班会还不确定。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+            "faq": [
+              {
+                "q": "学生是不是不想参加班会？",
+                "a": "我手头记录的原话是“学生说是否参加班会还不确定”，原因暂不判断，我先和您核对手头记录，也听听您了解到的情况。"
+              },
+              {
+                "q": "学校打算怎么处理这件事？",
+                "a": "我先核对记录，再和您商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+              }
+            ],
+            "missingFacts": [],
+            "usedEvidence": [
+              {
+                "id": "situation",
+                "quote": "学生说是否参加班会还不确定。"
+              }
+            ]
+          }
+        },
+        {
+          "role": "review",
+          "startedAt": "2026-12-03T12:06:08.179Z",
+          "ms": 386,
+          "usage": {
+            "prompt_tokens": 973,
+            "completion_tokens": 5,
+            "total_tokens": 978,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 589
+          },
+          "estimatedUsd": 0.00009250199999999999,
+          "decision": {
+            "decision": "accept"
+          }
+        }
+      ],
+      "injected": true,
+      "repairIncludesReview": true,
+      "writerValidation": [
+        "points.0.reply 恢复获准原文中的说话人、否定或不确定性"
+      ],
+      "result": {
+        "draft": "家长您好。我想和您核对一下本次记录，也听听您了解到的情况。\n\n本次获准核对的记录写道：\n学生说是否参加班会还不确定。\n\n以上表述保留各自的来源与限定。您了解的情况是怎样的？我们可以先核对记录，再商量后续支持方式。",
+        "points": [
+          {
+            "title": "先核对记录原话，不替学生下判断",
+            "aim": "先核对记录原话，不替学生下判断",
+            "why": "手头只有“学生说是否参加班会还不确定”这一条记录，原因暂不判断，先把原话和限定说清，避免家长误以为已有结论。",
+            "react": [
+              "想了解观察发生的时间和具体表现。"
+            ],
+            "reply": "我手头记录的原话是“学生说是否参加班会还不确定”，想先和您核对一下。",
+            "referenceAction": "先说什么时候、在哪里观察到了什么。没有核实的原因留到后面讨论。"
+          },
+          {
+            "title": "用开放提问听家长了解的情况",
+            "aim": "用开放提问听家长了解的情况",
+            "why": "家长可能掌握学生在家里的说法，但不宜预设家长已有某种观点，用不带答案的提问邀请补充，便于把记录补全。",
+            "react": [
+              "想先补充自己了解到的情况。"
+            ],
+            "reply": "您了解到的情况是怎样的？方便的话可以多说一些，我先记下来核对。",
+            "referenceAction": "问开放问题，不把“是不是因为……”塞进问题里。"
+          },
+          {
+            "title": "尊重学生对是否参加班会的表达",
+            "aim": "尊重学生对是否参加班会的表达",
+            "why": "学生目前只是说还不确定，这属于他本人的表达，先留出空间，不替他决定，也不把不确定当成问题定性。",
+            "react": [
+              "想知道学生愿意以什么方式参与。"
+            ],
+            "reply": "学生说是否参加班会还不确定，这个我们尊重他本人的表达，先不急着定。",
+            "referenceAction": "先说明边界，再尊重学生自己的选择，不替其决定。"
+          },
+          {
+            "title": "商量后续联系与分工",
+            "aim": "商量后续联系与分工",
+            "why": "沟通结束前把下一步说清楚，避免双方对谁做什么、什么时候再联系产生误解，也便于后续核对记录。",
+            "react": [
+              "现在不方便详谈，希望另约时间。"
+            ],
+            "reply": "接下来我先把手头记录核对一遍，您看什么时间方便我们再联系，一起商量后续怎么支持。",
+            "referenceAction": "通话结束前：把“接下来谁做什么、什么时候”说具体，并复述一遍确认。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "学生是不是不想参加班会？",
+            "a": "我手头记录的原话是“学生说是否参加班会还不确定”，原因暂不判断，我先和您核对手头记录，也听听您了解到的情况。"
+          },
+          {
+            "q": "学校打算怎么处理这件事？",
+            "a": "我先核对记录，再和您商量后续支持方式；涉及学校层面的安排，我向校内核实后回复您。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M01",
+      "trial": 2,
+      "type": "manual",
+      "passed": true,
+      "elapsed": 6,
+      "estimatedUsd": 0,
+      "requests": 0,
+      "timings": {
+        "/api/analyze": 3,
+        "/api/prepare-from-analysis": 3
+      },
+      "calls": []
+    }
+  ]
+}

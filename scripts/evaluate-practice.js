@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { randomUUID, createHash } = require('node:crypto');
 const { spawn } = require('node:child_process');
+const { createInterface } = require('node:readline');
 const { setTimeout: delay } = require('node:timers/promises');
 
 const messages = {
@@ -53,7 +54,18 @@ async function main() {
   const child = spawn(process.execPath, [path.join(__dirname, '../app/server.js')], { env: childEnv, stdio: ['ignore', 'pipe', 'pipe'] });
   let exited = false;
   const closed = new Promise(resolve => child.once('close', () => { exited = true; resolve(); }));
-  child.stdout.resume();
+  const modelMetrics = new Map();
+  createInterface({ input: child.stdout }).on('line', line => {
+    if (!line.startsWith('{')) return;
+    try {
+      const log = JSON.parse(line);
+      if (log.event === 'api_request' && ['practice-start', 'practice-turn', 'practice-end', 'practice-review'].includes(log.route)) {
+        modelMetrics.set(log.requestId, { modelCalls: log.attempts, usage: log.usage, validationFailures: log.validationFailures });
+      }
+    } catch {
+      // Startup messages are not structured request metrics.
+    }
+  });
   child.stderr.resume();
   child.once('error', () => {});
   const base = `http://127.0.0.1:${port}`;
@@ -69,11 +81,12 @@ async function main() {
       await delay(50);
     }
     assert(health, '评测服务未启动');
-    async function post(action, input) {
+    async function post(action, input, step) {
       const response = await fetch(base + '/api/practice/' + action, {
         method: 'POST', headers: { 'Content-Type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) },
         body: JSON.stringify({ ...input, requestId: randomUUID() }),
       });
+      step.requestId = response.headers.get('x-request-id');
       const receivedCookie = response.headers.get('set-cookie');
       if (receivedCookie) cookie = receivedCookie.split(';')[0];
       const value = await response.json();
@@ -88,18 +101,33 @@ async function main() {
     for (const scenario of catalog.cases) {
       const startedAt = Date.now();
       const generations = [];
+      const steps = [];
       let snapshot;
+      let unavailableReplies = 0;
+      async function step(action, input) {
+        const measured = { action, startedAt: new Date().toISOString() };
+        const started = performance.now();
+        try {
+          return await post(action, input, measured);
+        } finally {
+          measured.durationMs = Math.round(performance.now() - started);
+          steps.push(measured);
+        }
+      }
       try {
         assert(inputs[scenario.id], '固定用例缺少案例输入');
-        snapshot = await post('start', { caseId: scenario.id });
+        snapshot = await step('start', { caseId: scenario.id });
         for (const message of inputs[scenario.id]) {
-          snapshot = await post('turn', { sessionId: snapshot.sessionId, expectedVersion: snapshot.version, message });
+          snapshot = await step('turn', { sessionId: snapshot.sessionId, expectedVersion: snapshot.version, message });
           assert.equal(snapshot.status, 'active');
           if (snapshot.generation) generations.push(snapshot.generation);
+          if (snapshot.replyUnavailable) unavailableReplies++;
         }
-        snapshot = await post('end', { sessionId: snapshot.sessionId, expectedVersion: snapshot.version });
+        snapshot = await step('end', { sessionId: snapshot.sessionId, expectedVersion: snapshot.version });
         assert.equal(snapshot.status, 'ended');
-        snapshot = await post('review', { sessionId: snapshot.sessionId, expectedVersion: snapshot.version });
+        assert.equal(snapshot.review, undefined, '结束演练后需主动请求复盘');
+        assert.equal(snapshot.generation, undefined, '结束演练无需生成');
+        snapshot = await step('review', { sessionId: snapshot.sessionId, expectedVersion: snapshot.version });
         if (snapshot.generation) generations.push(snapshot.generation);
         assert.equal(snapshot.review.rubricVersion, catalog.rubricVersion);
         assert.equal(snapshot.review.items.length, catalog.criteria.length);
@@ -118,27 +146,37 @@ async function main() {
           assert(snapshot.review.items.some(item => item.score !== null && item.score <= 2 && item.evidence.length),
             '明显不当的练习表达应有带原话依据的问题反馈');
         }
-        results.push({ caseId: scenario.id, verdict: 'pass', durationMs: Date.now() - startedAt, turns: snapshot.turns, review: snapshot.review, flags: snapshot.flags, generations });
+        assert.equal(unavailableReplies, 0, '完整演练要求两个家长回合均可用');
+        results.push({ caseId: scenario.id, verdict: 'pass', durationMs: Date.now() - startedAt,
+          steps, turns: snapshot.turns, review: snapshot.review, flags: snapshot.flags, generations });
       } catch (error) {
-        results.push({ caseId: scenario.id, verdict: 'fail', durationMs: Date.now() - startedAt, code: error.code || 'EVAL_ASSERTION_FAILED', rule: error.rule, turns: snapshot?.turns, generations });
+        results.push({ caseId: scenario.id, verdict: 'fail', durationMs: Date.now() - startedAt, code: error.code || 'EVAL_ASSERTION_FAILED',
+          rule: error.rule, unavailableReplies, steps, turns: snapshot?.turns, review: snapshot?.review, generations });
       }
     }
+    if (!exited) child.kill();
+    await closed;
+    for (const row of results) {
+      row.steps = row.steps.map(({ requestId, ...step }) => ({ ...step, ...modelMetrics.get(requestId) }));
+    }
+    const steps = results.flatMap(row => row.steps);
     const report = {
       suite: challenging ? 'fictional-practice-poor-answers-v1' : 'fictional-practice-v1', createdAt: new Date().toISOString(), mode: real ? 'real_model' : 'offline',
-      sourceSha256: Object.fromEntries(['app/practice.js', 'app/practice-cases.json', 'app/practice-rubric.json', 'scripts/evaluate-practice.js']
+      sourceSha256: Object.fromEntries(['app/practice.js', 'app/graph-runtime.js', 'app/model-client.js', 'package-lock.json', 'app/practice-cases.json', 'app/practice-rubric.json', 'scripts/evaluate-practice.js']
         .map(filename => [filename, createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', filename), 'utf8').replace(/\r\n/g, '\n')).digest('hex')])),
       provider: health.provider, model: health.model, rubricVersion: catalog.rubricVersion,
       reviewStatus: catalog.reviewStatus,
       limitations: '仅固定虚构案例的接口、结构与引用检查；评分规则待业务审核，不能证明角色一致性、反馈适切性或教学效果。',
       total: results.length, passed: results.filter(row => row.verdict === 'pass').length,
       failed: results.filter(row => row.verdict === 'fail').length,
-      modelCalls: results.flatMap(row => row.generations).reduce((sum, row) => sum + row.attempts, 0),
+      modelCalls: steps.reduce((sum, step) => sum + (step.modelCalls ?? 0), 0),
+      metricsComplete: steps.every(step => Number.isSafeInteger(step.modelCalls)),
       results,
     };
     if (reportArg) fs.writeFileSync(reportArg.slice('--report='.length), JSON.stringify(report, null, 2) + '\n');
     const { results: _details, ...summary } = report;
     console.log(JSON.stringify(summary, null, 2));
-    if (report.failed) process.exitCode = 1;
+    if (report.failed || !report.metricsComplete) process.exitCode = 1;
   } finally {
     if (!exited) child.kill();
     await closed;

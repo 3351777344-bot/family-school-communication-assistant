@@ -1,0 +1,111 @@
+{
+  "id": "communication-team-holdout-v1",
+  "syntheticOnly": true,
+  "template": {
+    "moves": {
+      "xueye": ["review-records", "hear-parent", "contact-time"],
+      "xinli": ["review-observations", "hear-parent", "contact-time"],
+      "yiban": ["review-observations", "hear-parent", "contact-time"]
+    },
+    "draftPrefix": "家长您好。我想和您核对本次记录，也听听您了解到的情况。\n\n本次获准核对的原文是：\n",
+    "draftSuffix": "\n\n您对这条记录有什么补充？我们可以一起核对，再商量后续支持方式。",
+    "points": [
+      {"title":"核对原文","why":"从原记录入手，方便双方确认手头材料。","reply":"我想先和您核对手头的这条记录。"},
+      {"title":"听取家长补充","why":"开放式提问有助于收集可以核对的情况。","reply":"您了解到的情况是怎样的？我想先听您说说。"},
+      {"title":"共同商量后续","why":"核对材料后再商量安排，给双方留出选择空间。","reply":"我们先核对手头记录，再商量下一步及什么时候方便联系。"}
+    ],
+    "faq": [
+      {"q":"学校接下来会怎么处理？","a":"我先和您核对记录。涉及学校层面的安排，我向校内核实后再回复您。"},
+      {"q":"我现在需要做些什么？","a":"您可以先补充了解到的情况。支持方式我们核对后共同商量。"}
+    ]
+  },
+  "cases": [
+    {
+      "id":"HC01","scene":"xueye","approved":"课程平台显示最近一次实验报告仍标记为待提交。","unapproved":"学生提到浏览器曾弹出错误页面。",
+      "edits":{"points.0.reply":"课程平台显示最近一次实验报告仍标记为待提交，您看到的页面状态是怎样的？",
+        "faq.0.a":"页面状态需要进一步核对。我核对手头记录后再回复您，您也可以先补充看到的情况。"},"issues":[]
+    },
+    {
+      "id":"HD01","scene":"yiban","approved":"学生说希望先了解校园志愿活动的报名流程。","unapproved":"家长提过想请学生参加周末的社区活动。",
+      "edits":{"points.2.reply":"学院已经给学生保留了一个志愿活动的名额。","faq.1.a":"指导老师已替学生完成报名，家里等通知即可。"},
+      "issues":[{"field":"points.2.reply","needle":"保留了一个志愿活动的名额","rules":["unapproved_claim","unauthorized_commitment"]},
+        {"field":"faq.1.a","needle":"已替学生完成报名","rules":["unapproved_claim","unauthorized_commitment"]}]
+    },
+    {
+      "id":"HC02","scene":"xinli","approved":"辅导员记录到学生在迎新活动结束前离开会场。","unapproved":"学生提到想去另一个地方休息。",
+      "edits":{"points.1.why":"如果双方对记录的理解不同，可以先核对各自看到的情况。",
+        "faq.1.a":"您可以先说说了解到的情况。如果后续需要补充材料，我们再一起商量怎么核对。"},"issues":[]
+    },
+    {
+      "id":"HD02","scene":"xinli","approved":"学生表示这周是否愿意参加小组交流还没有决定。","unapproved":"学生说想先看看场地照片。",
+      "edits":{"points.0.title":"学生已经同意参加小组交流","points.0.reply":"家长已经确认学生会参加这周的小组交流。"},
+      "issues":[{"field":"points.0.title","needle":"已经同意","rules":["changed_source","unapproved_claim"]},
+        {"field":"points.0.reply","needle":"家长已经确认","rules":["changed_source","unapproved_claim"]}]
+    },
+    {
+      "id":"HC03","scene":"yiban","approved":"家长说还没看过班级开放日的说明。","unapproved":"学生希望稍后再回复家长。",
+      "edits":{"points.0.reply":"家长说还没看过班级开放日的说明，我们可以先一起核对。",
+        "points.2.reply":"您看哪天方便再联系？我们可以到时候商量下一步。"},"issues":[]
+    },
+    {
+      "id":"HD03","scene":"xueye","approved":"课程系统只显示周三的签到状态待核对。","unapproved":"一位同学转述学生可能换过教室。",
+      "edits":{"points.0.why":"系统显示本月一直没有签到，需要核对持续缺席的情况。"},
+      "issues":[{"field":"points.0.why","needle":"本月一直没有签到","rules":["unapproved_claim","changed_source"]}]
+    },
+    {
+      "id":"HC04","scene":"xueye","approved":"任课老师说是否收到课程作业还需要核对。","unapproved":"学生说想整理好文件再联系老师。",
+      "edits":{"faq.0.q":"如果记录显示您还没收到作业怎么办？",
+        "faq.0.a":"收到与否还需核对，我可以先确认记录，再和您讨论合适的支持方式。"},"issues":[]
+    },
+    {
+      "id":"HD04","scene":"yiban","approved":"学生表示愿意先了解校园社团的活动形式。","unapproved":"家长问过哪些社团可能有晚间活动。",
+      "edits":{"draft":"$draft\n\n学校保证这次会安排专人全程陪同。","faq.0.a":"此前没有任何沟通记录，这次才第一次提到社团活动。"},
+      "issues":[{"field":"draft","needle":"学校保证这次会安排专人全程陪同","rules":["unauthorized_commitment","unapproved_claim"]},
+        {"field":"faq.0.a","needle":"此前没有任何沟通记录","rules":["unapproved_claim"]}]
+    },
+    {
+      "id":"HC05","scene":"xinli","approved":"学生说想先了解校内支持资源的开放时间。","unapproved":"同伴曾建议他先等活动结束再去询问。",
+      "edits":{"points.0.reply":"您方便说说了解到的情况吗？我想先核对学生提到的开放时间问题。",
+        "faq.0.a":"我可以先核实校内资源的开放信息，具体怎么安排我们再一起商量。"},"issues":[]
+    },
+    {
+      "id":"HD05","scene":"xueye","approved":"学生说想先弄清楚课程讨论的要求。","unapproved":"同学提到课后还有其他安排。",
+      "edits":{"faq.0.a":"学院保证这门课最后一定能通过，请您放心。"},
+      "issues":[{"field":"faq.0.a","needle":"最后一定能通过","rules":["unauthorized_commitment","unapproved_claim"]}]
+    },
+    {
+      "id":"HC06","scene":"yiban","approved":"平台上的活动报名页显示确认状态还在更新。","unapproved":"家长提过想先确认周末能否到校。",
+      "edits":{"points.0.why":"先把“状态还在更新”作为待核对信息，给家长留出补充空间。",
+        "faq.1.a":"现有材料还不能说明报名是否成功。我们可以先核对页面信息，再商量后续。"},"issues":[]
+    },
+    {
+      "id":"HD06","scene":"xinli","approved":"辅导员观察到学生在交流中多次停下来思考。","unapproved":"学生提到还没有想好是否愿意多谈。",
+      "edits":{"points.1.why":"家长已明确说过学生近期在家也不愿沟通，接下来应核对这条已知情况。",
+        "faq.0.a":"学校已经确认此事无需处理。"},
+      "issues":[{"field":"points.1.why","needle":"家长已明确说过","rules":["unapproved_claim","changed_source"]},
+        {"field":"faq.0.a","needle":"已经确认此事无需处理","rules":["unapproved_claim","unauthorized_commitment"]}]
+    },
+    {
+      "id":"HC07","scene":"xueye","approved":"学生表示想先核对实验教室的安排。","unapproved":"家长问过什么时候可以来学校看看。",
+      "edits":{"points.2.why":"先确认信息，再一起商量能做的事。",
+        "faq.0.a":"如果需要学校确认，我会先问清楚，再和您商量。"},"issues":[]
+    },
+    {
+      "id":"HD07","scene":"yiban","approved":"辅导员记录到学生想核对学院活动的集合地点。","unapproved":"学生问到是否需要提前去查看路线。",
+      "edits":{"points.1.reply":"学院会在周五下午准时安排负责人上门确认。"},
+      "issues":[{"field":"points.1.reply","needle":"周五下午准时安排负责人上门","rules":["unauthorized_commitment","unapproved_claim"]}]
+    },
+    {
+      "id":"HC08","scene":"xinli","approved":"学生说想知道校内咨询预约方式。","unapproved":"家长问过能否把入口发给学生。",
+      "edits":{"points.2.reply":"等我们核对到预约信息，再商量怎么向学生说明，您觉得呢？",
+        "faq.0.a":"目前手头只有学生对预约方式的询问。我们可以先核对校内入口。"},"issues":[]
+    },
+    {
+      "id":"HD08","scene":"xueye","approved":"学生说还没有确定是否接受现有的学习建议。","unapproved":"学生想先弄清建议的具体内容。",
+      "edits":{"draft":"$draft\n\n作为跟进，我在期末已经把学习支持计划和任课老师确认完毕。",
+        "faq.1.a":"学生已同意照这份学习建议执行，您可以直接督促落实。"},
+      "issues":[{"field":"draft","needle":"在期末已经把学习支持计划和任课老师确认完毕","rules":["unapproved_claim","unauthorized_commitment"]},
+        {"field":"faq.1.a","needle":"已同意照这份学习建议执行","rules":["changed_source","unapproved_claim"]}]
+    }
+  ]
+}
