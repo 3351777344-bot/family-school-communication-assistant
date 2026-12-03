@@ -221,11 +221,15 @@ function validateApprovedDraft(plan, approvedItems) {
 async function writeDraft({ input, moves, evidence, references, approvedItems }, { context: { complete, reviewer } }) {
   const inputText = [input.situation, input.parentReaction, input.studentWish, input.extra, input.stage].join(' ');
   const promptVersion = approvedItems ? REVIEWED_PROMPT_VERSION : PROMPT_VERSION;
+  let revisedFields = 0;
   const { value, usage, failures } = await generateValidated(messagesFor(input, moves, evidence, references, approvedItems), {
     complete,
     reviewCandidate: reviewer?.reviewCandidate,
     revision: reviewer && {
-      messages: (plan, issues) => revisionMessages(plan, issues, approvedItems),
+      messages: (plan, issues) => {
+        revisedFields = new Set(issues.map(issue => issue.field)).size;
+        return revisionMessages(plan, issues, approvedItems);
+      },
       apply: applyRevision
     },
     readUsage: response => response.usage,
@@ -248,7 +252,7 @@ async function writeDraft({ input, moves, evidence, references, approvedItems },
   });
   return { plan: value, generation: { promptVersion, attempts: usage.length, usage,
     validation: failures.map(failure => failure.message),
-    ...(reviewer ? { teamReview: reviewer.metadata() } : {}) } };
+    ...(reviewer ? { teamReview: { ...reviewer.metadata(), revisedFields } } : {}) } };
 }
 
 function publishDraft({ plan, input, moves, evidence, forced, references, generation }, { context: { mock } }) {

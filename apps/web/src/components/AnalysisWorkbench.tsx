@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState, type MouseEventHandler } from "react";
 import { initialState, isStale, reducer } from "../state";
 import { approvedReviews, initialReviews, validateAnalysis, type Analysis, type ItemReview } from "../analysis";
+import { analysisProgress } from "../analysis-progress";
 import { validatePreparation } from "../api";
 import { currentAssistanceStatus, type AssistanceStatus } from "../referral";
 import type { Scene } from "../types";
 import { RecordImport } from "./RecordImport";
 import { Results } from "./Results";
+import "./AnalysisProgress.css";
 
 const sceneLabels: Record<Scene, string> = { xueye: "学业警示", xinli: "心理健康首次告知", yiban: "一般家校沟通" };
 const kinds: Record<string, string> = { record: "记录", observation: "观察", report: "当事人陈述", speculation: "推测", unclassified: "来源待核对", context: "背景与意愿" };
@@ -28,7 +30,7 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [reviews, setReviews] = useState<ItemReview[]>([]);
   const [pending, setPending] = useState<"analyze" | "prepare" | null>(null);
-  const [error, setError] = useState("");
+  const [failure, setFailure] = useState<{ stage: "analyze" | "prepare"; message: string } | null>(null);
   const [resultState, dispatch] = useReducer(reducer, initialState);
   const active = useRef<AbortController | null>(null);
   const epoch = useRef(0);
@@ -40,6 +42,11 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
   const current = analysis !== null && analysis.inputRevision === revision;
   const permitted = !allowedScenes || allowedScenes.includes(scene);
   const approved = approvedReviews(reviews);
+  const stale = isStale(resultState);
+  const progress = analysisProgress({
+    analysis, current, approvedCount: approved.length, pending,
+    prepareFailed: failure?.stage === "prepare", result: resultState.result, stale,
+  });
   const assistanceStatus = current && analysis.status === "manual_review" ? "manual_review" : currentAssistanceStatus(resultState);
   useLayoutEffect(() => { onAssistanceStatusChange(assistanceStatus); }, [assistanceStatus, onAssistanceStatusChange]);
   useEffect(() => () => active.current?.abort(), []);
@@ -57,7 +64,7 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
     setText(nextText); setScene(nextScene);
     revisionRef.current = Math.max(Date.now(), revisionRef.current + 1);
     setRevision(revisionRef.current);
-    setError("");
+    setFailure(null);
     dispatch({ type: "form", patch: { situation: nextText, scene: nextScene, extra: `input:${revisionRef.current}` } });
   }
   function changeReview(index: number, patch: Partial<ItemReview>) {
@@ -65,7 +72,7 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
     const next = reviews.map((item, i) => i === index ? { ...item, ...patch } : item);
     setReviews(next);
     dispatch({ type: "form", patch: { extra: JSON.stringify(next) } });
-    setError("");
+    setFailure(null);
   }
   async function run(stage: "analyze" | "prepare") {
     if (active.current || !acknowledged || !permitted || !text.trim() ||
@@ -75,7 +82,7 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
     const requestId = ++serial.current;
     const version = revisionRef.current;
     const displayVersion = resultState.inputRevision;
-    setPending(stage); setError("");
+    setPending(stage); setFailure(null);
     if (stage === "prepare") dispatch({ type: "start", id: requestId });
     try {
       if (stage === "analyze") {
@@ -96,14 +103,20 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
     } catch (e) {
       if (!abort.signal.aborted && token === epoch.current) {
         const message = e instanceof Error ? e.message : "请求失败，请重试。";
-        setError(message);
+        setFailure({ stage, message });
         if (stage === "prepare") dispatch({ type: "failure", id: requestId, message });
       }
     } finally {
       if (active.current === abort) { active.current = null; setPending(null); }
     }
   }
+  const progressStrip = <dl className="analysis-progress" aria-label="沟通准备状态" aria-live="polite">
+      <div><dt>核准</dt><dd>{progress.approval}</dd></div>
+      <div><dt>独立审查</dt><dd>{progress.audit}</dd></div>
+      <div><dt>修订</dt><dd>{progress.revision}</dd></div>
+    </dl>;
   return <div className="analysis-workbench">
+    {(!resultState.result || stale) && progressStrip}
     <section className="card analysis-input" aria-labelledby="analysis-input-heading">
       <h2 id="analysis-input-heading">粘贴或导入记录</h2>
       <p className="muted">粘贴记录或导入文件，整理关键情况与待确认的问题。</p>
@@ -118,8 +131,8 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
         {pending && <button onClick={cancel}>取消本次请求</button>}
       </div>
     </section>
-    {error && <div className="error-banner" role="alert"><strong>本次未更新结果</strong><p>{error}</p><p>内容已保留，请重试。</p><button className="text-button" aria-haspopup="dialog" onClick={onAssistance}>查看人工协助</button></div>}
-    {pending && <p className="loading-banner" role="status"><span className="spinner" />{pending === "analyze" ? "正在分析记录…" : "正在根据获准条目准备底稿…"}</p>}
+    {failure && <div className="error-banner" role="alert"><strong>本次未更新结果</strong><p>{failure.message}</p><p>内容已保留，请重试。</p><button className="text-button" aria-haspopup="dialog" onClick={onAssistance}>查看人工协助</button></div>}
+    {pending === "analyze" && <p className="loading-banner" role="status"><span className="spinner" />正在分析记录…</p>}
     {analysis && <section className="card analysis-review" aria-labelledby="analysis-review-heading">
       <div className="output-heading"><h2 id="analysis-review-heading" ref={reviewHeading} tabIndex={-1}>核对记录与可告知范围</h2>{!current && <span className="result-badge old">旧分析</span>}</div>
       {!current && <p className="notice" role="status">输入已修改，以下分析已过期。请重新分析当前记录。</p>}
@@ -146,13 +159,13 @@ export function AnalysisWorkbench({ acknowledged, allowedScenes, onAssistance, o
         </fieldset>
         {analysis.conflicts.length > 0 && <div className="notice"><h3>说法差异，需并列核对</h3><ul>{analysis.conflicts.map((item, i) => <li key={i}>{item.reason}（涉及条目：{item.itemIds.join("、")}）</li>)}</ul></div>}
         {analysis.questions.length > 0 && <div className="notice"><h3>建议追问</h3><ul>{analysis.questions.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
-        <div className="analysis-actions"><p role="status">已核对且允许入稿：{approved.length} 条</p><button className="primary" disabled={!acknowledged || !current || !approved.length || pending !== null || !permitted} onClick={() => void run("prepare")}>{pending === "prepare" ? "正在准备…" : "根据已选条目生成底稿"}</button></div>
+        <div className="analysis-actions"><p>已核对且允许入稿：{current ? approved.length : 0} 条</p><button className="primary" disabled={!acknowledged || !current || !approved.length || pending !== null || !permitted} onClick={() => void run("prepare")}>{pending === "prepare" ? progress.audit + "…" : "根据已选条目生成底稿"}</button></div>
       </>}
     </section>}
     {resultState.result && <section className="output-panel" aria-label="基于核对记录的沟通准备">
-      <div className="output-heading"><h2 ref={resultHeading} tabIndex={-1}>沟通准备结果</h2>{isStale(resultState) && <span className="result-badge old">旧底稿</span>}</div>
-      {isStale(resultState) && <p className="notice" role="status">记录已更新，请重新生成底稿。</p>}
-      {!isStale(resultState) && resultState.result.generation?.teamReview && <p className="muted">底稿已通过独立审查，请核对后再使用。</p>}
+      <div className="output-heading"><h2 ref={resultHeading} tabIndex={-1}>沟通准备结果</h2>{stale && <span className="result-badge old">旧底稿</span>}</div>
+      {!stale && progressStrip}
+      {stale && <p className="notice" role="status">记录已更新，请重新生成底稿。</p>}
       <Results key={resultState.generation} state={resultState} dispatch={dispatch} onAssistance={onAssistance} onSupplement={() => input.current?.focus()} />
     </section>}
   </div>;

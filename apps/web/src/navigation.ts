@@ -1,16 +1,24 @@
-export const agentPages = {
-  analysis: { title: "学生信息分析", description: "把零散记录整理清楚，为下一次沟通找到重点。", label: "信息分析 Agent" },
-  form: { title: "家校沟通助手", description: "从已知情况出发，准备一份自然、清晰的家长沟通底稿。", label: "沟通助手 Agent" },
-  practice: { title: "场景模拟", description: "在不同的家长情境中，找到自己的沟通节奏。", label: "场景模拟 Agent" },
-  review: { title: "沟通复盘", description: "回看关键表达，让每一次练习都有收获。", label: "沟通评估 Agent" },
+export const workbenchPages = {
+  analysis: { title: "准备家校沟通", description: "整理记录，核准可告知的内容，再拟稿和审查。" },
+  form: { title: "快速填写", description: "直接填写已掌握的情况，生成初稿后由你核对。" },
+  practice: { title: "练习家校对话", description: "选择虚构案例，与模拟家长对话。结束后可生成复盘。" },
+  review: { title: "沟通复盘", description: "结合本次练习原话，查看表达反馈和改进建议。" },
 } as const;
 
-export type AgentPage = keyof typeof agentPages;
-export type Page = "home" | AgentPage;
+export type Page = "home" | keyof typeof workbenchPages;
+export type PracticeStage = "new" | "active" | "empty-ended" | "ready-for-review" | "reviewed";
+
+export const practiceEntry = {
+  new: { page: "practice", action: "开始演练" },
+  active: { page: "practice", action: "继续练习" },
+  "empty-ended": { page: "practice", action: "回看演练" },
+  "ready-for-review": { page: "review", action: "前往复盘" },
+  reviewed: { page: "review", action: "查看复盘" },
+} as const satisfies Record<PracticeStage, { page: "practice" | "review"; action: string }>;
 
 export function pageFromHash(hash: string): Page {
   const value = hash.replace(/^#\/?/, "");
-  return Object.hasOwn(agentPages, value) ? value as AgentPage : "home";
+  return Object.hasOwn(workbenchPages, value) ? value as keyof typeof workbenchPages : "home";
 }
 
 export const pageHref = (page: Page) => page === "home" ? "#/" : `#/${page}`;

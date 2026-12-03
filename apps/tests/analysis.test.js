@@ -276,6 +276,7 @@ test('严格底稿修复保留前次回复并提供安全模板，拒绝将通�
   const analysis = await flow.analyze(input(), owner);
   const result = await flow.prepare(request(analysis, reviews(analysis, item => item.kind === 'record')), owner);
   assert.equal(result.generation.attempts, 2);
+  assert.equal(result.generation.teamReview.revisedFields, 0);
   assert(!result.draft.includes('贪玩'));
   assert(!result.draft.includes('今天'));
 });
@@ -375,6 +376,7 @@ test('独立审查把要点和问答中的问题一次交给拟稿员，修订�
         assert.equal(context.candidate['faq.0.a'], history);
         return completion({ decision: 'revise', issues: [
           { field: 'points.0.reply', rule: 'unauthorized_commitment', excerpt: claim },
+          { field: 'points.0.reply', rule: 'unapproved_claim', excerpt: '安排额外辅导' },
           { field: 'faq.0.a', rule: 'unapproved_claim', excerpt: history }
         ] });
       }
@@ -409,6 +411,7 @@ test('独立审查把要点和问答中的问题一次交给拟稿员，修订�
   assert(!result.faq.some(item => item.a === history));
   assert.equal(result.generation.attempts, 2);
   assert.equal(result.generation.teamReview.attempts, 2);
+  assert.equal(result.generation.teamReview.revisedFields, 2);
 });
 
 test('审查引用不可定位时终止；团队退回两次时拒绝发布并限制在两次拟稿', async () => {
@@ -467,6 +470,7 @@ test('拟稿模型添加的可识别号码在送审前拦截，修订请求也�
   assert.equal(reviewed, 1);
   assert.equal(result.generation.attempts, 2);
   assert.equal(result.generation.teamReview.attempts, 1);
+  assert.equal(result.generation.teamReview.revisedFields, 1);
   assert(!JSON.stringify(result).includes(phone));
 });
 

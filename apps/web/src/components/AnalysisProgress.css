@@ -1,0 +1,24 @@
+.analysis-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid #d9e5dd;
+  border-radius: 14px;
+  background: #f4f8f5;
+}
+
+.analysis-progress > div {
+  min-width: 0;
+  padding: 11px 14px;
+}
+
+.analysis-progress > div + div { border-inline-start: 1px solid #d9e5dd; }
+.analysis-progress dt { color: var(--muted); font-size: 12px; }
+.analysis-progress dd { margin: 3px 0 0; color: var(--ink); font-size: 14px; font-weight: 600; }
+.analysis-workbench .output-panel > .analysis-progress { margin-bottom: 16px; }
+
+@media (max-width: 480px) {
+  .analysis-progress > div { padding: 8px; }
+  .analysis-progress dd { font-size: 12px; }
+}

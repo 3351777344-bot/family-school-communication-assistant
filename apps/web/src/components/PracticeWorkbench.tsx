@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { operationFor, practiceCatalog, practiceRequest, type PracticeCatalog, type PracticeOperation, type PracticeSession } from "../practice";
+import type { PracticeStage } from "../navigation";
 import { Dialog } from "./Dialog";
 
 const stageLabels = { start: "开始演练", turn: "发送并等待家长回应", end: "结束本次演练", review: "生成本次复盘" };
 const turnAnchor = (id: string) => `practice-turn-${encodeURIComponent(id)}`;
 
-export function PracticeWorkbench({ active, acknowledged, assistanceRevision, view, onNavigate }: {
+export function PracticeWorkbench({ active, acknowledged, assistanceRevision, view, onNavigate, onStageChange }: {
   active: boolean; acknowledged: boolean; assistanceRevision: number; view: "practice" | "review"; onNavigate: (page: "practice" | "review") => void;
+  onStageChange: (stage: PracticeStage) => void;
 }) {
   const [catalog, setCatalog] = useState<PracticeCatalog | null>(null);
   const [catalogError, setCatalogError] = useState("");
@@ -30,6 +32,13 @@ export function PracticeWorkbench({ active, acknowledged, assistanceRevision, vi
   const selected = catalog?.cases.find(row => row.id === caseId);
   const counselorTurns = session?.turns.filter(turn => turn.role === "counselor").length ?? 0;
   const locked = pending || operation !== null;
+
+  useEffect(() => {
+    if (!session) onStageChange("new");
+    else if (session.review) onStageChange("reviewed");
+    else if (session.status === "active") onStageChange("active");
+    else onStageChange(counselorTurns > 0 ? "ready-for-review" : "empty-ended");
+  }, [session, counselorTurns, onStageChange]);
 
   useEffect(() => {
     if (!active || !acknowledged || catalog) return;

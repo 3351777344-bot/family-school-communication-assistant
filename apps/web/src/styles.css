@@ -225,12 +225,6 @@ footer > span:first-child { letter-spacing: .08em; font-weight: 500; }
   gap: 8px 14px;
 }
 .home-heading h1 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; }
-.home-subtitle {
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
 .home-referral {
   display: flex;
   flex-wrap: wrap;
@@ -241,28 +235,16 @@ footer > span:first-child { letter-spacing: .08em; font-weight: 500; }
   padding: 13px 18px;
   border: 1px solid #d2dfd3;
   border-radius: 14px;
-  background: linear-gradient(90deg, #eff5ee 0%, #f7faf6 100%);
+  background: #f4f7f2;
   color: var(--ink);
 }
 .home-referral-copy {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
+  display: grid;
+  gap: 4px;
   min-width: 0;
 }
-.referral-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: #dcebe0;
-  color: var(--accent-dark);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .03em;
-}
-.home-referral p { font-size: 14px; color: #2b443a; }
+.home-referral-copy h2 { font-size: 15px; }
+.home-referral p { font-size: 13px; color: var(--muted); }
 .referral-trigger {
   min-height: 44px;
   padding-inline: 16px;
@@ -281,9 +263,9 @@ footer > span:first-child { letter-spacing: .08em; font-weight: 500; }
 
 .agent-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin-bottom: 36px;
+  margin-bottom: 20px;
 }
 .agent-card {
   --entry-ink: #2e5540;
@@ -292,7 +274,7 @@ footer > span:first-child { letter-spacing: .08em; font-weight: 500; }
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 24px 22px 22px;
+  padding: clamp(20px, 3.2vw, 36px);
   background: #ffffffeb;
   border: 1px solid var(--line);
   border-top: 3px solid var(--entry-line);
@@ -300,20 +282,9 @@ footer > span:first-child { letter-spacing: .08em; font-weight: 500; }
   box-shadow: 0 3px 14px #2b3e3008;
   transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
-.agent-form { --entry-ink: #2c5258; --entry-fill: #e8f1f2; --entry-line: #c6dce0; }
 .agent-practice { --entry-ink: #6a5026; --entry-fill: #f6efe1; --entry-line: #e5d6b8; }
-.agent-review { --entry-ink: #5a466e; --entry-fill: #f0ebf5; --entry-line: #d9cee5; }
-
-.agent-kicker {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  color: var(--entry-ink);
-  opacity: .82;
-  margin-bottom: 10px;
-}
 .agent-card:focus-within { border-color: #a8c1b0; border-top-color: var(--entry-ink); }
-.agent-card h2 { font-size: 19px; }
+.agent-card h2 { font-size: clamp(19px, 2.2vw, 25px); }
 .agent-card p {
   flex: 1;
   margin-block: 9px 22px;
@@ -366,9 +337,26 @@ footer > span:first-child { letter-spacing: .08em; font-weight: 500; }
 .breadcrumb > span:last-child { color: var(--ink); font-weight: 500; }
 
 .workbench-intro { margin: 22px 0 28px; }
-.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--accent); }
 .workbench-intro h1 { font-size: clamp(25px, 2.8vw, 31px); margin-top: 6px; letter-spacing: -0.015em; }
-.workbench-intro > p:not(.eyebrow) { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.workbench-intro > p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+.preparation-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.preparation-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--accent-dark);
+  font-size: 13px;
+}
+.preparation-nav a[aria-current="page"] { background: var(--soft); font-weight: 600; }
+.preparation-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .task-steps {
   display: grid;
@@ -1117,7 +1105,6 @@ html:has(.dialog[open]) { overflow: hidden; }
 
 @media (max-width: 920px) {
   .header-actions { gap: 14px; }
-  .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .practice-layout { grid-template-columns: minmax(235px, 285px) minmax(0, 1fr); gap: 16px; }
   .practice-card { padding: 20px; }
 }
@@ -1137,19 +1124,15 @@ html:has(.dialog[open]) { overflow: hidden; }
   .home-page { padding-top: 22px; }
   .home-intro { margin-bottom: 16px; }
   .home-heading h1 { font-size: 22px; }
-  .home-subtitle { font-size: 13px; margin-top: 4px; }
   .home-referral { padding: 12px 14px; margin-bottom: 18px; }
-  .agent-grid { gap: 12px; margin-bottom: 24px; }
-  .agent-card { padding: 15px 14px; border-radius: 13px; }
-  .agent-kicker { font-size: 10px; margin-bottom: 6px; }
-  .agent-card h2 { font-size: 16px; }
-  .agent-card p { margin-block: 6px 12px; font-size: 12.5px; line-height: 1.6; }
-  .agent-card-action { align-self: stretch; gap: 5px; padding-inline: 10px; font-size: 12.5px; }
+  .agent-grid { gap: 12px; margin-bottom: 16px; }
+  .agent-card { padding: 18px 16px; border-radius: 13px; }
+  .agent-card p { margin-block: 6px 16px; line-height: 1.6; }
 
   .agent-page { padding-top: 18px; }
   .workbench-intro { margin-block: 16px 20px; }
   .workbench-intro h1 { font-size: 25px; }
-  .workbench-intro > p:not(.eyebrow) { font-size: 13px; line-height: 1.75; }
+  .workbench-intro > p { font-size: 13px; line-height: 1.75; }
   .task-steps { margin-top: 16px; }
   .task-steps li { padding: 8px 4px; gap: 4px; font-size: 11px; justify-content: center; }
   .task-steps li > span { flex-basis: 18px; height: 18px; font-size: 10px; }
@@ -1187,6 +1170,7 @@ html:has(.dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 440px) {
+  .agent-grid { grid-template-columns: 1fr; }
   .referral-trigger { width: 100%; justify-content: center; }
   .header-inner { gap: 10px; }
   .site-header:not(.home-header) .header-actions { gap: 12px; width: 100%; justify-content: flex-end; }

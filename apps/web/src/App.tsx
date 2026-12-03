@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState, type MouseEventHandler } from "react";
 import { AgentHome } from "./components/AgentHome";
-import { agentPages, pageFromHash, pageHref, type Page } from "./navigation";
+import { pageFromHash, pageHref, workbenchPages, type Page, type PracticeStage } from "./navigation";
 import { initialState, isStale, reducer } from "./state";
 import { prepare } from "./api";
 import type { Health } from "./types";
@@ -24,6 +24,7 @@ export function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [assistanceRevision, setAssistanceRevision] = useState(0);
   const [entry, setEntry] = useState<Page>(() => pageFromHash(window.location.hash));
+  const [practiceStage, setPracticeStage] = useState<PracticeStage>("new");
   const [health, setHealth] = useState<Health | null>(null);
   const [healthError, setHealthError] = useState(false);
   const [acknowledged, setAcknowledged] = useState(hasAcknowledgedUsage);
@@ -121,10 +122,11 @@ export function App() {
     setAssistance(null);
     setReplace(false);
     window.scrollTo({ top: 0 });
-    document.title = entry === "home" ? "家校工作台 · 家校沟通助手" : `${entry === "form" ? "沟通准备" : agentPages[entry].title} · 家校沟通助手`;
+    document.title = `${entry === "home" ? "家校工作台" : workbenchPages[entry].title} · 家校沟通助手`;
     requestAnimationFrame(() => document.getElementById(entry === "home" ? "home-title" : "page-heading")?.focus({ preventScroll: true }));
   }, [entry]);
   const available = entry === "home" || entry === "form" || (entry === "analysis" ? health?.analysisEnabled : health?.practiceEnabled);
+  const preparing = entry === "analysis" || entry === "form";
   const practicing = entry === "practice" || entry === "review";
   const stale = isStale(state);
   const step =
@@ -147,9 +149,10 @@ export function App() {
     if (acknowledged) return;
     rememberUsage();
     setAcknowledged(true);
-    requestAnimationFrame(() =>
-      inputHeading.current?.focus({ preventScroll: true }),
-    );
+    requestAnimationFrame(() => {
+      const target = entry === "form" ? inputHeading.current : document.getElementById("page-heading");
+      target?.focus({ preventScroll: true });
+    });
   }
   return (
     <>
@@ -160,12 +163,10 @@ export function App() {
             <span className="brand-mark" aria-hidden>
               同
             </span>
-            <span>
-              家校沟通助手{entry !== "home" && <small>让沟通更从容</small>}
-            </span>
+            <span>家校沟通助手</span>
           </a>
           <div className="header-actions">
-            {entry !== "home" && <a className="header-home" href={pageHref("home")}>助手首页</a>}
+            {entry !== "home" && <a className="header-home" href={pageHref("home")}>工作台</a>}
             {entry !== "home" && (health?.mock || healthError) && <span className={`mode-badge ${health?.mock ? "mock" : ""}`} role="status">{healthError ? "连接异常" : "离线示例"}</span>}
             <button
               className="text-button"
@@ -174,31 +175,39 @@ export function App() {
             >
               使用帮助
             </button>
-            <button
+            {(entry !== "home" || !referralPreviewEnabled) && <button
               className="text-button"
               aria-haspopup="dialog"
               onClick={openAssistance}
             >
               人工协助
-            </button>
+            </button>}
           </div>
         </div>
       </header>
       <main id="main-content" tabIndex={-1} className={`page ${entry === "home" ? "home-page" : "agent-page"}`}>
-        {entry === "home" ? <AgentHome health={health} healthError={healthError} onReferral={referralPreviewEnabled ? openAssistance : undefined} /> : <>
-          <nav className="breadcrumb" aria-label="当前位置"><a href={pageHref("home")}>全部助手</a><span aria-hidden="true">/</span><span>{agentPages[entry].title}</span></nav>
+        {entry === "home" ? <AgentHome health={health} healthError={healthError} practiceStage={practiceStage} onReferral={referralPreviewEnabled ? openAssistance : undefined} /> : <>
+          <nav className="breadcrumb" aria-label="当前位置">
+            <a href={pageHref("home")}>家校工作台</a><span aria-hidden="true">/</span>
+            {entry === "form" && health?.analysisEnabled && <><a href={pageHref("analysis")}>准备家校沟通</a><span aria-hidden="true">/</span></>}
+            {entry === "review" && <><a href={pageHref("practice")}>练习家校对话</a><span aria-hidden="true">/</span></>}
+            <span>{workbenchPages[entry].title}</span>
+          </nav>
           <div className="workbench-intro">
-            <p className="eyebrow">{agentPages[entry].label}</p>
-            <h1 id="page-heading" tabIndex={-1}>{agentPages[entry].title}</h1>
-            <p>{agentPages[entry].description}</p>
+            <h1 id="page-heading" tabIndex={-1}>{workbenchPages[entry].title}</h1>
+            <p>{workbenchPages[entry].description}</p>
+            {preparing && (!health || health.analysisEnabled) && <nav className="preparation-nav" aria-label="选择沟通准备方式">
+              <a href={pageHref("analysis")} aria-current={entry === "analysis" ? "page" : undefined}>从记录开始</a>
+              <a href={pageHref("form")} aria-current={entry === "form" ? "page" : undefined}>快速填写</a>
+            </nav>}
             {entry === "form" && <ol className="task-steps" aria-label="准备进度">
               {steps.map((label, index) => <li key={label} aria-current={step === index ? "step" : undefined} className={step > index ? "complete" : undefined}><span aria-hidden>{step > index ? "✓" : index + 1}</span>{label}</li>)}
             </ol>}
           </div>
-          {!available && <section className="card unavailable-state"><h2>{health ? "这位助手暂未开放" : healthError ? "暂时无法连接服务" : "正在连接助手…"}</h2><p>{healthError ? "请稍后刷新页面重试。" : "你可以先回到首页，选择其他助手。"}</p><a className="button-link" href={pageHref("home")}>返回首页</a></section>}
+          {!available && <section className="card unavailable-state"><h2>{health ? "此功能暂未开放" : healthError ? "暂时无法连接服务" : "正在连接服务…"}</h2><p>{healthError ? "请稍后刷新页面重试。" : entry === "analysis" ? "可以先使用表单填写已掌握的情况。" : "可以返回工作台处理其他任务。"}</p><a className="button-link" href={pageHref(entry === "analysis" ? "form" : "home")}>{entry === "analysis" ? "快速填写" : "返回工作台"}</a></section>}
         </>}
         {health?.analysisEnabled === true && <div hidden={entry !== "analysis"}><AnalysisWorkbench assistanceRevision={assistanceRevision} acknowledged={acknowledged} allowedScenes={allowedScenes} onAssistance={openAssistance} onAssistanceStatusChange={setAnalysisAssistanceStatus} /></div>}
-        {health?.practiceEnabled === true && <div hidden={!practicing}><PracticeWorkbench active={practicing} view={entry === "review" ? "review" : "practice"} onNavigate={page => { window.location.hash = pageHref(page); }} acknowledged={acknowledged} assistanceRevision={assistanceRevision} /></div>}
+        {health?.practiceEnabled === true && <div hidden={!practicing}><PracticeWorkbench active={practicing} view={entry === "review" ? "review" : "practice"} onNavigate={page => { window.location.hash = pageHref(page); }} onStageChange={setPracticeStage} acknowledged={acknowledged} assistanceRevision={assistanceRevision} /></div>}
         <div className="workbench" hidden={entry !== "form"}>
           <InputPanel
             state={state}
